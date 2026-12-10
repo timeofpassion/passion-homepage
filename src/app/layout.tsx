@@ -1,3 +1,4 @@
+import { PEOPLE, TIME } from "@/data/identity";
 import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
@@ -8,6 +9,8 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["100", "300", "400", "700"],
 });
+
+const GROUP_DESCRIPTION = "병원 전문 국내·해외 마케팅 회사 열정의시간, AI 마케팅 인트라넷을 만드는 IT 회사 열정의사람들, 공간 비즈니스 열정의공간 — PASSION GROUP.";
 
 export const metadata: Metadata = {
   verification: {
@@ -22,12 +25,10 @@ export const metadata: Metadata = {
     default: "PASSION GROUP | 열정의시간 · 열정의사람들 · 열정의공간",
     template: "%s | PASSION GROUP",
   },
-  description:
-    "일본·중국·대만 환자를 노출이 아니라 내원까지. 현지어 전담팀을 직접 운영하는 10년차 병의원 전문마케팅 열정의시간, 글로벌 인플루언서 마케팅 열정의사람들, 공간 비즈니스 열정의공간 — PASSION GROUP.",
+  description: GROUP_DESCRIPTION,
   openGraph: {
     title: "PASSION GROUP | 열정의시간 · 열정의사람들 · 열정의공간",
-    description:
-      "일본·중국·대만 환자를 노출이 아니라 내원까지. 현지어 전담팀을 직접 운영하는 병의원 전문마케팅 그룹 — 열정의시간 · 열정의사람들 · 열정의공간.",
+    description: GROUP_DESCRIPTION,
     url: "https://www.timeofpassion.com",
     siteName: "PASSION GROUP",
     locale: "ko_KR",
@@ -44,8 +45,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "PASSION GROUP",
-    description:
-      "일본·중국·대만 환자를 노출이 아니라 내원까지. 현지 전담팀을 직접 운영하는 병의원 전문마케팅 PASSION GROUP.",
+    description: GROUP_DESCRIPTION,
     images: ["/og-passion-v2.jpg"],
   },
   robots: {
@@ -76,20 +76,21 @@ const jsonLd = {
       alternateName: "열정 그룹",
       url: "https://www.timeofpassion.com",
       description:
-        "국내·해외 병의원 전문마케팅 열정의시간, 글로벌 인플루언서 마케팅 열정의사람들, 공간 비즈니스 열정의공간으로 구성된 그룹. 일본·중국·대만 현지어 전담팀을 직접 운영해 해외환자 유치를 상담부터 내원까지 실행합니다.",
-      sameAs: ["https://pf.kakao.com/_RgYcxj"],
+        "병원 전문 국내·해외 마케팅 회사 열정의시간, AI 마케팅 인트라넷을 만드는 IT 회사 열정의사람들, 공간 비즈니스 열정의공간으로 이루어진 그룹입니다.",
       subOrganization: [
         {
           "@type": "Organization",
-          name: "열정의시간",
+          "@id": "https://www.timeofpassion.com/time/#organization",
+          name: TIME.name,
           url: "https://www.timeofpassion.com/time",
-          description: "국내·해외 병의원 전문마케팅 기업",
+          description: TIME.oneLine,
         },
         {
           "@type": "Organization",
-          name: "열정의사람들",
+          "@id": "https://www.timeofpassion.com/people/#organization",
+          name: PEOPLE.name,
           url: "https://www.timeofpassion.com/people",
-          description: "글로벌마케팅·인플루언서 국내해외 전문마케팅 기업",
+          description: PEOPLE.oneLine,
         },
         {
           "@type": "Organization",

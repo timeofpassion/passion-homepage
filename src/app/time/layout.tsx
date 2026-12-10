@@ -1,3 +1,4 @@
+import { TIME } from "@/data/identity";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -5,9 +6,9 @@ export const metadata: Metadata = {
     default: "열정의시간 | 병원 마케팅 & 해외환자 유치 전문 에이전시",
     template: "%s | 열정의시간",
   },
-  description:
-    "병원 마케팅 전문 에이전시 열정의시간. 10년 이상 노하우로 국내 마케팅(블로그 SEO, 영상, SNS, 플레이스)부터 일본·중국·대만 해외환자 유치까지. 광고비 낭비 없이 실질적 매출 구조를 설계합니다. 무료 전략 상담.",
-  keywords: [
+  description: TIME.short,
+  keywords: [...new Set([
+    ...TIME.keywords,
     "열정의시간",
     "병원마케팅",
     "병원마케팅대행",
@@ -39,11 +40,14 @@ export const metadata: Metadata = {
     "병원바이럴마케팅",
     "샤오홍슈마케팅",
     "라인마케팅",
-  ],
+    "영미권마케팅",
+    "병원체험단",
+    "병원마케팅컨설팅",
+    "AI검색노출",
+  ])],
   openGraph: {
     title: "열정의시간 | 병원 마케팅 & 해외환자 유치 전문 에이전시",
-    description:
-      "10년 이상 노하우의 병원 마케팅 전문 에이전시. 국내 통합 마케팅부터 일본·중국·대만 해외환자 유치까지 원스톱으로. 하나의 계약으로 6개 팀이 동시에 움직입니다.",
+    description: TIME.short,
     url: "https://www.timeofpassion.com/time",
     siteName: "열정의시간",
     locale: "ko_KR",
@@ -60,8 +64,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "열정의시간 | 병원 마케팅 & 해외환자 유치 전문",
-    description:
-      "국내 마케팅부터 일본·중국·대만 해외환자 유치까지. 10년 이상 노하우의 병원 전문 에이전시.",
+    description: TIME.oneLine,
     images: ["/time/og-time-v2.jpg"],
   },
   robots: {
@@ -85,105 +88,48 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "ProfessionalService"],
       "@id": "https://www.timeofpassion.com/time/#organization",
-      name: "열정의시간",
-      url: "https://www.timeofpassion.com/time",
+      name: TIME.name,
+      alternateName: TIME.nameEn,
+      url: TIME.url,
+      logo: "https://www.timeofpassion.com/logo_passion.png",
+      slogan: TIME.oneLine,
+      description: TIME.short,
+      foundingDate: TIME.foundingYear,
+      telephone: TIME.telIntl,
+      email: TIME.email,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: TIME.address.street,
+        addressLocality: TIME.address.locality,
+        addressRegion: TIME.address.region,
+        addressCountry: TIME.address.country,
+      },
+      identifier: {
+        "@type": "PropertyValue",
+        name: TIME.license.name,
+        value: TIME.license.value,
+      },
+      areaServed: ["대한민국", "중국", "일본", "대만", "미국", "영국", "캐나다", "호주"].map((name) => ({
+        "@type": "Country",
+        name,
+      })),
+      knowsAbout: TIME.keywords,
+      sameAs: TIME.sameAs,
       parentOrganization: {
         "@type": "Organization",
         name: "PASSION GROUP",
         url: "https://www.timeofpassion.com",
       },
-      description:
-        "병원 마케팅 전문 에이전시. 국내 통합 마케팅부터 일본·중국·대만 해외환자 유치까지. 대표의 병원 마케팅 운영 경력 10년 이상.",
-      foundingDate: "2023",
-      identifier: {
-        "@type": "PropertyValue",
-        name: "외국인환자 유치업 등록번호",
-        value: "A-2025-01-02-06178호",
-      },
-      areaServed: [
-        { "@type": "Country", name: "South Korea" },
-        { "@type": "Country", name: "Japan" },
-        { "@type": "Country", name: "China" },
-        { "@type": "Country", name: "Taiwan" },
-      ],
-      knowsAbout: [
-        "병원 마케팅",
-        "의료 마케팅",
-        "해외환자 유치",
-        "일본 마케팅",
-        "중국 마케팅",
-        "대만 마케팅",
-        "블로그 SEO",
-        "영상 마케팅",
-        "SNS 마케팅",
-        "샤오홍슈 마케팅",
-      ],
-      sameAs: ["https://pf.kakao.com/_RgYcxj"],
-    },
-    {
-      "@type": "ProfessionalService",
-      "@id": "https://www.timeofpassion.com/time/#business",
-      name: "열정의시간",
-      url: "https://www.timeofpassion.com/time",
-      description:
-        "병원 마케팅 전문 에이전시 - 국내 마케팅, 해외환자 유치, 영상 제작, 디자인",
       priceRange: "$$",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "서울",
-        addressRegion: "강남구",
-        addressCountry: "KR",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: 37.5665,
-        longitude: 126.978,
-      },
-      serviceType: [
-        "병원 마케팅",
-        "의료 마케팅 대행",
-        "해외환자 유치 마케팅",
-        "블로그 SEO",
-        "영상 제작",
-        "SNS 운영",
-        "일본 마케팅",
-        "중국 마케팅",
-        "대만 마케팅",
-      ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "병원 마케팅 서비스",
-        itemListElement: [
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "국내 통합 마케팅",
-              description:
-                "블로그 SEO, 영상, SNS, 플레이스, 플랫폼, 바이럴 원스톱 마케팅",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "해외 마케팅 (일본·중국·대만)",
-              description:
-                "현지 전담팀이 직접 운영하는 해외환자 유치 마케팅",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "해외환자 유치 풀 프로세스",
-              description:
-                "문의부터 내원, 사후관리까지 전 과정 설계",
-            },
-          },
-        ],
+        itemListElement: TIME.services.map((name) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name },
+        })),
       },
     },
     {

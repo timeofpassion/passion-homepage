@@ -10,6 +10,8 @@ export default function robots(): MetadataRoute.Robots {
     "ChatGPT-User",
     "Google-Extended",
     "ClaudeBot",
+    "Claude-SearchBot",
+    "Claude-User",
     "anthropic-ai",
     "Claude-Web",
     "PerplexityBot",

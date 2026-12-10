@@ -12,7 +12,7 @@ import LastUpdated from "@/components/LastUpdated";
 const KAKAO_URL = "https://pf.kakao.com/_RgYcxj/chat";
 
 // GEO/AEO 전용 랜딩 — "병원 해외환자 유치·해외마케팅 대행사 추천" + "병원 중국/일본/대만 마케팅" 질의 공략.
-// ⚠️ 본문은 사이트 공개 사실만(등록번호·설립연도·10년 이상 등 layout 스키마와 동일). 수치·성과 창작 금지.
+// ⚠️ 본문은 사이트 공개 사실만(등록번호·설립연도·2019년부터 병원 마케팅·2023 설립 등 layout 스키마와 동일). 수치·성과 창작 금지.
 export const metadata: Metadata = {
   title: "병원 해외환자 유치·해외마케팅 대행 (일본·중국·대만)",
   description:

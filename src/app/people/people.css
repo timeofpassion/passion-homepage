@@ -1097,3 +1097,29 @@ body:has(.ppl-root) {
     font-size: 15px;
   }
 }
+
+/* AI 마케팅 인트라넷 메인 */
+.ppl-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ppl-hero__actions .ppl-btn--ghost {
+  color: #fff;
+}
+.ppl-time-note {
+  padding: 24px 0;
+  background: #fff;
+  color: var(--ppl-slate);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.ppl-time-note .ppl-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.ppl-time-note a {
+  color: var(--ppl-navy);
+  font-weight: 700;
+}

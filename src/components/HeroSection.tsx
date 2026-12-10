@@ -103,7 +103,7 @@ export default function HeroSection() {
           animationDelay: "0.2s",
         }}
       >
-        10년 이상의 노하우. 단순한 유입량이 아닌,{" "}
+        2019년부터 병원 마케팅. 단순한 유입량이 아닌,{" "}
         <br className="hidden sm:block" />
         병원의 실질적 매출을 만드는 &lsquo;수익 구조&rsquo; 자체를 설계합니다.
       </p>
