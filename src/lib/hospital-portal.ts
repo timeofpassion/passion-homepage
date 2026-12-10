@@ -117,7 +117,7 @@ const SAMPLE_HOSPITALS: Hospital[] = [
     priceNote: null,
     name: "샘플피부과의원",
     tagline: "색소·리프팅에 강한 강남 피부과",
-    summary: "10년간 색소·리프팅 시술에 집중해 온 강남 피부과입니다.",
+    summary: "색소·리프팅 시술에 집중해 온 강남 피부과입니다.",
     strengths: ["색소 클리닉 전문", "1:1 맞춤 진료", "사후관리 프로그램"],
     signatureTreatments: ["레이저토닝", "고주파 리프팅", "물광주사"],
     seoTitle: null,

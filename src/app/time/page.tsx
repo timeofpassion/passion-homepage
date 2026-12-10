@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { buildOpenGraph } from "@/lib/og";
 import BackgroundEffects from "@/components/BackgroundEffects";
 import Header from "@/components/Header";
+import { TIME } from "@/data/identity";
 
 // 루트 그룹 템플릿("%s | PASSION GROUP")을 우회해 열정의시간 단일 브랜딩 유지.
 // og:url 을 요청 주소(쿼리 포함)에 맞춰 동적 생성 → 카카오 캐시 ?v= 우회 갱신 지원.
@@ -18,8 +19,7 @@ export async function generateMetadata({
     openGraph: buildOpenGraph(
       {
         title: "열정의시간 | 병원 마케팅 & 해외환자 유치 전문 에이전시",
-        description:
-          "10년 이상 노하우의 병원 마케팅 전문 에이전시. 국내 통합 마케팅부터 일본·중국·대만 해외환자 유치까지 원스톱으로. 하나의 계약으로 6개 팀이 동시에 움직입니다.",
+        description: TIME.short,
         siteName: "열정의시간",
         locale: "ko_KR",
         type: "website",
@@ -53,9 +53,18 @@ const RED = "#E63329";
 const BADGES = [
   { k: "외국인환자 유치업 등록", v: "A-2025-01-02-06178호", href: "/time/foreign-patient-cert.png" },
   { k: "의료광고", v: "사전심의 접수 · 문구 점검 대행" },
-  { k: "현지 전담팀", v: "국내 · 중국 · 대만 · 일본" },
+  { k: "해외 상담 채널", v: "중국 · 일본 · 대만 · 영미권" },
   { k: "채널 · 계정", v: "100% 병원 소유로 개설" },
 ];
+
+const SERVICE_COPY = [
+  "네이버 블로그·플레이스·검색광고·영상·SNS와 AI 검색 노출을 한 팀에서 운영합니다.",
+  "나라마다 손님이 쓰는 채널로 상담까지 잇습니다.",
+  "국내·해외 인플루언서와 체험단도 직접 섭외해 운영합니다.",
+  "챗GPT·제미나이·네이버 AI 답변에서 병원이 바르게 소개되도록 홈페이지·블로그·지도 정보를 정리합니다.",
+  "개원 준비, 마케팅 진단, 병원 실무자 교육이 여기에 들어갑니다.",
+];
+const OVERSEAS_CHANNELS = TIME.overseasChannels;
 
 const MARKETS = [
   {
@@ -230,27 +239,39 @@ const FLOW: { when: string; t: string; d: string; checks: string[]; out: string 
 const label = { color: "#E7C46A", fontSize: 12, letterSpacing: ".2em", marginBottom: 16 } as const;
 
 // 메인(2026-09-15 개편): 첫 화면 → 신뢰 배지 → 국내 기반+해외 → 일하는 방식 → 한 번에 맡기면 → 로고 → 포트폴리오(준비중) → 인사이트 → FAQ → 상담
-// GEO FAQ — "정보형 질의" 인용 노림. 본문은 기존 사이트 사실만 사용(새 수치·시설 창작 금지).
+// 정본 = src/data/identity.ts · 수치·실적 창작 금지
 const TIME_FAQ = [
   {
-    q: "병원 마케팅 대행사는 어떤 기준으로 골라야 하나요?",
-    a: "노출·조회수 같은 표면 지표가 아니라 ‘상담에서 실제 내원으로’ 이어지는 전환을 설계하는지, 국내와 해외(일본·중국·대만) 채널을 한 곳에서 통합 운영하는지, 채널·계정 소유권이 병원에 있는지를 봐야 합니다. 열정의시간은 10년 이상 이 구조를 현지 전담팀과 함께 직접 운영해 왔습니다.",
+    q: "열정의시간은 어떤 회사인가요?",
+    a: "병원 전문 마케팅 회사입니다. 2019년부터 병원 마케팅을 해 왔고, 2023년에 지금의 회사를 세웠습니다. 국내 병원 마케팅, 중국·일본·대만·영미권 해외환자 유치 마케팅, 인플루언서·체험단, AI 검색 노출, 병원 마케팅 컨설팅·교육을 합니다.",
   },
   {
-    q: "해외환자(외국인환자) 유치 마케팅은 어떻게 진행되나요?",
-    a: "유치업 등록과 위탁계약을 기반으로 합법적으로 진행합니다. 중국은 샤오홍슈·더우인에서 위챗 상담으로, 일본은 인스타그램·X에서 라인 상담으로, 대만은 페이스북·인스타·유튜브에서 라인(번체) 상담으로 전환합니다. 현지어 전담팀이 발견→상담→내원→통역·사후관리까지 운영합니다.",
+    q: "국내 병원 마케팅은 어떤 채널을 운영하나요?",
+    a: "네이버 블로그·플레이스·검색광고·영상·SNS와 AI 검색 노출을 한 팀에서 운영합니다. 병원의 지금 상태를 먼저 진단하고, 필요한 채널만 골라 운영 범위를 정합니다.",
   },
   {
-    q: "중국 환자 유치 마케팅은 어떻게 하나요?",
-    a: "샤오홍슈·더우인·바이두에서 발견되게 만들고 위챗 1:1 상담으로 전환하는 구조입니다. 간체 화법과 현지 KOL(왕홍)을 활용하며, 의료광고법과 현지 플랫폼 규정을 지켜 운영합니다.",
+    q: "해외환자 유치 마케팅은 어느 나라를 하나요?",
+    a: "중국·일본·대만·영미권입니다. 중국은 샤오홍슈·더우인에서 위챗, 일본은 인스타그램·X에서 LINE, 대만은 페이스북·인스타그램·유튜브에서 LINE, 영미권은 구글·유튜브·인스타그램에서 상담으로 연결합니다.",
   },
   {
-    q: "국내 마케팅은 어떤 채널을 운영하나요?",
-    a: "블로그 SEO, 숏폼·영상, 인스타그램·유튜브 SNS, 네이버 플레이스, 플랫폼(강남언니·바비톡 등), 카페 바이럴을 통합 운영합니다. 하나의 계약으로 여러 전담팀이 함께 움직입니다.",
+    q: "외국인환자 유치는 어떤 자격으로 진행하나요?",
+    a: "열정의시간은 외국인환자 유치업 등록 업체입니다(A-2025-01-02-06178호). 유치업 등록과 위탁계약을 바탕으로 진행하고, 해외 계정은 처음부터 병원 명의로 엽니다.",
+  },
+  {
+    q: "병원 체험단·인플루언서 마케팅도 맡길 수 있나요?",
+    a: "네. 국내·해외 인플루언서와 체험단을 직접 섭외해 운영합니다. 병원 마케팅 계획 안에서 국내·해외 채널과 함께 운영합니다.",
+  },
+  {
+    q: "AI 검색 노출은 무엇을 하나요?",
+    a: "챗GPT·제미나이·네이버 AI 답변에서 병원이 바르게 소개되도록 홈페이지·블로그·지도 정보를 정리합니다. 국내 마케팅과 같은 팀에서 운영합니다.",
+  },
+  {
+    q: "병원 마케팅 컨설팅·교육은 어떤 내용인가요?",
+    a: "개원 준비, 마케팅 진단, 병원 실무자 교육이 여기에 들어갑니다. 공개 교육 과정은 준비 중이며, 열리면 이 홈페이지에서 안내합니다.",
   },
   {
     q: "비용은 어떻게 책정되나요?",
-    a: "진료과·목표 시장·운영 범위에 따라 맞춤 견적으로 안내합니다. 무료 전략 상담에서 현재 마케팅 비용 누수 진단과 채널 우선순위부터 점검합니다.",
+    a: "진료과·목표 시장·운영 범위에 따라 맞춤 견적으로 안내합니다. 국내 마케팅 단계별 가격은 견적 페이지에서 볼 수 있습니다.",
   },
 ];
 
@@ -312,12 +333,13 @@ export default async function Home() {
           </video>
           <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,.15) 100%), linear-gradient(0deg, #000 0%, transparent 35%)" }} />
           <div style={{ position: "relative", zIndex: 1, maxWidth: 1180, width: "100%", margin: "0 auto", padding: "0 6% 5.5rem" }}>
-            <p className="font-mono-sys" style={{ ...label, color: RED }}>MEDICAL MARKETING · KR CN TW JP</p>
+            <p className="font-mono-sys" style={{ ...label, color: RED }}>MEDICAL MARKETING · KR CN JP TW EN</p>
             <h1 style={{ fontSize: "clamp(2.2rem, 5.6vw, 4.4rem)", fontWeight: 900, lineHeight: 1.15, letterSpacing: "-0.02em", maxWidth: 820, wordBreak: "keep-all" }}>
-              국내 환자부터<br />중국·대만·일본 환자까지,<br /><span style={{ color: RED }}>한 계약으로.</span>
+              국내 환자부터<br />중국·일본·대만·영미권 환자까지,<br /><span style={{ color: RED }}>한 계약으로.</span>
             </h1>
             <p style={{ marginTop: 22, fontSize: "clamp(.95rem, 1.6vw, 1.15rem)", color: "rgba(255,255,255,.7)", maxWidth: 560, lineHeight: 1.7 }}>
-              병원 마케팅 10년, 현지어 전담팀이 상담에서 내원까지 직접 운영합니다.
+              {TIME.oneLine}
+              <span style={{ display: "block", marginTop: 6, fontSize: ".85em", color: "rgba(255,255,255,.5)" }}>{TIME.since}</span>
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 34 }}>
               <Link href="/time/diagnosis" className="btn-primary">우리 병원 맞춤 진단 받기</Link>
@@ -346,6 +368,63 @@ export default async function Home() {
                 <div key={b.k} style={st}>{body}</div>
               );
             })}
+          </div>
+        </section>
+
+        <section id="about" style={{ position: "relative", zIndex: 20, padding: "7rem 0 5rem", wordBreak: "keep-all" }}>
+          <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
+            <p className="font-mono-sys" style={label}>ABOUT</p>
+            <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 900, lineHeight: 1.25, marginBottom: "2rem" }}>
+              병원 전문 마케팅 회사, <span style={{ color: RED }}>열정의시간</span>
+            </h2>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "2rem 3rem", alignItems: "start" }}>
+              <div style={{ maxWidth: 760, color: "rgba(255,255,255,.7)", lineHeight: 1.8, display: "grid", gap: "1.2rem" }}>
+                {TIME.long.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </div>
+              <dl style={{ minWidth: 0, padding: "1.6rem", background: "#0a0a0a", border: "1px solid rgba(255,255,255,.12)", fontSize: ".88rem", lineHeight: 1.7, display: "grid", gap: ".6rem" }}>
+                <dt style={{ color: "#E7C46A" }}>설립</dt>
+                <dd style={{ marginBottom: ".6rem" }}>2023년. 병원 마케팅은 2019년부터</dd>
+                <dt style={{ color: "#E7C46A" }}>주소</dt>
+                <dd style={{ marginBottom: ".6rem" }}>{TIME.address.full}</dd>
+                <dt style={{ color: "#E7C46A" }}>전화</dt>
+                <dd style={{ marginBottom: ".6rem" }}><a href={`tel:${TIME.tel}`} style={{ color: "#fff" }}>{TIME.tel}</a></dd>
+                <dt style={{ color: "#E7C46A" }}>자격</dt>
+                <dd style={{ marginBottom: ".6rem" }}>외국인환자 유치업 등록 업체 ({TIME.license.value})</dd>
+                <dt style={{ color: "#E7C46A" }}>상담</dt>
+                <dd><a href={TIME.kakaoChat} target="_blank" rel="noopener noreferrer" style={{ color: "#fff" }}>카카오톡 채널</a></dd>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section id="services" style={{ position: "relative", zIndex: 20, padding: "5rem 0", borderTop: "1px solid rgba(255,255,255,.08)", wordBreak: "keep-all" }}>
+          <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
+            <p className="font-mono-sys" style={label}>SERVICES</p>
+            <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 900, lineHeight: 1.25, marginBottom: "2rem" }}>
+              열정의시간이 하는 일 <span style={{ color: RED }}>다섯 가지</span>
+            </h2>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 250px), 1fr))", gap: 18 }}>
+              {TIME.services.map((service, i) => {
+                const [title, subtitle] = service.split(" (");
+                return (
+                  <article key={service} style={{ minWidth: 0, background: "#0a0a0a", padding: "1.8rem 1.6rem", border: "1px solid rgba(255,255,255,.12)" }}>
+                    <span className="font-mono-sys" style={{ ...label, display: "block" }}>{String(i + 1).padStart(2, "0")}</span>
+                    <h3 style={{ fontSize: "1.3rem", fontWeight: 900, lineHeight: 1.4 }}>{title}</h3>
+                    {subtitle && <p style={{ fontSize: ".78rem", color: "#E7C46A", marginTop: 8 }}>({subtitle}</p>}
+                    <p style={{ marginTop: "1.2rem", fontSize: ".92rem", lineHeight: 1.75, color: "rgba(255,255,255,.7)" }}>{SERVICE_COPY[i]}</p>
+                    {i === 1 && (
+                      <>
+                        <ul style={{ listStyle: "none", padding: 0, margin: "1rem 0", fontSize: ".78rem", lineHeight: 1.8, color: "rgba(255,255,255,.7)", display: "grid", gap: 6 }}>
+                          {OVERSEAS_CHANNELS.map((channel) => <li key={channel}>{channel}</li>)}
+                        </ul>
+                        <Link href="/time/overseas-marketing" style={{ color: "#fff", fontSize: ".85rem", fontWeight: 800 }}>해외마케팅 자세히 →</Link>
+                      </>
+                    )}
+                    {i === 4 && <span style={{ display: "inline-block", marginTop: "1rem", padding: "5px 10px", border: "1px solid rgba(231,196,106,.4)", fontSize: ".75rem", color: "#E7C46A" }}>교육 과정 공개 준비 중</span>}
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </section>
 
@@ -600,35 +679,13 @@ export default async function Home() {
       <KakaoFloat />
       {/* SEO: 검색엔진 크롤러용 숨김 텍스트 (시맨틱 콘텐츠) */}
       <div className="sr-only" aria-hidden="false">
-        <h1>열정의시간 - 병원 마케팅 전문 에이전시</h1>
+        <h1>열정의시간 - 병원 전문 국내·해외 마케팅 회사</h1>
+        {TIME.long.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        <h2>서비스</h2>
+        <ul>{TIME.services.map((service) => <li key={service}>{service}</li>)}</ul>
+        <h2>상담</h2>
         <p>
-          열정의시간은 10년 이상의 노하우를 가진 병원 마케팅 전문 에이전시입니다.
-          국내 통합 마케팅(블로그 SEO, 영상 제작, SNS 운영, 네이버 플레이스, 바이럴 마케팅)부터
-          해외환자 유치 마케팅(일본 마케팅, 중국 마케팅, 대만 마케팅)까지 원스톱으로 제공합니다.
-        </p>
-        <h2>국내 마케팅 서비스</h2>
-        <p>
-          병원 블로그 SEO, 숏츠 영상 제작, 유튜브 채널 운영, 인스타그램 관리,
-          강남언니·바비톡·여신티켓 플랫폼 대행, 네이버 플레이스 최적화, 병원 광고 대행.
-          마케팅 PM이 병원 인하우스 역할을 수행하며 의료광고 심의까지 대행합니다.
-        </p>
-        <h2>해외 마케팅 서비스</h2>
-        <p>
-          일본팀: 라인, 인스타그램, 틱톡 기반 현지화 콘텐츠 운영.
-          중국팀: 샤오홍슈, 웨이보, 더우인, 왕홍 KOL 직접 섭외 및 운영.
-          대만팀: 현지 파트너 네트워크 활용 마케팅.
-          모든 채널과 계정은 클리닉 소유로 개설되어 에이전시 종속이 없습니다.
-        </p>
-        <h2>해외환자 유치 프로세스</h2>
-        <p>
-          해외환자 유치업 등록 기반 합법적 프로세스 운영, 통역, 픽업, 상담 스크립트,
-          CS 매뉴얼 제공, 국가별 플랫폼 리뷰 관리. 초기 세팅 완료 후 3개월 내 첫 해외 환자 내원을 목표로 합니다.
-        </p>
-        <h2>병원 마케팅 에이전시 열정의시간에 문의하기</h2>
-        <p>
-          무료 전략 상담을 통해 현재 마케팅 비용 누수 진단, 채널 우선순위 분석,
-          해외 진출 최적 루트 설계, 월 예산별 현실적 성과 예측을 받아보세요.
-          카카오톡 채널: 열정의시간 (pf.kakao.com/_RgYcxj)
+          카카오톡 채널: 열정의시간 (pf.kakao.com/_RgYcxj) · 전화 {TIME.tel} · {TIME.address.full}
         </p>
       </div>
     </>

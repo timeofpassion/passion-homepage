@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TIME } from "@/data/identity";
 
 export default function Footer() {
   return (
@@ -7,26 +8,20 @@ export default function Footer() {
         <div className="site-footer__col">
           <div className="site-footer__brand">열정의시간</div>
           <p>
-            10년 이상의 노하우.
+            병원 전문 국내·해외 마케팅 회사
             <br />
-            병원의 실질적 매출을 만드는
-            <br />
-            &lsquo;수익 구조&rsquo; 자체를 설계합니다.
+            {TIME.since}
           </p>
         </div>
 
         <div className="site-footer__col">
           <h4>SERVICES</h4>
           <p>
-            <span style={{ display: "block" }}>
-              <Link href="/time#services">국내 통합 마케팅</Link>
-            </span>
-            <span style={{ display: "block" }}>
-              <Link href="/time#services">해외 마케팅</Link>
-            </span>
-            <span style={{ display: "block" }}>
-              <Link href="/time#services">해외환자 유치 풀 프로세스</Link>
-            </span>
+            {TIME.services.map((service) => (
+              <span key={service} style={{ display: "block" }}>
+                <Link href="/time#services">{service.split(" (")[0]}</Link>
+              </span>
+            ))}
             <span style={{ display: "block" }}>
               <Link href="/time/blog">마케팅 인사이트</Link>
             </span>
@@ -46,12 +41,16 @@ export default function Footer() {
             <br />
             카카오톡 채널{" "}
             <a
-              href="https://pf.kakao.com/_RgYcxj/chat"
+              href={TIME.kakaoChat}
               target="_blank"
               rel="noopener noreferrer"
             >
               열정의시간
             </a>
+            <br />
+            <a href={`tel:${TIME.tel}`}>{TIME.tel}</a>
+            <br />
+            {TIME.address.full}
           </p>
         </div>
       </div>

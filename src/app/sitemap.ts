@@ -1,13 +1,39 @@
 import type { MetadataRoute } from "next";
-import { getAllPosts } from "@/data/blog";
+import { loadPosts } from "@/lib/time-blog-source";
+
+export const revalidate = 3600;
+
+// page.tsx·같은 폴더 layout·주요 데이터 파일의 마지막 Git 수정일. 쪽을 고치면 이 날짜도 같이 고친다.
+const LASTMOD: Record<string, string> = {
+  "/": "2026-12-10",
+  "/time": "2026-12-10",
+  "/time/blog": "2026-12-10",
+  "/time/portfolio": "2026-09-25",
+  "/time/quote": "2026-09-16",
+  "/time/overseas-marketing": "2026-07-29",
+  "/people": "2026-12-10",
+  "/people/wanghong-marketing": "2026-07-06",
+  "/people/japan-influencer-marketing": "2026-07-06",
+  "/people/experience-group": "2026-07-06",
+  "/people/taiwan-influencer-marketing": "2026-07-06",
+  "/people/pay": "2026-08-11",
+  "/people/terms": "2026-08-11",
+  "/people/privacy": "2026-08-11",
+  "/people/refund": "2026-08-11",
+  "/space": "2026-06-19",
+  "/space/shinan": "2026-06-07",
+};
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.timeofpassion.com";
 
   // 마케팅 인사이트 — on-domain 블로그 글
-  const blogEntries: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
+  const posts = await loadPosts();
+  const blogEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${baseUrl}/time/blog/${post.slug}`,
-    lastModified: new Date(post.date),
+    lastModified: new Date(
+      "updatedAt" in post && typeof post.updatedAt === "string" ? post.updatedAt : post.date,
+    ),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
@@ -18,81 +44,87 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     {
       url: baseUrl,
-      lastModified: new Date(),
+      lastModified: LASTMOD["/"],
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${baseUrl}/time`,
-      lastModified: new Date(),
+      lastModified: LASTMOD["/time"],
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${baseUrl}/time/blog`,
-      lastModified: new Date(),
+      lastModified: LASTMOD["/time/blog"],
       changeFrequency: "weekly",
       priority: 0.9,
     },
     ...blogEntries,
     {
+      url: `${baseUrl}/time/portfolio`,
+      lastModified: LASTMOD["/time/portfolio"],
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/time/quote`,
-      lastModified: new Date(),
+      lastModified: LASTMOD["/time/quote"],
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/time/overseas-marketing`,
-      lastModified: new Date(),
+      lastModified: LASTMOD["/time/overseas-marketing"],
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/people`,
-      lastModified: new Date(),
+      lastModified: LASTMOD["/people"],
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${baseUrl}/people/wanghong-marketing`,
-      lastModified: new Date(),
+      lastModified: LASTMOD["/people/wanghong-marketing"],
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/people/japan-influencer-marketing`,
-      lastModified: new Date(),
+      lastModified: LASTMOD["/people/japan-influencer-marketing"],
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/people/experience-group`,
-      lastModified: new Date(),
+      lastModified: LASTMOD["/people/experience-group"],
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/people/taiwan-influencer-marketing`,
-      lastModified: new Date(),
+      lastModified: LASTMOD["/people/taiwan-influencer-marketing"],
       changeFrequency: "monthly",
       priority: 0.8,
     },
     // 전자상거래법 표시의무 페이지 — PG(전자결제) 가맹 심사에서 실제 접속 확인 대상
     ...["pay", "terms", "privacy", "refund"].map((slug) => ({
       url: `${baseUrl}/people/${slug}`,
-      lastModified: new Date(),
+      lastModified: LASTMOD[`/people/${slug}`],
       changeFrequency: "yearly" as const,
       priority: 0.3,
     })),
     {
       url: `${baseUrl}/space`,
-      lastModified: new Date(),
+      lastModified: LASTMOD["/space"],
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${baseUrl}/space/shinan`,
-      lastModified: new Date(),
+      lastModified: LASTMOD["/space/shinan"],
       changeFrequency: "monthly",
       priority: 0.4,
     },

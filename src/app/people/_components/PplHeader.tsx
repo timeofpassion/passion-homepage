@@ -2,16 +2,37 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { PEOPLE } from "@/data/identity";
 
 // 열정의시간 카카오톡 채널 상담(채팅) — 전사 공용 채널
 const KAKAO_URL = "https://pf.kakao.com/_RgYcxj/chat";
 
 const NAV = [
   { label: "메인", href: "/people" },
-  { label: "인플루언서", href: "/people/influencers" },
   { label: "서비스", href: "/people#service" },
-  { label: "사례", href: "/people#portfolio" },
+  { label: "글로잇", href: PEOPLE.gloitUrl, external: true },
+  { label: "열정의시간", href: "/time" },
 ];
+
+function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
+  return NAV.map((n) =>
+    n.external ? (
+      <a
+        key={n.href}
+        href={n.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={onNavigate}
+      >
+        {n.label}
+      </a>
+    ) : (
+      <Link key={n.href} href={n.href} onClick={onNavigate}>
+        {n.label}
+      </Link>
+    ),
+  );
+}
 
 export default function PplHeader() {
   const [open, setOpen] = useState(false);
@@ -35,11 +56,7 @@ export default function PplHeader() {
         </Link>
 
         <nav className="ppl-header__nav">
-          {NAV.map((n) => (
-            <Link key={n.href} href={n.href}>
-              {n.label}
-            </Link>
-          ))}
+          <NavLinks />
           <a
             href={KAKAO_URL}
             target="_blank"
@@ -83,11 +100,7 @@ export default function PplHeader() {
           </button>
         </div>
         <nav className="ppl-drawer__nav">
-          {NAV.map((n) => (
-            <Link key={n.href} href={n.href} onClick={() => setOpen(false)}>
-              {n.label}
-            </Link>
-          ))}
+          <NavLinks onNavigate={() => setOpen(false)} />
           <a
             href={KAKAO_URL}
             target="_blank"
