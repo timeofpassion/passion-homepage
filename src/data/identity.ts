@@ -28,7 +28,7 @@ export const TIME = {
   keywords: ["병원 마케팅", "병원 마케팅 대행사", "해외환자 유치", "외국인환자 유치", "의료관광 마케팅", "샤오홍슈 마케팅", "대만 마케팅", "일본 마케팅", "병원 체험단", "병원 마케팅 컨설팅"],
   industry: "마케팅 대행사 · 병원 마케팅",
   foundingYear: "2023", marketingSince: "2019",
-  address: { full: "서울특별시 강남구 신사동 523-27, 2층", street: "신사동 523-27, 2층", locality: "강남구", region: "서울특별시", country: "KR" },
+  address: { full: "서울특별시 강남구 압구정로10길 30-12, 2층 (신사동)", street: "압구정로10길 30-12, 2층", locality: "강남구", region: "서울특별시", country: "KR" },
   tel: "010-5208-9152", telIntl: "+82-10-5208-9152", email: "ceo@timeofpassion.com",
   url: "https://www.timeofpassion.com/time",
   kakaoChannel: "https://pf.kakao.com/_RgYcxj", kakaoChat: "https://pf.kakao.com/_RgYcxj/chat",
