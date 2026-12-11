@@ -1,0 +1,61 @@
+/* 이전한 서비스에만 적용하는 /time 다크 테마. */
+.time-influencer {
+  --inf-line: rgba(255, 255, 255, 0.12);
+  --inf-muted: rgba(255, 255, 255, 0.7);
+  color: #fff;
+}
+.time-influencer main { padding-top: 100px; }
+.inf-container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.inf-nav { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 14px; }
+.inf-nav a { color: var(--inf-muted); text-decoration: none; padding: 8px 0; }
+.inf-nav a:hover, .inf-reset { color: #E63329; }
+.inf-section { padding: 72px 0; }
+.inf-eyebrow { display: inline-block; color: #E63329; font-size: 13px; font-weight: 800; letter-spacing: .12em; margin-bottom: 12px; }
+.inf-section-title { font-size: clamp(1.6rem, 4vw, 2.8rem); font-weight: 900; line-height: 1.3; margin-bottom: 16px; }
+.inf-section-sub { max-width: 680px; font-size: 16px; line-height: 1.75; color: var(--inf-muted); }
+.inf-btn { display: inline-flex; justify-content: center; align-items: center; max-width: 100%; gap: 8px; padding: 14px 24px; border-radius: 10px; font-weight: 800; text-decoration: none; background: #E63329; color: #fff; }
+.inf-btn:hover { filter: brightness(1.15); }
+.inf-btn--ghost { background: transparent; border: 1px solid var(--inf-line); }
+.inf-svc-grid, .inf-why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 18px; margin-top: 32px; }
+.inf-svc-card, .inf-why-card, .inf-card { min-width: 0; border: 1px solid var(--inf-line); border-radius: 16px; background: rgba(255, 255, 255, .03); }
+.inf-svc-card, .inf-why-card { padding: 24px; }
+.inf-svc-card__num { color: #E63329; font-weight: 800; margin-bottom: 12px; }
+.inf-svc-card__title, .inf-why-card__title { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+.inf-svc-card__desc, .inf-why-card__desc { color: var(--inf-muted); font-size: 14px; line-height: 1.7; }
+.inf-center { text-align: center; }
+.inf-cta-band { text-align: center; padding: 64px 0; border-top: 1px solid var(--inf-line); background: rgba(230, 51, 41, .12); }
+.inf-cta-band h2 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 900; }
+.inf-cta-band p { margin: 16px 0 24px; color: var(--inf-muted); }
+.inf-filter { display: grid; gap: 16px; margin-top: 32px; }
+.inf-filter__row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.inf-filter__label { min-width: 52px; font-size: 13px; color: var(--inf-muted); font-weight: 800; }
+.inf-chip { border: 1px solid var(--inf-line); border-radius: 20px; padding: 9px 16px; font-size: 14px; background: rgba(255,255,255,.04); color: #fff; cursor: pointer; }
+.inf-chip:hover, .inf-chip.is-active { background: #E63329; border-color: #E63329; }
+.inf-result-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; }
+.inf-result-count, .inf-empty { color: var(--inf-muted); }
+.inf-empty { text-align: center; padding: 60px 0; }
+.inf-reset { border: 0; background: transparent; padding: 8px; cursor: pointer; font-size: 14px; }
+.inf-inf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
+.inf-card { display: flex; flex-direction: column; overflow: hidden; }
+.inf-card__photo { position: relative; aspect-ratio: 1; background-size: cover; background-position: center; background-color: rgba(255,255,255,.08); }
+.inf-card__flag { position: absolute; top: 10px; left: 10px; background: #fff; padding: 5px; border-radius: 6px; }
+.inf-card__excl { position: absolute; top: 10px; right: 10px; background: #E63329; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; }
+.inf-card__body { display: flex; flex-direction: column; flex: 1; gap: 8px; padding: 16px; }
+.inf-card__name { font-size: 16px; font-weight: 800; }
+.inf-card__one { font-size: 13px; color: var(--inf-muted); line-height: 1.6; }
+.inf-card__cats, .inf-card__channels { display: flex; flex-wrap: wrap; gap: 6px; }
+.inf-card__channels { margin-top: auto; padding-top: 8px; }
+.inf-tag, .inf-chan { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,.08); border-radius: 12px; padding: 5px 9px; font-size: 11px; }
+.inf-chan__ic { width: 14px; height: 14px; flex-shrink: 0; mask-repeat: no-repeat; mask-size: contain; mask-position: center; }
+.inf-prepnote { display: flex; align-items: flex-start; gap: 12px; margin-top: 24px; border: 1px solid var(--inf-line); border-radius: 12px; padding: 16px; background: rgba(230,51,41,.08); }
+.inf-prepnote__badge { flex-shrink: 0; background: #E63329; border-radius: 12px; padding: 4px 10px; font-size: 12px; font-weight: 800; }
+.inf-prepnote p { font-size: 13px; line-height: 1.7; color: var(--inf-muted); }
+@media (max-width: 1023px) {
+  .inf-inf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .time-influencer main { padding-top: 88px; }
+  .inf-section { padding: 48px 0; }
+  .inf-inf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .inf-card__body { padding: 12px; }
+}

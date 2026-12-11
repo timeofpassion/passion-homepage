@@ -420,6 +420,7 @@ export default async function Home() {
                         <Link href="/time/overseas-marketing" style={{ color: "#fff", fontSize: ".85rem", fontWeight: 800 }}>해외마케팅 자세히 →</Link>
                       </>
                     )}
+                    {i === 2 && <Link href="/time/experience-group" style={{ display: "inline-block", marginTop: "1rem", color: "#fff", fontSize: ".85rem", fontWeight: 800 }}>인플루언서·체험단 자세히 →</Link>}
                     {i === 4 && <span style={{ display: "inline-block", marginTop: "1rem", padding: "5px 10px", border: "1px solid rgba(231,196,106,.4)", fontSize: ".75rem", color: "#E7C46A" }}>교육 과정 공개 준비 중</span>}
                   </article>
                 );

@@ -11,10 +11,10 @@ const KAKAO_URL = "https://pf.kakao.com/_RgYcxj/chat";
 // ⚠️ 본문은 사이트 공개 사실만 사용(왕홍 수·단가·성과수치 창작 금지). 마케팅 회사이므로 스키마는 ProfessionalService/Service 만 사용.
 export const metadata: Metadata = {
   title: {
-    absolute: "왕홍 마케팅·샤오홍슈 체험단 대행 | 열정의사람들",
+    absolute: "왕홍 마케팅·샤오홍슈 체험단 대행 | 열정의시간",
   },
   description:
-    "왕홍(KOL) 마케팅·샤오홍슈 체험단 대행. 중국 현지에서 직접 운영하는 크리에이터 풀로 샤오홍슈·더우인·웨이보 캠페인을 섭외부터 성과 리포트까지 원스톱으로 실행합니다. 에이전시 재하청 없음.",
+    "열정의시간의 왕홍(KOL) 마케팅·샤오홍슈 체험단 대행. 중국 현지에서 직접 운영하는 크리에이터 풀로 샤오홍슈·더우인·웨이보 캠페인을 섭외부터 성과 리포트까지 원스톱으로 실행합니다. 에이전시 재하청 없음. 2019년부터 병원 마케팅 · 2023년 설립.",
   keywords: [
     "왕홍 마케팅",
     "왕홍 마케팅 대행사",
@@ -30,22 +30,22 @@ export const metadata: Metadata = {
     "중국 마케팅 대행사",
   ],
   alternates: {
-    canonical: "https://www.timeofpassion.com/people/wanghong-marketing",
+    canonical: "https://www.timeofpassion.com/time/wanghong-marketing",
   },
   openGraph: {
-    title: "왕홍 마케팅·샤오홍슈 체험단 대행 | 열정의사람들",
+    title: "왕홍 마케팅·샤오홍슈 체험단 대행 | 열정의시간",
     description:
-      "중국 현지 크리에이터를 직접 운영하는 왕홍(KOL) 마케팅·샤오홍슈 체험단 전문. 섭외→현지화→발행→리포트 원스톱.",
-    url: "https://www.timeofpassion.com/people/wanghong-marketing",
-    siteName: "열정의사람들",
+      "열정의시간이 중국 현지 크리에이터를 직접 운영하는 왕홍(KOL) 마케팅·샤오홍슈 체험단 전문. 섭외→현지화→발행→리포트 원스톱.",
+    url: "https://www.timeofpassion.com/time/wanghong-marketing",
+    siteName: "열정의시간",
     locale: "ko_KR",
     type: "website",
     images: [
       {
-        url: "/people/og-people-v2.jpg",
+        url: "/time/og-time-v2.jpg",
         width: 1200,
         height: 630,
-        alt: "열정의사람들 — 왕홍 마케팅·샤오홍슈 체험단 대행",
+        alt: "열정의시간 — 왕홍 마케팅·샤오홍슈 체험단 대행",
       },
     ],
   },
@@ -59,15 +59,15 @@ const jsonLd = {
     {
       "@type": "Service",
       "@id":
-        "https://www.timeofpassion.com/people/wanghong-marketing/#service",
+        "https://www.timeofpassion.com/time/wanghong-marketing/#service",
       name: "왕홍(KOL)·샤오홍슈 체험단 마케팅 대행",
       serviceType: "왕홍 마케팅",
       description:
         "중국 현지에서 직접 운영하는 크리에이터(왕홍·KOL) 풀로 샤오홍슈·더우인·웨이보 캠페인을 섭외·현지화·발행·성과 리포트까지 원스톱으로 실행하는 왕홍 마케팅·체험단 대행 서비스.",
       provider: {
         "@type": "ProfessionalService",
-        name: "열정의사람들",
-        url: "https://www.timeofpassion.com/people",
+        name: "열정의시간",
+        url: "https://www.timeofpassion.com/time",
         parentOrganization: {
           "@type": "Organization",
           name: "PASSION GROUP",
@@ -123,14 +123,14 @@ const jsonLd = {
         {
           "@type": "ListItem",
           position: 1,
-          name: "열정의사람들",
-          item: "https://www.timeofpassion.com/people",
+          name: "열정의시간",
+          item: "https://www.timeofpassion.com/time",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "왕홍 마케팅·샤오홍슈 체험단 대행",
-          item: "https://www.timeofpassion.com/people/wanghong-marketing",
+          item: "https://www.timeofpassion.com/time/wanghong-marketing",
         },
       ],
     },
@@ -188,7 +188,7 @@ const PLATFORMS = [
 const WANGHONG_FAQ = [
   {
     q: "왕홍 마케팅·체험단 대행사는 어디가 잘하나요?",
-    a: "왕홍 마케팅은 ‘중국 현지 크리에이터를 실제로 직접 운영하는가’가 핵심입니다. 열정의사람들은 에이전시 재하청 없이 중국 현지의 왕홍·KOL 풀을 직접 관리하며, 샤오홍슈·더우인·웨이보 캠페인을 섭외부터 성과 리포트까지 한 팀이 원스톱으로 진행합니다. 병원·기업·관공서까지 분야를 가리지 않고, 단순 노출이 아니라 문의·방문·구매 전환을 목표로 설계합니다.",
+    a: "왕홍 마케팅은 ‘중국 현지 크리에이터를 실제로 직접 운영하는가’가 핵심입니다. 열정의시간은 에이전시 재하청 없이 중국 현지의 왕홍·KOL 풀을 직접 관리하며, 샤오홍슈·더우인·웨이보 캠페인을 섭외부터 성과 리포트까지 한 팀이 원스톱으로 진행합니다. 병원·기업·관공서까지 분야를 가리지 않고, 단순 노출이 아니라 문의·방문·구매 전환을 목표로 설계합니다.",
   },
   {
     q: "왕홍(샤오홍슈) 체험단은 어떻게 섭외·진행되나요?",
@@ -200,7 +200,7 @@ const WANGHONG_FAQ = [
   },
   {
     q: "중국뿐 아니라 대만 왕홍·인플루언서도 되나요?",
-    a: "네. 열정의사람들은 중국과 함께 대만(번체) 시장도 운영합니다. 대만은 인스타그램·유튜브와 함께 Dcard·Threads 등 현지 커뮤니티 영향력이 커, 각 플랫폼 특성에 맞춰 진행합니다.",
+    a: "네. 열정의시간은 중국과 함께 대만(번체) 시장도 운영합니다. 대만은 인스타그램·유튜브와 함께 Dcard·Threads 등 현지 커뮤니티 영향력이 커, 각 플랫폼 특성에 맞춰 진행합니다.",
   },
   {
     q: "왕홍 마케팅 비용은 어떻게 되나요?",
@@ -217,9 +217,9 @@ export default function WanghongMarketingPage() {
       />
 
       {/* HERO (서브) — 텍스트 + 컨셉 이미지 2단(모바일 스택) */}
-      <section className="ppl-section ppl-fadeup" style={{ paddingBottom: 0 }}>
+      <section className="inf-section" style={{ paddingBottom: 0 }}>
         <div
-          className="ppl-container"
+          className="inf-container"
           style={{
             display: "flex",
             gap: "2.5rem",
@@ -228,11 +228,11 @@ export default function WanghongMarketingPage() {
           }}
         >
           <div style={{ flex: "1 1 340px", minWidth: 0 }}>
-            <span className="ppl-eyebrow">王红 · KOL MARKETING</span>
-            <h1 className="ppl-section-title">
+            <span className="inf-eyebrow">王红 · KOL MARKETING</span>
+            <h1 className="inf-section-title">
               왕홍(샤오홍슈) 마케팅·체험단 대행
             </h1>
-            <p className="ppl-section-sub">
+            <p className="inf-section-sub">
               중국 현지에서 직접 운영하는 왕홍·KOL 풀로, 샤오홍슈·더우인·웨이보
               캠페인을 섭외부터 성과 리포트까지 원스톱으로 실행합니다.
               에이전시 재하청은 없습니다.
@@ -242,7 +242,7 @@ export default function WanghongMarketingPage() {
                 href={KAKAO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ppl-btn ppl-btn--red"
+                className="inf-btn inf-btn--red"
               >
                 카카오톡 무료 상담 →
               </a>
@@ -329,30 +329,30 @@ export default function WanghongMarketingPage() {
       <DirectAnswer
         eyebrow="ABOUT"
         question="왕홍 마케팅·체험단 대행사는 어디가 잘하나요?"
-        answer="왕홍 마케팅은 ‘중국 현지 크리에이터를 실제로 직접 운영하는가’로 갈립니다. 열정의사람들은 에이전시 재하청 없이 중국 현지의 왕홍·KOL 풀을 직접 관리하며, 샤오홍슈·더우인·웨이보 캠페인을 섭외·현지화·발행·성과 리포트까지 한 팀이 원스톱으로 진행합니다. ‘번역’이 아닌 ‘현지화’로, 병원·기업·관공서의 단순 노출이 아니라 문의·방문·구매 전환까지 설계하는 것이 핵심 차별점입니다."
-        accent="#1e63c8"
-        color="#0f172a"
-        subColor="#475569"
-        background="#ffffff"
+        answer="왕홍 마케팅은 ‘중국 현지 크리에이터를 실제로 직접 운영하는가’로 갈립니다. 열정의시간은 에이전시 재하청 없이 중국 현지의 왕홍·KOL 풀을 직접 관리하며, 샤오홍슈·더우인·웨이보 캠페인을 섭외·현지화·발행·성과 리포트까지 한 팀이 원스톱으로 진행합니다. ‘번역’이 아닌 ‘현지화’로, 병원·기업·관공서의 단순 노출이 아니라 문의·방문·구매 전환까지 설계하는 것이 핵심 차별점입니다."
+        accent="#E63329"
+        color="#ffffff"
+        subColor="rgba(255,255,255,0.7)"
+        background="transparent"
       />
 
       {/* WHAT — 왕홍/샤오홍슈란 + 플랫폼 */}
-      <section className="ppl-section" style={{ background: "#f8fafc" }}>
-        <div className="ppl-container">
-          <span className="ppl-eyebrow">PLATFORM</span>
-          <h2 className="ppl-section-title">
+      <section className="inf-section" style={{ background: "rgba(255,255,255,0.02)" }}>
+        <div className="inf-container">
+          <span className="inf-eyebrow">PLATFORM</span>
+          <h2 className="inf-section-title">
             중국 소비자는 검색이 아니라 ‘후기’로 고릅니다
           </h2>
-          <p className="ppl-section-sub">
+          <p className="inf-section-sub">
             그래서 왕홍(KOL) 마케팅의 시작점은 샤오홍슈입니다. 단순 SNS가 아니라
             후기 기반 검색엔진·커뮤니티·커머스가 결합된 플랫폼이라, 저장·검색되는
             콘텐츠 구조로 설계해야 실제 유입으로 이어집니다.
           </p>
-          <div className="ppl-svc-grid">
+          <div className="inf-svc-grid">
             {PLATFORMS.map((p) => (
-              <div key={p.name} className="ppl-svc-card">
-                <div className="ppl-svc-card__title">{p.name}</div>
-                <p className="ppl-svc-card__desc">{p.note}</p>
+              <div key={p.name} className="inf-svc-card">
+                <div className="inf-svc-card__title">{p.name}</div>
+                <p className="inf-svc-card__desc">{p.note}</p>
               </div>
             ))}
           </div>
@@ -360,17 +360,17 @@ export default function WanghongMarketingPage() {
       </section>
 
       {/* WHY — 차별점 */}
-      <section className="ppl-section">
-        <div className="ppl-container">
-          <span className="ppl-eyebrow">WHY US</span>
-          <h2 className="ppl-section-title">
-            왕홍 마케팅, 왜 열정의사람들인가
+      <section className="inf-section">
+        <div className="inf-container">
+          <span className="inf-eyebrow">WHY US</span>
+          <h2 className="inf-section-title">
+            왕홍 마케팅, 왜 열정의시간인가
           </h2>
-          <div className="ppl-why-grid">
+          <div className="inf-why-grid">
             {WHY.map((w) => (
-              <div key={w.title} className="ppl-why-card">
-                <div className="ppl-why-card__title">{w.title}</div>
-                <p className="ppl-why-card__desc">{w.desc}</p>
+              <div key={w.title} className="inf-why-card">
+                <div className="inf-why-card__title">{w.title}</div>
+                <p className="inf-why-card__desc">{w.desc}</p>
               </div>
             ))}
           </div>
@@ -378,25 +378,25 @@ export default function WanghongMarketingPage() {
       </section>
 
       {/* PROCESS — 4단계 */}
-      <section className="ppl-section" style={{ background: "#f8fafc" }}>
-        <div className="ppl-container">
-          <span className="ppl-eyebrow">PROCESS</span>
-          <h2 className="ppl-section-title">섭외부터 리포트까지, 한 팀이</h2>
-          <p className="ppl-section-sub">
+      <section className="inf-section" style={{ background: "rgba(255,255,255,0.02)" }}>
+        <div className="inf-container">
+          <span className="inf-eyebrow">PROCESS</span>
+          <h2 className="inf-section-title">섭외부터 리포트까지, 한 팀이</h2>
+          <p className="inf-section-sub">
             여러 업체와 따로 소통할 필요 없이, 한 팀이 끝까지 책임집니다.
           </p>
-          <div className="ppl-svc-grid">
+          <div className="inf-svc-grid">
             {STEPS.map((s) => (
-              <div key={s.no} className="ppl-svc-card">
-                <div className="ppl-svc-card__num">STEP {s.no}</div>
-                <div className="ppl-svc-card__title">{s.title}</div>
-                <p className="ppl-svc-card__desc">{s.desc}</p>
+              <div key={s.no} className="inf-svc-card">
+                <div className="inf-svc-card__num">STEP {s.no}</div>
+                <div className="inf-svc-card__title">{s.title}</div>
+                <p className="inf-svc-card__desc">{s.desc}</p>
               </div>
             ))}
           </div>
-          <div className="ppl-center" style={{ marginTop: "2rem" }}>
-            <Link href="/people" className="ppl-btn ppl-btn--ghost">
-              ← 열정의사람들 전체 서비스
+          <div className="inf-center" style={{ marginTop: "2rem" }}>
+            <Link href="/time" className="inf-btn inf-btn--ghost">
+              ← 열정의시간 전체 서비스
             </Link>
           </div>
         </div>
@@ -407,24 +407,24 @@ export default function WanghongMarketingPage() {
         eyebrow="FAQ"
         title="왕홍 마케팅 자주 묻는 질문"
         items={WANGHONG_FAQ}
-        accent="#1e63c8"
-        color="#0f172a"
-        subColor="#475569"
-        background="#ffffff"
-        borderColor="rgba(15,23,42,0.1)"
+        accent="#E63329"
+        color="#ffffff"
+        subColor="rgba(255,255,255,0.7)"
+        background="transparent"
+        borderColor="rgba(255,255,255,0.12)"
       />
-      <LastUpdated date="2026.07.06" color="#94a3b8" background="#ffffff" />
+      <LastUpdated date="2026.12.11" color="#94a3b8" background="transparent" />
 
       {/* CTA BAND */}
-      <section className="ppl-cta-band">
-        <div className="ppl-container">
+      <section className="inf-cta-band">
+        <div className="inf-container">
           <h2>왕홍 마케팅, 지금 시작하세요</h2>
           <p>중국 현지 왕홍·KOL이 캠페인 목표에 맞게 기다리고 있습니다.</p>
           <a
             href={KAKAO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="ppl-btn"
+            className="inf-btn"
           >
             카카오톡 무료 상담 →
           </a>

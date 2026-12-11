@@ -66,12 +66,12 @@ export default function InfluencerFilter({ data }: { data: Influencer[] }) {
 
   return (
     <div>
-      <div className="ppl-filter">
-        <div className="ppl-filter__row">
-          <span className="ppl-filter__label">국가</span>
+      <div className="inf-filter">
+        <div className="inf-filter__row">
+          <span className="inf-filter__label">국가</span>
           <button
             type="button"
-            className={`ppl-chip ${country === "ALL" ? "is-active" : ""}`}
+            className={`inf-chip ${country === "ALL" ? "is-active" : ""}`}
             onClick={() => setCountry("ALL")}
           >
             전체
@@ -80,7 +80,7 @@ export default function InfluencerFilter({ data }: { data: Influencer[] }) {
             <button
               key={c}
               type="button"
-              className={`ppl-chip ${country === c ? "is-active" : ""}`}
+              className={`inf-chip ${country === c ? "is-active" : ""}`}
               onClick={() => setCountry(c)}
             >
               {COUNTRY_LABEL[c]}
@@ -89,11 +89,11 @@ export default function InfluencerFilter({ data }: { data: Influencer[] }) {
         </div>
 
         {platforms.length > 0 && (
-          <div className="ppl-filter__row">
-            <span className="ppl-filter__label">플랫폼</span>
+          <div className="inf-filter__row">
+            <span className="inf-filter__label">플랫폼</span>
             <button
               type="button"
-              className={`ppl-chip ${platform === "ALL" ? "is-active" : ""}`}
+              className={`inf-chip ${platform === "ALL" ? "is-active" : ""}`}
               onClick={() => setPlatform("ALL")}
             >
               전체
@@ -102,7 +102,7 @@ export default function InfluencerFilter({ data }: { data: Influencer[] }) {
               <button
                 key={p}
                 type="button"
-                className={`ppl-chip ${platform === p ? "is-active" : ""}`}
+                className={`inf-chip ${platform === p ? "is-active" : ""}`}
                 onClick={() => setPlatform(p)}
               >
                 {PLATFORM_LABEL[p]}
@@ -112,13 +112,13 @@ export default function InfluencerFilter({ data }: { data: Influencer[] }) {
         )}
 
         {categories.length > 0 && (
-          <div className="ppl-filter__row">
-            <span className="ppl-filter__label">분야</span>
+          <div className="inf-filter__row">
+            <span className="inf-filter__label">분야</span>
             {categories.map((c) => (
               <button
                 key={c}
                 type="button"
-                className={`ppl-chip ppl-chip--cat ${
+                className={`inf-chip inf-chip--cat ${
                   cats.has(c) ? "is-active" : ""
                 }`}
                 onClick={() => toggleCat(c)}
@@ -130,21 +130,21 @@ export default function InfluencerFilter({ data }: { data: Influencer[] }) {
         )}
       </div>
 
-      <div className="ppl-result-bar">
-        <p className="ppl-result-count">
+      <div className="inf-result-bar">
+        <p className="inf-result-count">
           총 <b>{filtered.length}</b>명
         </p>
         {dirty && (
-          <button type="button" className="ppl-reset" onClick={reset}>
+          <button type="button" className="inf-reset" onClick={reset}>
             필터 초기화 ✕
           </button>
         )}
       </div>
 
       {filtered.length === 0 ? (
-        <div className="ppl-empty">조건에 맞는 인플루언서가 없습니다.</div>
+        <div className="inf-empty">조건에 맞는 인플루언서가 없습니다.</div>
       ) : (
-        <div className="ppl-inf-grid">
+        <div className="inf-inf-grid">
           {filtered.map((inf) => (
             <InfluencerCard key={inf.id} inf={inf} />
           ))}

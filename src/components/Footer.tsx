@@ -19,7 +19,7 @@ export default function Footer() {
           <p>
             {TIME.services.map((service) => (
               <span key={service} style={{ display: "block" }}>
-                <Link href="/time#services">{service.split(" (")[0]}</Link>
+                <Link href={service.startsWith("인플루언서") ? "/time/experience-group" : "/time#services"}>{service.split(" (")[0]}</Link>
               </span>
             ))}
             <span style={{ display: "block" }}>

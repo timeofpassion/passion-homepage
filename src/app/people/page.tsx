@@ -24,10 +24,6 @@ const PEOPLE_FAQ = [
     q: "글로잇(GLOIT)은 무엇인가요?",
     a: "열정의사람들이 운영하는 해외 손님 유치 플랫폼입니다. 매장과 브랜드가 이미지·영상 제작, 나라별 채널 글쓰기, 다국어 응대·통역을 한곳에서 직접 할 수 있습니다. 자세한 내용은 gloit.co.kr 에서 볼 수 있습니다.",
   },
-  {
-    q: "인플루언서·체험단 마케팅은 어디에 문의하나요?",
-    a: "병원·브랜드 인플루언서·체험단 마케팅은 열정의시간(timeofpassion.com/time)이 맡습니다. 카카오톡 채널로 문의하시면 담당자가 안내합니다.",
-  },
 ];
 
 // og:url 을 요청 주소(쿼리 포함)에 맞춰 동적 생성 → 카카오 캐시 ?v= 우회 갱신 지원.
@@ -144,11 +140,10 @@ export default function PeopleHome() {
         </div>
       </section>
 
-      {/* 2026-12-10 대표 결정 — 인플루언서 소개는 열정의시간으로 옮김. 옛 인플루언서 쪽(/people/influencers 등)은 경로 유지, 이전 작업은 별도. */}
       <section className="ppl-time-note">
         <div className="ppl-container">
-          <p>병원·브랜드 인플루언서·체험단 마케팅은 열정의시간이 맡습니다.</p>
-          <Link href="/time">열정의시간 바로가기 →</Link>
+          <p>인플루언서·체험단은 열정의시간에서 합니다</p>
+          <Link href="/time/experience-group">인플루언서·체험단 바로가기 →</Link>
         </div>
       </section>
 

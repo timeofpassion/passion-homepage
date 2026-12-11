@@ -1,4 +1,4 @@
-// 열정의사람들 — 타입·라벨 + 폴백(샘플) 데이터
+// 열정의시간 — 타입·라벨 + 폴백(샘플) 데이터
 // 실데이터는 인트라넷 운영관리(/influencers)에서 "홈페이지 공개" 토글을 켠 인플루언서를
 // /api/public/influencers 로 받아온다(→ people-data.ts). 인트라넷 연동 실패 시 아래 샘플로 폴백한다.
 
@@ -132,7 +132,7 @@ export const CLIENT_TYPE_LABEL: Record<ClientType, string> = {
 export const SAMPLE_INFLUENCERS: Influencer[] = [
   {
     id: "kr-001",
-    profileImage: "/people/influencers/kr-001.webp",
+    profileImage: "/time/influencers/kr-001.webp",
     name: "이수민",
     country: "KR",
     categories: ["체험단", "뷰티"],
@@ -145,7 +145,7 @@ export const SAMPLE_INFLUENCERS: Influencer[] = [
   },
   {
     id: "kr-002",
-    profileImage: "/people/influencers/kr-002.webp",
+    profileImage: "/time/influencers/kr-002.webp",
     name: "정현맘",
     country: "KR",
     categories: ["기자단", "라이프"],
@@ -155,7 +155,7 @@ export const SAMPLE_INFLUENCERS: Influencer[] = [
   },
   {
     id: "jp-001",
-    profileImage: "/people/influencers/jp-001.webp",
+    profileImage: "/time/influencers/jp-001.webp",
     name: "사쿠라 미오",
     country: "JP",
     categories: ["뷰티"],
@@ -168,7 +168,7 @@ export const SAMPLE_INFLUENCERS: Influencer[] = [
   },
   {
     id: "jp-002",
-    profileImage: "/people/influencers/jp-002.webp",
+    profileImage: "/time/influencers/jp-002.webp",
     name: "타카하시 렌",
     country: "JP",
     categories: ["라이프", "여행"],
@@ -181,7 +181,7 @@ export const SAMPLE_INFLUENCERS: Influencer[] = [
   },
   {
     id: "jp-003",
-    profileImage: "/people/influencers/jp-003.webp",
+    profileImage: "/time/influencers/jp-003.webp",
     name: "유이",
     country: "JP",
     categories: ["패션"],
@@ -191,7 +191,7 @@ export const SAMPLE_INFLUENCERS: Influencer[] = [
   },
   {
     id: "cn-001",
-    profileImage: "/people/influencers/cn-001.webp",
+    profileImage: "/time/influencers/cn-001.webp",
     name: "린샤오 (林小)",
     country: "CN",
     categories: ["뷰티"],
@@ -204,7 +204,7 @@ export const SAMPLE_INFLUENCERS: Influencer[] = [
   },
   {
     id: "cn-002",
-    profileImage: "/people/influencers/cn-002.webp",
+    profileImage: "/time/influencers/cn-002.webp",
     name: "왕레이 (王磊)",
     country: "CN",
     categories: ["푸드", "여행"],
@@ -214,7 +214,7 @@ export const SAMPLE_INFLUENCERS: Influencer[] = [
   },
   {
     id: "cn-003",
-    profileImage: "/people/influencers/cn-003.webp",
+    profileImage: "/time/influencers/cn-003.webp",
     name: "천위 (陈雨)",
     country: "CN",
     categories: ["라이프"],
@@ -224,7 +224,7 @@ export const SAMPLE_INFLUENCERS: Influencer[] = [
   },
   {
     id: "tw-001",
-    profileImage: "/people/influencers/tw-001.webp",
+    profileImage: "/time/influencers/tw-001.webp",
     name: "샤오메이 (小美)",
     country: "TW",
     categories: ["뷰티", "라이프"],
@@ -237,7 +237,7 @@ export const SAMPLE_INFLUENCERS: Influencer[] = [
   },
   {
     id: "tw-002",
-    profileImage: "/people/influencers/tw-002.webp",
+    profileImage: "/time/influencers/tw-002.webp",
     name: "아룬 (阿倫)",
     country: "TW",
     categories: ["푸드"],
@@ -247,7 +247,7 @@ export const SAMPLE_INFLUENCERS: Influencer[] = [
   },
   {
     id: "tw-003",
-    profileImage: "/people/influencers/tw-003.webp",
+    profileImage: "/time/influencers/tw-003.webp",
     name: "지아지아 (佳佳)",
     country: "TW",
     categories: ["여행", "라이프"],
@@ -257,7 +257,7 @@ export const SAMPLE_INFLUENCERS: Influencer[] = [
   },
   {
     id: "jp-004",
-    profileImage: "/people/influencers/jp-004.webp",
+    profileImage: "/time/influencers/jp-004.webp",
     name: "모모카",
     country: "JP",
     categories: ["푸드"],
@@ -357,38 +357,38 @@ export const PORTFOLIO: Portfolio[] = [
 // 완전히 분리해 "기존 AI와 같은 얼굴" 중복을 없앴다. 성별·연령대별로 넉넉히 둬서, 같은 세그먼트
 // 인원이 늘어도 같은 화면에 같은 얼굴이 안 나오게 한다(assignPortraits 가 세그먼트별 순차 배정).
 const PORTRAITS_FEMALE_YOUNG = [
-  "/people/influencers/ai-fy-01.webp",
-  "/people/influencers/ai-fy-02.webp",
-  "/people/influencers/ai-fy-03.webp",
-  "/people/influencers/ai-fy-04.webp",
-  "/people/influencers/ai-fy-05.webp",
-  "/people/influencers/ai-fy-06.webp",
-  "/people/influencers/ai-fy-07.webp",
-  "/people/influencers/ai-fy-08.webp",
-  "/people/influencers/ai-fy-09.webp",
-  "/people/influencers/ai-fy-10.webp",
-  "/people/influencers/ai-fy-11.webp",
-  "/people/influencers/ai-fy-12.webp",
-  "/people/influencers/ai-fy-13.webp",
-  "/people/influencers/ai-fy-14.webp",
-  "/people/influencers/ai-fy-15.webp",
-  "/people/influencers/ai-fy-16.webp",
-  "/people/influencers/ai-fy-17.webp",
-  "/people/influencers/ai-fy-18.webp",
+  "/time/influencers/ai-fy-01.webp",
+  "/time/influencers/ai-fy-02.webp",
+  "/time/influencers/ai-fy-03.webp",
+  "/time/influencers/ai-fy-04.webp",
+  "/time/influencers/ai-fy-05.webp",
+  "/time/influencers/ai-fy-06.webp",
+  "/time/influencers/ai-fy-07.webp",
+  "/time/influencers/ai-fy-08.webp",
+  "/time/influencers/ai-fy-09.webp",
+  "/time/influencers/ai-fy-10.webp",
+  "/time/influencers/ai-fy-11.webp",
+  "/time/influencers/ai-fy-12.webp",
+  "/time/influencers/ai-fy-13.webp",
+  "/time/influencers/ai-fy-14.webp",
+  "/time/influencers/ai-fy-15.webp",
+  "/time/influencers/ai-fy-16.webp",
+  "/time/influencers/ai-fy-17.webp",
+  "/time/influencers/ai-fy-18.webp",
 ];
 const PORTRAITS_MALE_YOUNG = [
-  "/people/influencers/ai-m-01.webp",
-  "/people/influencers/ai-m-02.webp",
-  "/people/influencers/ai-m-03.webp",
-  "/people/influencers/ai-m-04.webp",
+  "/time/influencers/ai-m-01.webp",
+  "/time/influencers/ai-m-02.webp",
+  "/time/influencers/ai-m-03.webp",
+  "/time/influencers/ai-m-04.webp",
 ];
 const PORTRAITS_FEMALE_SENIOR = [
-  "/people/influencers/ai-fs-01.webp", // 50대
-  "/people/influencers/ai-fs-02.webp", // 50대
-  "/people/influencers/ai-fs-03.webp", // 50대
-  "/people/influencers/ai-fs-04.webp", // 60대
-  "/people/influencers/ai-fs-05.webp", // 60대
-  "/people/influencers/ai-fs-06.webp", // 60대
+  "/time/influencers/ai-fs-01.webp", // 50대
+  "/time/influencers/ai-fs-02.webp", // 50대
+  "/time/influencers/ai-fs-03.webp", // 50대
+  "/time/influencers/ai-fs-04.webp", // 60대
+  "/time/influencers/ai-fs-05.webp", // 60대
+  "/time/influencers/ai-fs-06.webp", // 60대
 ];
 
 // (구) 호환용 — 전체 풀(성별 무관 호출부가 남아 있을 때)

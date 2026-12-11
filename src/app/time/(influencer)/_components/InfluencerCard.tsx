@@ -25,35 +25,35 @@ export default function InfluencerCard({ inf }: { inf: Influencer }) {
   const photo = inf.profileImage || pickPortrait(inf.id, inf.gender, inf.ageRange);
 
   return (
-    <article className="ppl-card">
+    <article className="inf-card">
       <div
-        className="ppl-card__photo"
+        className="inf-card__photo"
         style={{ backgroundImage: `url(${photo})` }}
       >
-        <span className="ppl-card__flag">
+        <span className="inf-card__flag">
           <Flag country={inf.country} size={22} />
         </span>
-        {inf.exclusive && <span className="ppl-card__excl">전속</span>}
+        {inf.exclusive && <span className="inf-card__excl">전속</span>}
       </div>
 
-      <div className="ppl-card__body">
-        <div className="ppl-card__name">{inf.name}</div>
-        <p className="ppl-card__one">{inf.oneLiner}</p>
+      <div className="inf-card__body">
+        <div className="inf-card__name">{inf.name}</div>
+        <p className="inf-card__one">{inf.oneLiner}</p>
 
-        <div className="ppl-card__cats">
+        <div className="inf-card__cats">
           {inf.categories.map((c) => (
-            <span key={c} className="ppl-tag">
+            <span key={c} className="inf-tag">
               {c}
             </span>
           ))}
         </div>
 
         {/* 채널·팔로워는 정보 표시용(직접 연락 방지를 위해 외부 링크 비활성). 플랫폼은 로고로 표시 */}
-        <div className="ppl-card__channels">
+        <div className="inf-card__channels">
           {inf.channels.map((ch, i) => (
-            <span key={i} className="ppl-chan" title={PLATFORM_LABEL[ch.platform]}>
+            <span key={i} className="inf-chan" title={PLATFORM_LABEL[ch.platform]}>
               <span
-                className="ppl-chan__ic"
+                className="inf-chan__ic"
                 role="img"
                 aria-label={PLATFORM_LABEL[ch.platform]}
                 style={{
