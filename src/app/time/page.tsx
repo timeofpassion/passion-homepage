@@ -338,7 +338,7 @@ export default async function Home() {
           <div style={{ position: "relative", zIndex: 1, maxWidth: 1180, width: "100%", margin: "0 auto", padding: "7rem 6% 5.5rem" }}>
             <p className="font-mono-sys" style={{ ...label, color: RED }}>MEDICAL MARKETING · KR CN JP TW EN</p>
             <h1 style={{ fontSize: "clamp(2.2rem, 5.6vw, 4.4rem)", fontWeight: 900, lineHeight: 1.15, letterSpacing: "-0.02em", maxWidth: 820, wordBreak: "keep-all" }}>
-              국내·해외 병원 마케팅,{" "}<span style={{ color: RED }}>한 팀이 운영합니다</span>
+              국내·해외 병원 마케팅,<br /><span style={{ color: RED, whiteSpace: "nowrap" }}>한 팀이 운영합니다</span>
             </h1>
             <p style={{ marginTop: 22, fontSize: "clamp(.95rem, 1.6vw, 1.15rem)", color: "rgba(255,255,255,.7)", maxWidth: 560, lineHeight: 1.7 }}>
               직접 하고 싶은 병원에는 AI 마케팅 시스템을 구축해 드립니다.
