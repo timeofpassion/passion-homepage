@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 const NAV_ITEMS: { label: string; href: string; quote?: boolean }[] = [
   { label: "서비스", href: "/time#services" },
   { label: "인플루언서·체험단", href: "/time/experience-group" },
+  { label: "AI 마케팅 구축", href: "/time/ai-marketing" },
   { label: "팀", href: "/time#team" },
   { label: "후기", href: "/time#testimonials" },
   { label: "인사이트", href: "/time/blog" },

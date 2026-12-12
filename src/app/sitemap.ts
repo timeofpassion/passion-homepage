@@ -6,7 +6,9 @@ export const revalidate = 3600;
 // page.tsx·같은 폴더 layout·주요 데이터 파일의 마지막 Git 수정일. 쪽을 고치면 이 날짜도 같이 고친다.
 const LASTMOD: Record<string, string> = {
   "/": "2026-12-10",
-  "/time": "2026-12-10",
+  "/time": "2026-12-12",
+  "/time/ai-marketing": "2026-12-12",
+  "/time/passio-crm": "2026-12-12",
   "/time/blog": "2026-12-10",
   "/time/portfolio": "2026-09-25",
   "/time/quote": "2026-09-16",
@@ -61,6 +63,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    ...["/time/ai-marketing", "/time/passio-crm"].map((path) => ({
+      url: `${baseUrl}${path}`,
+      lastModified: LASTMOD[path],
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     ...blogEntries,
     {
       url: `${baseUrl}/time/portfolio`,
