@@ -1,12 +1,13 @@
 import { TIME } from "@/data/identity";
 import type { Metadata } from "next";
+import { TIME_DESCRIPTION } from "./description";
 
 export const metadata: Metadata = {
   title: {
     default: "열정의시간 | 병원 마케팅 & 해외환자 유치 전문 에이전시",
     template: "%s | 열정의시간",
   },
-  description: TIME.short,
+  description: TIME_DESCRIPTION,
   keywords: [...new Set([
     ...TIME.keywords,
     "열정의시간",
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
   ])],
   openGraph: {
     title: "열정의시간 | 병원 마케팅 & 해외환자 유치 전문 에이전시",
-    description: TIME.short,
+    description: TIME_DESCRIPTION,
     url: "https://www.timeofpassion.com/time",
     siteName: "열정의시간",
     locale: "ko_KR",
@@ -95,7 +96,7 @@ const jsonLd = {
       url: TIME.url,
       logo: "https://www.timeofpassion.com/logo_passion.png",
       slogan: TIME.oneLine,
-      description: TIME.short,
+      description: TIME_DESCRIPTION,
       foundingDate: TIME.foundingYear,
       telephone: TIME.telIntl,
       email: TIME.email,

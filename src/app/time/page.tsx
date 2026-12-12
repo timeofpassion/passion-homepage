@@ -3,6 +3,7 @@ import { buildOpenGraph } from "@/lib/og";
 import BackgroundEffects from "@/components/BackgroundEffects";
 import Header from "@/components/Header";
 import { TIME } from "@/data/identity";
+import { TIME_DESCRIPTION } from "./description";
 
 // 루트 그룹 템플릿("%s | PASSION GROUP")을 우회해 열정의시간 단일 브랜딩 유지.
 // og:url 을 요청 주소(쿼리 포함)에 맞춰 동적 생성 → 카카오 캐시 ?v= 우회 갱신 지원.
@@ -19,7 +20,7 @@ export async function generateMetadata({
     openGraph: buildOpenGraph(
       {
         title: "열정의시간 | 병원 마케팅 & 해외환자 유치 전문 에이전시",
-        description: TIME.short,
+        description: TIME_DESCRIPTION,
         siteName: "열정의시간",
         locale: "ko_KR",
         type: "website",
@@ -680,7 +681,7 @@ export default async function Home() {
       <KakaoFloat />
       {/* SEO: 검색엔진 크롤러용 숨김 텍스트 (시맨틱 콘텐츠) */}
       <div className="sr-only" aria-hidden="false">
-        <h1>열정의시간 - 병원 전문 국내·해외 마케팅 회사</h1>
+        <h2>열정의시간 - 병원 전문 국내·해외 마케팅 회사</h2>
         {TIME.long.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         <h2>서비스</h2>
         <ul>{TIME.services.map((service) => <li key={service}>{service}</li>)}</ul>
