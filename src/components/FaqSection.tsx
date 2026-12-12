@@ -1,7 +1,9 @@
 // GEO/AEO FAQ 섹션 — "정보형 질의"(어떻게 하나요/어떤 기준)에 자답해 AI 인용을 노린다.
 // 본문은 전부 가시 텍스트(크롤 가능) + FAQPage 구조화데이터를 동일 내용으로 함께 emit.
 // 블로그 상세(/time/blog/[slug])의 FAQ 스타일과 동일 톤. 테마 색만 prop 주입.
-type FaqItem = { q: string; a: string };
+import Link from "next/link";
+
+type FaqItem = { q: string; a: string; href?: string };
 
 type Props = {
   eyebrow?: string;
@@ -85,7 +87,7 @@ export default function FaqSection({
               Q. {it.q}
             </h3>
             <p style={{ color: subColor, lineHeight: 1.8, fontWeight: 300 }}>
-              {it.a}
+              {it.href ? <Link href={it.href} style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>{it.a}</Link> : it.a}
             </p>
           </div>
         ))}

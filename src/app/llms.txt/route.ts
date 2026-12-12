@@ -47,6 +47,8 @@ export async function GET() {
     "",
     "### 주요 페이지",
     `- [${TIME.name}](${TIME.url})`,
+    `- [병원 AI 마케팅 시스템 구축](${BASE}/time/ai-marketing): 직접 마케팅하려는 병원을 위한 진단·구축·교육.`,
+    `- [파씨오 CRM](${BASE}/time/passio-crm): 병원 마케팅 과업과 문의·예약·매출 흐름을 한 화면에서 확인.`,
     `- [병원 해외환자 유치·해외마케팅](${BASE}/time/overseas-marketing)`,
     `- [인플루언서 체험단·기자단](${BASE}/time/experience-group)`,
     `- [인플루언서 네트워크](${BASE}/time/influencers)`,

@@ -3,7 +3,8 @@ import { buildOpenGraph } from "@/lib/og";
 import BackgroundEffects from "@/components/BackgroundEffects";
 import Header from "@/components/Header";
 import { TIME } from "@/data/identity";
-import { TIME_DESCRIPTION } from "./description";
+
+const HOME_DESCRIPTION = "국내·해외(중국·대만·일본·영미권) 병원 마케팅을 한 팀이 운영합니다. 직접 마케팅하려는 병원에는 AI 마케팅 시스템을 구축해 드립니다.";
 
 // 루트 그룹 템플릿("%s | PASSION GROUP")을 우회해 열정의시간 단일 브랜딩 유지.
 // og:url 을 요청 주소(쿼리 포함)에 맞춰 동적 생성 → 카카오 캐시 ?v= 우회 갱신 지원.
@@ -15,12 +16,13 @@ export async function generateMetadata({
   const sp = await searchParams;
   return {
     title: {
-      absolute: "열정의시간 | 병원 마케팅 & 해외환자 유치 전문 에이전시",
+      absolute: "병원 마케팅 국내·해외 통합 운영 | 열정의시간",
     },
+    description: HOME_DESCRIPTION,
     openGraph: buildOpenGraph(
       {
-        title: "열정의시간 | 병원 마케팅 & 해외환자 유치 전문 에이전시",
-        description: TIME_DESCRIPTION,
+        title: "병원 마케팅 국내·해외 통합 운영 | 열정의시간",
+        description: HOME_DESCRIPTION,
         siteName: "열정의시간",
         locale: "ko_KR",
         type: "website",
@@ -29,7 +31,7 @@ export async function generateMetadata({
             url: "/time/og-time-v2.jpg",
             width: 1200,
             height: 630,
-            alt: "열정의시간 — 병원 마케팅 & 해외환자 유치 전문 에이전시",
+            alt: "열정의시간 — 병원 마케팅 국내·해외 통합 운영",
           },
         ],
       },
@@ -333,18 +335,18 @@ export default async function Home() {
             <source src="/time/hero-global.mp4" type="video/mp4" />
           </video>
           <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,.15) 100%), linear-gradient(0deg, #000 0%, transparent 35%)" }} />
-          <div style={{ position: "relative", zIndex: 1, maxWidth: 1180, width: "100%", margin: "0 auto", padding: "0 6% 5.5rem" }}>
+          <div style={{ position: "relative", zIndex: 1, maxWidth: 1180, width: "100%", margin: "0 auto", padding: "7rem 6% 5.5rem" }}>
             <p className="font-mono-sys" style={{ ...label, color: RED }}>MEDICAL MARKETING · KR CN JP TW EN</p>
             <h1 style={{ fontSize: "clamp(2.2rem, 5.6vw, 4.4rem)", fontWeight: 900, lineHeight: 1.15, letterSpacing: "-0.02em", maxWidth: 820, wordBreak: "keep-all" }}>
-              국내 환자부터<br />중국·일본·대만·영미권 환자까지,<br /><span style={{ color: RED }}>한 계약으로.</span>
+              국내·해외 병원 마케팅,<br /><span style={{ color: RED, whiteSpace: "nowrap" }}>한 팀이 운영합니다</span>
             </h1>
             <p style={{ marginTop: 22, fontSize: "clamp(.95rem, 1.6vw, 1.15rem)", color: "rgba(255,255,255,.7)", maxWidth: 560, lineHeight: 1.7 }}>
-              {TIME.oneLine}
+              직접 하고 싶은 병원에는 AI 마케팅 시스템을 구축해 드립니다.
               <span style={{ display: "block", marginTop: 6, fontSize: ".85em", color: "rgba(255,255,255,.5)" }}>{TIME.since}</span>
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 34 }}>
-              <Link href="/time/diagnosis" className="btn-primary">우리 병원 맞춤 진단 받기</Link>
-              <a href="#how" className="btn-ghost">어떻게 일하나요</a>
+              <Link href="/time/diagnosis" className="btn-primary">무료 진단</Link>
+              <Link href="/time/ai-marketing" className="btn-ghost">AI 마케팅 시스템 구축 보기</Link>
             </div>
           </div>
         </section>
