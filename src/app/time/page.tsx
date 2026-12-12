@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { buildOpenGraph } from "@/lib/og";
 import BackgroundEffects from "@/components/BackgroundEffects";
 import Header from "@/components/Header";
+import TripleMediaSection from "@/components/TripleMediaSection";
 import { TIME } from "@/data/identity";
 
 const HOME_DESCRIPTION = "국내·해외(중국·대만·일본·영미권) 병원 마케팅을 한 팀이 운영합니다. 직접 마케팅하려는 병원에는 AI 마케팅 시스템을 구축해 드립니다.";
@@ -350,6 +351,8 @@ export default async function Home() {
             </div>
           </div>
         </section>
+
+        <TripleMediaSection />
 
         {/* 2. 신뢰 배지 한 줄 */}
         <section style={{ borderTop: "1px solid rgba(255,255,255,.1)", borderBottom: "1px solid rgba(255,255,255,.1)", background: "#050505", position: "relative", zIndex: 20 }}>
