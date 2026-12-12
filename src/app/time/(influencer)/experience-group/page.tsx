@@ -11,10 +11,10 @@ const KAKAO_URL = "https://pf.kakao.com/_RgYcxj/chat";
 // ⚠️ 본문은 사이트 공개 사실만(체험단 수·단가·성과수치 창작 금지). 의료는 광고법 준수, 공개 게시물엔 병원 브랜드명 표기 금지 원칙.
 export const metadata: Metadata = {
   title: {
-    absolute: "인플루언서 체험단·기자단 대행 | 열정의사람들",
+    absolute: "인플루언서 체험단·기자단 대행 | 열정의시간",
   },
   description:
-    "인플루언서 체험단·기자단 대행. 국내 뷰티·라이프 크리에이터와 방문 체험단·기자단을 직접 운영해, 단순 노출이 아니라 예약·문의 전환까지 설계합니다. 병원·기업 대상, 에이전시 재하청 없음.",
+    "열정의시간의 인플루언서 체험단·기자단 대행. 국내 뷰티·라이프 크리에이터와 방문 체험단·기자단을 직접 운영해, 단순 노출이 아니라 예약·문의 전환까지 설계합니다. 병원·기업 대상, 에이전시 재하청 없음. 2019년부터 병원 마케팅 · 2023년 설립.",
   keywords: [
     "체험단",
     "체험단 대행사",
@@ -29,22 +29,22 @@ export const metadata: Metadata = {
     "네이버 블로그 체험단",
   ],
   alternates: {
-    canonical: "https://www.timeofpassion.com/people/experience-group",
+    canonical: "https://www.timeofpassion.com/time/experience-group",
   },
   openGraph: {
-    title: "인플루언서 체험단·기자단 대행 | 열정의사람들",
+    title: "인플루언서 체험단·기자단 대행 | 열정의시간",
     description:
-      "국내 크리에이터와 방문 체험단·기자단을 직접 운영. 단순 노출이 아니라 예약·문의 전환까지 설계.",
-    url: "https://www.timeofpassion.com/people/experience-group",
-    siteName: "열정의사람들",
+      "열정의시간이 국내 크리에이터와 방문 체험단·기자단을 직접 운영. 단순 노출이 아니라 예약·문의 전환까지 설계.",
+    url: "https://www.timeofpassion.com/time/experience-group",
+    siteName: "열정의시간",
     locale: "ko_KR",
     type: "website",
     images: [
       {
-        url: "/people/og-people-v2.jpg",
+        url: "/time/og-time-v2.jpg",
         width: 1200,
         height: 630,
-        alt: "열정의사람들 — 인플루언서 체험단·기자단 대행",
+        alt: "열정의시간 — 인플루언서 체험단·기자단 대행",
       },
     ],
   },
@@ -56,15 +56,15 @@ const jsonLd = {
     {
       "@type": "Service",
       "@id":
-        "https://www.timeofpassion.com/people/experience-group/#service",
+        "https://www.timeofpassion.com/time/experience-group/#service",
       name: "인플루언서 체험단·기자단 대행",
       serviceType: "인플루언서 체험단",
       description:
         "국내 뷰티·라이프 크리에이터와 방문 체험단·기자단을 직접 운영해, 단순 노출이 아니라 예약·문의 전환까지 설계하는 인플루언서 체험단·기자단 대행 서비스. 섭외·운영·발행·성과 리포트 원스톱.",
       provider: {
         "@type": "ProfessionalService",
-        name: "열정의사람들",
-        url: "https://www.timeofpassion.com/people",
+        name: "열정의시간",
+        url: "https://www.timeofpassion.com/time",
         parentOrganization: {
           "@type": "Organization",
           name: "PASSION GROUP",
@@ -118,14 +118,14 @@ const jsonLd = {
         {
           "@type": "ListItem",
           position: 1,
-          name: "열정의사람들",
-          item: "https://www.timeofpassion.com/people",
+          name: "열정의시간",
+          item: "https://www.timeofpassion.com/time",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "인플루언서 체험단·기자단 대행",
-          item: "https://www.timeofpassion.com/people/experience-group",
+          item: "https://www.timeofpassion.com/time/experience-group",
         },
       ],
     },
@@ -179,7 +179,7 @@ const PLATFORMS = [
 const FAQ = [
   {
     q: "인플루언서 체험단 대행사는 어디가 잘하나요?",
-    a: "체험단은 ‘크리에이터를 직접 운영하는가’와 ‘노출이 아니라 예약·문의 전환까지 설계하는가’가 핵심입니다. 열정의사람들은 에이전시 재하청 없이 국내 뷰티·라이프 크리에이터를 직접 관리하고, 방문 체험(시딩)부터 후기 발행·성과 리포트까지 한 팀이 원스톱으로 운영합니다. 조회수가 아니라 실제 전환을 목표로 설계하는 것이 차별점입니다.",
+    a: "체험단은 ‘크리에이터를 직접 운영하는가’와 ‘노출이 아니라 예약·문의 전환까지 설계하는가’가 핵심입니다. 열정의시간은 에이전시 재하청 없이 국내 뷰티·라이프 크리에이터를 직접 관리하고, 방문 체험(시딩)부터 후기 발행·성과 리포트까지 한 팀이 원스톱으로 운영합니다. 조회수가 아니라 실제 전환을 목표로 설계하는 것이 차별점입니다.",
   },
   {
     q: "체험단과 기자단은 어떻게 다른가요?",
@@ -208,9 +208,9 @@ export default function ExperienceGroupPage() {
       />
 
       {/* HERO — 텍스트 + 체험단 브랜드 카드(자사 검증 에셋: 국기·플랫폼 로고) */}
-      <section className="ppl-section ppl-fadeup" style={{ paddingBottom: 0 }}>
+      <section className="inf-section" style={{ paddingBottom: 0 }}>
         <div
-          className="ppl-container"
+          className="inf-container"
           style={{
             display: "flex",
             gap: "2.5rem",
@@ -219,11 +219,11 @@ export default function ExperienceGroupPage() {
           }}
         >
           <div style={{ flex: "1 1 340px", minWidth: 0 }}>
-            <span className="ppl-eyebrow">EXPERIENCE GROUP · 체험단·기자단</span>
-            <h1 className="ppl-section-title">
+            <span className="inf-eyebrow">EXPERIENCE GROUP · 체험단·기자단</span>
+            <h1 className="inf-section-title">
               인플루언서 체험단·기자단 대행
             </h1>
-            <p className="ppl-section-sub">
+            <p className="inf-section-sub">
               국내 뷰티·라이프 크리에이터와 방문 체험단·기자단을 직접 운영해,
               단순 노출이 아니라 예약·문의 전환까지 설계합니다. 에이전시
               재하청은 없습니다.
@@ -233,7 +233,7 @@ export default function ExperienceGroupPage() {
                 href={KAKAO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ppl-btn ppl-btn--red"
+                className="inf-btn inf-btn--red"
               >
                 카카오톡 무료 상담 →
               </a>
@@ -320,69 +320,69 @@ export default function ExperienceGroupPage() {
       <DirectAnswer
         eyebrow="ABOUT"
         question="인플루언서 체험단 대행사는 어디가 잘하나요?"
-        answer="체험단은 ‘크리에이터를 직접 운영하는가’와 ‘노출이 아니라 예약·문의 전환까지 설계하는가’로 갈립니다. 열정의사람들은 에이전시 재하청 없이 국내 뷰티·라이프 크리에이터를 직접 관리하고, 방문 체험(시딩)부터 후기 발행·성과 리포트까지 한 팀이 원스톱으로 운영합니다. 조회수가 아니라 실제 전환을 목표로 설계하며, 필요하면 국내 체험단과 해외(왕홍·일본) 캠페인을 함께 이어가는 것이 차별점입니다."
-        accent="#1e63c8"
-        color="#0f172a"
-        subColor="#475569"
-        background="#ffffff"
+        answer="체험단은 ‘크리에이터를 직접 운영하는가’와 ‘노출이 아니라 예약·문의 전환까지 설계하는가’로 갈립니다. 열정의시간은 에이전시 재하청 없이 국내 뷰티·라이프 크리에이터를 직접 관리하고, 방문 체험(시딩)부터 후기 발행·성과 리포트까지 한 팀이 원스톱으로 운영합니다. 조회수가 아니라 실제 전환을 목표로 설계하며, 필요하면 국내 체험단과 해외(왕홍·일본) 캠페인을 함께 이어가는 것이 차별점입니다."
+        accent="#E63329"
+        color="#ffffff"
+        subColor="rgba(255,255,255,0.7)"
+        background="transparent"
       />
 
-      <section className="ppl-section" style={{ background: "#f8fafc" }}>
-        <div className="ppl-container">
-          <span className="ppl-eyebrow">CHANNEL</span>
-          <h2 className="ppl-section-title">
+      <section className="inf-section" style={{ background: "rgba(255,255,255,0.02)" }}>
+        <div className="inf-container">
+          <span className="inf-eyebrow">CHANNEL</span>
+          <h2 className="inf-section-title">
             체험단은 ‘검색되고 저장되는’ 후기여야 합니다
           </h2>
-          <p className="ppl-section-sub">
+          <p className="inf-section-sub">
             한 번 노출되고 끝나는 콘텐츠가 아니라, 검색·저장되어 예약·문의로
             이어지는 후기 구조로 설계합니다.
           </p>
-          <div className="ppl-svc-grid">
+          <div className="inf-svc-grid">
             {PLATFORMS.map((p) => (
-              <div key={p.name} className="ppl-svc-card">
-                <div className="ppl-svc-card__title">{p.name}</div>
-                <p className="ppl-svc-card__desc">{p.note}</p>
+              <div key={p.name} className="inf-svc-card">
+                <div className="inf-svc-card__title">{p.name}</div>
+                <p className="inf-svc-card__desc">{p.note}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="ppl-section">
-        <div className="ppl-container">
-          <span className="ppl-eyebrow">WHY US</span>
-          <h2 className="ppl-section-title">체험단, 왜 열정의사람들인가</h2>
-          <div className="ppl-why-grid">
+      <section className="inf-section">
+        <div className="inf-container">
+          <span className="inf-eyebrow">WHY US</span>
+          <h2 className="inf-section-title">체험단, 왜 열정의시간인가</h2>
+          <div className="inf-why-grid">
             {WHY.map((w) => (
-              <div key={w.title} className="ppl-why-card">
-                <div className="ppl-why-card__title">{w.title}</div>
-                <p className="ppl-why-card__desc">{w.desc}</p>
+              <div key={w.title} className="inf-why-card">
+                <div className="inf-why-card__title">{w.title}</div>
+                <p className="inf-why-card__desc">{w.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="ppl-section" style={{ background: "#f8fafc" }}>
-        <div className="ppl-container">
-          <span className="ppl-eyebrow">PROCESS</span>
-          <h2 className="ppl-section-title">섭외부터 리포트까지, 한 팀이</h2>
-          <p className="ppl-section-sub">
+      <section className="inf-section" style={{ background: "rgba(255,255,255,0.02)" }}>
+        <div className="inf-container">
+          <span className="inf-eyebrow">PROCESS</span>
+          <h2 className="inf-section-title">섭외부터 리포트까지, 한 팀이</h2>
+          <p className="inf-section-sub">
             여러 업체와 따로 소통할 필요 없이, 한 팀이 끝까지 책임집니다.
           </p>
-          <div className="ppl-svc-grid">
+          <div className="inf-svc-grid">
             {STEPS.map((s) => (
-              <div key={s.no} className="ppl-svc-card">
-                <div className="ppl-svc-card__num">STEP {s.no}</div>
-                <div className="ppl-svc-card__title">{s.title}</div>
-                <p className="ppl-svc-card__desc">{s.desc}</p>
+              <div key={s.no} className="inf-svc-card">
+                <div className="inf-svc-card__num">STEP {s.no}</div>
+                <div className="inf-svc-card__title">{s.title}</div>
+                <p className="inf-svc-card__desc">{s.desc}</p>
               </div>
             ))}
           </div>
-          <div className="ppl-center" style={{ marginTop: "2rem" }}>
+          <div className="inf-center" style={{ marginTop: "2rem" }}>
             <Link
-              href="/people/wanghong-marketing"
-              className="ppl-btn ppl-btn--ghost"
+              href="/time/wanghong-marketing"
+              className="inf-btn inf-btn--ghost"
             >
               왕홍(샤오홍슈) 체험단도 보기 →
             </Link>
@@ -394,23 +394,23 @@ export default function ExperienceGroupPage() {
         eyebrow="FAQ"
         title="체험단 자주 묻는 질문"
         items={FAQ}
-        accent="#1e63c8"
-        color="#0f172a"
-        subColor="#475569"
-        background="#ffffff"
-        borderColor="rgba(15,23,42,0.1)"
+        accent="#E63329"
+        color="#ffffff"
+        subColor="rgba(255,255,255,0.7)"
+        background="transparent"
+        borderColor="rgba(255,255,255,0.12)"
       />
-      <LastUpdated date="2026.07.06" color="#94a3b8" background="#ffffff" />
+      <LastUpdated date="2026.12.11" color="#94a3b8" background="transparent" />
 
-      <section className="ppl-cta-band">
-        <div className="ppl-container">
+      <section className="inf-cta-band">
+        <div className="inf-container">
           <h2>체험단·기자단, 지금 시작하세요</h2>
           <p>국내 크리에이터부터 해외 왕홍까지, 한 팀이 준비돼 있습니다.</p>
           <a
             href={KAKAO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="ppl-btn"
+            className="inf-btn"
           >
             카카오톡 무료 상담 →
           </a>

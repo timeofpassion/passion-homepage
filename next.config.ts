@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     // 기존 주소(북마크·외부 링크) → /time 하위 새 주소로 영구 이동
     return [
+      // 인플루언서·체험단 사업을 열정의시간으로 이전 (2026-12-10 대표 결정).
+      { source: "/people/experience-group/:path*", destination: "/time/experience-group/:path*", permanent: true },
+      { source: "/people/influencers/:path*", destination: "/time/influencers/:path*", permanent: true },
+      { source: "/people/japan-influencer-marketing/:path*", destination: "/time/japan-influencer-marketing/:path*", permanent: true },
+      { source: "/people/taiwan-influencer-marketing/:path*", destination: "/time/taiwan-influencer-marketing/:path*", permanent: true },
+      { source: "/people/wanghong-marketing/:path*", destination: "/time/wanghong-marketing/:path*", permanent: true },
       { source: "/quote", destination: "/time/quote", permanent: true },
       { source: "/quote/:id", destination: "/time/quote/:id", permanent: true },
       { source: "/services/:id", destination: "/time/services/:id", permanent: true },

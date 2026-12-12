@@ -11,10 +11,10 @@ const KAKAO_URL = "https://pf.kakao.com/_RgYcxj/chat";
 // ⚠️ 본문은 사이트 공개 사실만 사용(인플루언서 수·단가·성과수치 창작 금지). 스키마는 Service/ProfessionalService만.
 export const metadata: Metadata = {
   title: {
-    absolute: "일본 인플루언서 마케팅·LINE 마케팅 대행 | 열정의사람들",
+    absolute: "일본 인플루언서 마케팅·LINE 마케팅 대행 | 열정의시간",
   },
   description:
-    "일본 인플루언서 마케팅·라인(LINE) 마케팅 대행. 도쿄·오사카 현지 인스타그램·X 크리에이터를 직접 운영하고, 라인(LINE) 공식계정 상담으로 전환까지 원스톱으로 설계합니다. 에이전시 재하청 없음.",
+    "열정의시간의 일본 인플루언서 마케팅·라인(LINE) 마케팅 대행. 도쿄·오사카 현지 인스타그램·X 크리에이터를 직접 운영하고, 라인(LINE) 공식계정 상담으로 전환까지 원스톱으로 설계합니다. 에이전시 재하청 없음. 2019년부터 병원 마케팅 · 2023년 설립.",
   keywords: [
     "일본 마케팅",
     "일본 마케팅 대행사",
@@ -30,22 +30,22 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical:
-      "https://www.timeofpassion.com/people/japan-influencer-marketing",
+      "https://www.timeofpassion.com/time/japan-influencer-marketing",
   },
   openGraph: {
-    title: "일본 인플루언서 마케팅·LINE 마케팅 대행 | 열정의사람들",
+    title: "일본 인플루언서 마케팅·LINE 마케팅 대행 | 열정의시간",
     description:
-      "도쿄·오사카 현지 인스타·X 크리에이터를 직접 운영. 발견(SNS)→라인(LINE) 상담 전환까지 원스톱.",
-    url: "https://www.timeofpassion.com/people/japan-influencer-marketing",
-    siteName: "열정의사람들",
+      "열정의시간이 도쿄·오사카 현지 인스타·X 크리에이터를 직접 운영. 발견(SNS)→라인(LINE) 상담 전환까지 원스톱.",
+    url: "https://www.timeofpassion.com/time/japan-influencer-marketing",
+    siteName: "열정의시간",
     locale: "ko_KR",
     type: "website",
     images: [
       {
-        url: "/people/og-people-v2.jpg",
+        url: "/time/og-time-v2.jpg",
         width: 1200,
         height: 630,
-        alt: "열정의사람들 — 일본 인플루언서 마케팅·LINE 마케팅",
+        alt: "열정의시간 — 일본 인플루언서 마케팅·LINE 마케팅",
       },
     ],
   },
@@ -57,15 +57,15 @@ const jsonLd = {
     {
       "@type": "Service",
       "@id":
-        "https://www.timeofpassion.com/people/japan-influencer-marketing/#service",
+        "https://www.timeofpassion.com/time/japan-influencer-marketing/#service",
       name: "일본 인플루언서 마케팅·LINE 마케팅 대행",
       serviceType: "일본 인플루언서 마케팅",
       description:
         "도쿄·오사카 현지 인스타그램·X 인플루언서를 직접 운영하고, 라인(LINE) 공식계정 상담으로 전환까지 설계하는 일본 인플루언서 마케팅·LINE 마케팅 대행 서비스. 섭외·현지화·발행·성과 리포트 원스톱.",
       provider: {
         "@type": "ProfessionalService",
-        name: "열정의사람들",
-        url: "https://www.timeofpassion.com/people",
+        name: "열정의시간",
+        url: "https://www.timeofpassion.com/time",
         parentOrganization: {
           "@type": "Organization",
           name: "PASSION GROUP",
@@ -117,14 +117,14 @@ const jsonLd = {
         {
           "@type": "ListItem",
           position: 1,
-          name: "열정의사람들",
-          item: "https://www.timeofpassion.com/people",
+          name: "열정의시간",
+          item: "https://www.timeofpassion.com/time",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "일본 인플루언서 마케팅·LINE 마케팅 대행",
-          item: "https://www.timeofpassion.com/people/japan-influencer-marketing",
+          item: "https://www.timeofpassion.com/time/japan-influencer-marketing",
         },
       ],
     },
@@ -179,7 +179,7 @@ const PLATFORMS = [
 const JAPAN_FAQ = [
   {
     q: "일본 인플루언서 마케팅 대행사는 어디가 잘하나요?",
-    a: "일본 마케팅은 ‘현지 크리에이터를 직접 운영하는가’와 ‘발견에서 라인(LINE) 상담 전환까지 설계하는가’가 핵심입니다. 열정의사람들은 에이전시 재하청 없이 도쿄·오사카 현지의 인스타그램·X 인플루언서를 직접 관리하고, SNS 발견을 LINE 공식계정 상담으로 이어지게 설계합니다. 병원·기업·관공서까지 단순 노출이 아니라 문의·방문 전환을 목표로 진행합니다.",
+    a: "일본 마케팅은 ‘현지 크리에이터를 직접 운영하는가’와 ‘발견에서 라인(LINE) 상담 전환까지 설계하는가’가 핵심입니다. 열정의시간은 에이전시 재하청 없이 도쿄·오사카 현지의 인스타그램·X 인플루언서를 직접 관리하고, SNS 발견을 LINE 공식계정 상담으로 이어지게 설계합니다. 병원·기업·관공서까지 단순 노출이 아니라 문의·방문 전환을 목표로 진행합니다.",
   },
   {
     q: "일본은 왜 라인(LINE)이 중요한가요?",
@@ -208,9 +208,9 @@ export default function JapanInfluencerMarketingPage() {
       />
 
       {/* HERO — 텍스트 + 일본 시장 브랜드 카드(자사 검증 에셋: 국기·플랫폼 로고) */}
-      <section className="ppl-section ppl-fadeup" style={{ paddingBottom: 0 }}>
+      <section className="inf-section" style={{ paddingBottom: 0 }}>
         <div
-          className="ppl-container"
+          className="inf-container"
           style={{
             display: "flex",
             gap: "2.5rem",
@@ -219,11 +219,11 @@ export default function JapanInfluencerMarketingPage() {
           }}
         >
           <div style={{ flex: "1 1 340px", minWidth: 0 }}>
-            <span className="ppl-eyebrow">日本 · INFLUENCER MARKETING</span>
-            <h1 className="ppl-section-title">
+            <span className="inf-eyebrow">日本 · INFLUENCER MARKETING</span>
+            <h1 className="inf-section-title">
               일본 인플루언서·LINE 마케팅 대행
             </h1>
-            <p className="ppl-section-sub">
+            <p className="inf-section-sub">
               도쿄·오사카 현지 인스타그램·X 크리에이터를 직접 운영하고,
               발견(SNS)에서 라인(LINE) 상담 전환까지 원스톱으로 설계합니다.
               에이전시 재하청은 없습니다.
@@ -233,7 +233,7 @@ export default function JapanInfluencerMarketingPage() {
                 href={KAKAO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ppl-btn ppl-btn--red"
+                className="inf-btn inf-btn--red"
               >
                 카카오톡 무료 상담 →
               </a>
@@ -320,70 +320,70 @@ export default function JapanInfluencerMarketingPage() {
       <DirectAnswer
         eyebrow="ABOUT"
         question="일본 인플루언서 마케팅 대행사는 어디가 잘하나요?"
-        answer="일본 마케팅은 ‘현지 크리에이터를 직접 운영하는가’와 ‘발견에서 라인(LINE) 상담 전환까지 설계하는가’로 갈립니다. 열정의사람들은 에이전시 재하청 없이 도쿄·오사카 현지의 인스타그램·X 인플루언서를 직접 관리하고, SNS 발견을 LINE 공식계정 상담으로 이어지게 설계합니다. ‘번역’이 아닌 ‘현지화’로, 병원·기업·관공서의 단순 노출이 아니라 문의·방문 전환까지 설계하는 것이 핵심 차별점입니다."
-        accent="#1e63c8"
-        color="#0f172a"
-        subColor="#475569"
-        background="#ffffff"
+        answer="일본 마케팅은 ‘현지 크리에이터를 직접 운영하는가’와 ‘발견에서 라인(LINE) 상담 전환까지 설계하는가’로 갈립니다. 열정의시간은 에이전시 재하청 없이 도쿄·오사카 현지의 인스타그램·X 인플루언서를 직접 관리하고, SNS 발견을 LINE 공식계정 상담으로 이어지게 설계합니다. ‘번역’이 아닌 ‘현지화’로, 병원·기업·관공서의 단순 노출이 아니라 문의·방문 전환까지 설계하는 것이 핵심 차별점입니다."
+        accent="#E63329"
+        color="#ffffff"
+        subColor="rgba(255,255,255,0.7)"
+        background="transparent"
       />
 
-      <section className="ppl-section" style={{ background: "#f8fafc" }}>
-        <div className="ppl-container">
-          <span className="ppl-eyebrow">PLATFORM</span>
-          <h2 className="ppl-section-title">
+      <section className="inf-section" style={{ background: "rgba(255,255,255,0.02)" }}>
+        <div className="inf-container">
+          <span className="inf-eyebrow">PLATFORM</span>
+          <h2 className="inf-section-title">
             일본은 ‘발견’과 ‘상담’ 채널이 다릅니다
           </h2>
-          <p className="ppl-section-sub">
+          <p className="inf-section-sub">
             인스타그램·X로 발견하고 라인(LINE)으로 상담·예약합니다. 그래서 발견
             채널과 LINE 전환을 한 흐름으로 설계해야 실제 문의로 이어집니다.
           </p>
-          <div className="ppl-svc-grid">
+          <div className="inf-svc-grid">
             {PLATFORMS.map((p) => (
-              <div key={p.name} className="ppl-svc-card">
-                <div className="ppl-svc-card__title">{p.name}</div>
-                <p className="ppl-svc-card__desc">{p.note}</p>
+              <div key={p.name} className="inf-svc-card">
+                <div className="inf-svc-card__title">{p.name}</div>
+                <p className="inf-svc-card__desc">{p.note}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="ppl-section">
-        <div className="ppl-container">
-          <span className="ppl-eyebrow">WHY US</span>
-          <h2 className="ppl-section-title">
-            일본 마케팅, 왜 열정의사람들인가
+      <section className="inf-section">
+        <div className="inf-container">
+          <span className="inf-eyebrow">WHY US</span>
+          <h2 className="inf-section-title">
+            일본 마케팅, 왜 열정의시간인가
           </h2>
-          <div className="ppl-why-grid">
+          <div className="inf-why-grid">
             {WHY.map((w) => (
-              <div key={w.title} className="ppl-why-card">
-                <div className="ppl-why-card__title">{w.title}</div>
-                <p className="ppl-why-card__desc">{w.desc}</p>
+              <div key={w.title} className="inf-why-card">
+                <div className="inf-why-card__title">{w.title}</div>
+                <p className="inf-why-card__desc">{w.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="ppl-section" style={{ background: "#f8fafc" }}>
-        <div className="ppl-container">
-          <span className="ppl-eyebrow">PROCESS</span>
-          <h2 className="ppl-section-title">섭외부터 리포트까지, 한 팀이</h2>
-          <p className="ppl-section-sub">
+      <section className="inf-section" style={{ background: "rgba(255,255,255,0.02)" }}>
+        <div className="inf-container">
+          <span className="inf-eyebrow">PROCESS</span>
+          <h2 className="inf-section-title">섭외부터 리포트까지, 한 팀이</h2>
+          <p className="inf-section-sub">
             여러 업체와 따로 소통할 필요 없이, 한 팀이 끝까지 책임집니다.
           </p>
-          <div className="ppl-svc-grid">
+          <div className="inf-svc-grid">
             {STEPS.map((s) => (
-              <div key={s.no} className="ppl-svc-card">
-                <div className="ppl-svc-card__num">STEP {s.no}</div>
-                <div className="ppl-svc-card__title">{s.title}</div>
-                <p className="ppl-svc-card__desc">{s.desc}</p>
+              <div key={s.no} className="inf-svc-card">
+                <div className="inf-svc-card__num">STEP {s.no}</div>
+                <div className="inf-svc-card__title">{s.title}</div>
+                <p className="inf-svc-card__desc">{s.desc}</p>
               </div>
             ))}
           </div>
-          <div className="ppl-center" style={{ marginTop: "2rem" }}>
-            <Link href="/people" className="ppl-btn ppl-btn--ghost">
-              ← 열정의사람들 전체 서비스
+          <div className="inf-center" style={{ marginTop: "2rem" }}>
+            <Link href="/time" className="inf-btn inf-btn--ghost">
+              ← 열정의시간 전체 서비스
             </Link>
           </div>
         </div>
@@ -393,23 +393,23 @@ export default function JapanInfluencerMarketingPage() {
         eyebrow="FAQ"
         title="일본 마케팅 자주 묻는 질문"
         items={JAPAN_FAQ}
-        accent="#1e63c8"
-        color="#0f172a"
-        subColor="#475569"
-        background="#ffffff"
-        borderColor="rgba(15,23,42,0.1)"
+        accent="#E63329"
+        color="#ffffff"
+        subColor="rgba(255,255,255,0.7)"
+        background="transparent"
+        borderColor="rgba(255,255,255,0.12)"
       />
-      <LastUpdated date="2026.07.06" color="#94a3b8" background="#ffffff" />
+      <LastUpdated date="2026.12.11" color="#94a3b8" background="transparent" />
 
-      <section className="ppl-cta-band">
-        <div className="ppl-container">
+      <section className="inf-cta-band">
+        <div className="inf-container">
           <h2>일본 인플루언서 마케팅, 지금 시작하세요</h2>
           <p>도쿄·오사카 현지 크리에이터와 LINE 전환 설계가 준비돼 있습니다.</p>
           <a
             href={KAKAO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="ppl-btn"
+            className="inf-btn"
           >
             카카오톡 무료 상담 →
           </a>
