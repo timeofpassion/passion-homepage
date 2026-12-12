@@ -347,7 +347,7 @@ export default async function Home() {
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 34 }}>
               <Link href="/time/diagnosis" className="btn-primary">무료 진단</Link>
-              <Link href="/time/ai-marketing" className="btn-ghost">AI 마케팅 시스템 구축 보기</Link>
+              <Link href="/time/passio-crm" className="btn-ghost">파씨오 CRM 보기</Link>
             </div>
           </div>
         </section>

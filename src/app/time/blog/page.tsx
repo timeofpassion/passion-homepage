@@ -12,10 +12,10 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: {
-    absolute: "마케팅 인사이트 | 열정의시간 — 일본·중국·대만 해외환자 유치",
+    absolute: "칼럼 | 열정의시간 — 병원 마케팅",
   },
   description:
-    "병원 마케팅 전문 에이전시 열정의시간의 마케팅 인사이트. 일본 라인 마케팅, 중국 샤오홍슈, 대만 멀티채널 등 현장에서 검증한 해외환자 유치 전략을 정리합니다.",
+    "병원 마케팅 전문 에이전시 열정의시간의 칼럼. 일본 라인 마케팅, 중국 샤오홍슈, 대만 멀티채널 등 현장에서 검증한 해외환자 유치 전략을 정리합니다.",
   keywords: [
     "병원마케팅",
     "해외환자유치",
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
     "의료관광마케팅",
   ],
   openGraph: {
-    title: "마케팅 인사이트 | 열정의시간",
+    title: "칼럼 | 열정의시간 — 병원 마케팅",
     description:
-      "일본·중국·대만 해외환자 유치 전략을 현장 관점에서 정리한 열정의시간 마케팅 인사이트.",
+      "일본·중국·대만 해외환자 유치 전략을 현장 관점에서 정리한 열정의시간 칼럼.",
     url: "https://www.timeofpassion.com/time/blog",
     siteName: "열정의시간",
     locale: "ko_KR",
@@ -62,7 +62,7 @@ export default async function BlogIndexPage() {
                 marginBottom: ".75rem",
               }}
             >
-              MARKETING INSIGHTS
+              칼럼
             </span>
             <h1
               style={{
@@ -72,7 +72,7 @@ export default async function BlogIndexPage() {
                 marginBottom: "1.25rem",
               }}
             >
-              마케팅 인사이트
+              칼럼
             </h1>
             <p
               style={{
@@ -93,7 +93,7 @@ export default async function BlogIndexPage() {
           <section style={{ padding: "1rem 0" }}>
             <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
               <h2 style={{ fontSize: "1.15rem", fontWeight: 800, marginBottom: "1.1rem" }}>
-                최신 인사이트
+                최신 칼럼
               </h2>
               <TimeBlogCarousel posts={latest} />
             </div>

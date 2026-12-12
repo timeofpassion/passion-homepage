@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     // 기존 주소(북마크·외부 링크) → /time 하위 새 주소로 영구 이동
     return [
+      { source: "/time/ai-marketing", destination: "/time/passio-crm", statusCode: 301 },
       // 인플루언서·체험단 사업을 열정의시간으로 이전 (2026-12-10 대표 결정).
       ...[
         "experience-group",
