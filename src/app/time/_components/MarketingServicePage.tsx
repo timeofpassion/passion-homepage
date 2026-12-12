@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FaqSection from "@/components/FaqSection";
 import Reveal from "@/components/Reveal";
+import KakaoFloat from "@/components/KakaoFloat";
 
 const BASE = "https://www.timeofpassion.com";
 
@@ -50,9 +51,10 @@ type Props = {
   consultation?: ReactNode;
   breadcrumb?: ReactNode;
   showHeaderActions?: boolean;
+  areaServed?: string[];
 };
 
-export default function MarketingServicePage({ title, description, path, faq, children, schemaType = "Service", consultation, breadcrumb, showHeaderActions = true }: Props) {
+export default function MarketingServicePage({ title, description, path, faq, children, schemaType = "Service", consultation, breadcrumb, showHeaderActions = true, areaServed }: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": schemaType,
@@ -60,6 +62,7 @@ export default function MarketingServicePage({ title, description, path, faq, ch
     name: title,
     description,
     url: `${BASE}${path}`,
+    ...(areaServed ? { areaServed: areaServed.map((name) => ({ "@type": "Country", name })) } : {}),
     [schemaType === "Service" ? "provider" : "publisher"]: {
       "@type": "Organization",
       "@id": `${BASE}/time/#organization`,
@@ -90,6 +93,7 @@ export default function MarketingServicePage({ title, description, path, faq, ch
         </main>
         <Footer />
       </div>
+      <KakaoFloat />
     </>
   );
 }

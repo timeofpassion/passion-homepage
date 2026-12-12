@@ -57,7 +57,7 @@ export default function Header() {
         if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
       }
     };
-    const desktop = window.matchMedia("(min-width: 1200px)");
+    const desktop = window.matchMedia("(min-width: 1024px)");
     const handleResize = () => { if (desktop.matches) { setDrawerOpen(false); setOpenMenu(null); } };
     document.addEventListener("keydown", handleKey);
     desktop.addEventListener("change", handleResize);
@@ -80,7 +80,7 @@ export default function Header() {
         <nav className={styles.nav} aria-label="주 메뉴">
           {navItems.filter((item) => item.ready).map((item) => {
             if (!item.items && !item.groups) return (
-              <Link key={item.href} href={item.href} className={item.action === "diagnosis" ? styles.diagnosis : item.action === "quote" ? styles.quote : undefined} onClick={closeNavigation}>{item.label}</Link>
+              <Link key={item.href} href={item.href} onClick={closeNavigation}>{item.label}</Link>
             );
             const expanded = openMenu === item.href;
             const id = `nav-${item.href.split("/").at(-1)}`;
@@ -102,7 +102,9 @@ export default function Header() {
                   {item.groups?.map((group) => (
                     <div key={group.id} className={styles.mediaGroup}>
                       <p>{group.label}</p>
-                      {group.items.filter((link) => link.ready).map((link) => <Link key={link.href} href={link.href} onClick={closeNavigation}>{link.label}</Link>)}
+                      {group.items.map((link) => link.ready
+                        ? <Link key={link.href} href={link.href} onClick={closeNavigation}>{link.label}</Link>
+                        : <span key={link.href} className={styles.pending}>{link.label} <small>준비 중</small></span>)}
                     </div>
                   ))}
                 </div>

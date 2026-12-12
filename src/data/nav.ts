@@ -3,7 +3,16 @@ import type { MediaKind } from "./tripleMedia";
 
 export type NavLink = { label: string; href: string; ready: boolean; description?: string };
 export type NavGroup = { id: MediaKind; label: string; items: NavLink[] };
-export type NavItem = NavLink & { groups?: NavGroup[]; items?: NavLink[]; action?: "diagnosis" | "quote" };
+export type NavItem = NavLink & { groups?: NavGroup[]; items?: NavLink[] };
+export type CountryId = "korea" | "china" | "japan" | "global" | "taiwan";
+
+function serviceGroups(items: Record<MediaKind, NavLink[]>): NavGroup[] {
+  return mediaTypes.map(({ id, label }) => ({ id, label, items: items[id] }));
+}
+
+function pendingProducts(country: CountryId, items: [string, string][]): NavLink[] {
+  return items.map(([label, slug]) => ({ label, href: `/time/${country}/${slug}`, ready: false }));
+}
 
 const products: Record<MediaKind, NavLink[]> = {
   owned: [
@@ -22,25 +31,46 @@ const products: Record<MediaKind, NavLink[]> = {
   ],
 };
 
-export const koreaServiceGroups: NavGroup[] = mediaTypes.map(({ id, label }) => ({ id, label, items: products[id] }));
+export const koreaServiceGroups = serviceGroups(products);
+
+export const chinaServiceGroups = serviceGroups({
+  owned: pendingProducts("china", [["중문 홈페이지", "homepage"], ["샤오홍슈 운영", "xiaohongshu"], ["더우인 운영", "douyin"], ["위챗 공식계정", "wechat"]]),
+  earned: [...pendingProducts("china", [["체험단", "experience-group"]]), { label: "왕홍", href: "/time/wanghong-marketing", ready: true }],
+  paid: pendingProducts("china", [["샤오홍슈 광고", "xiaohongshu-ads"]]),
+});
+
+export const japanServiceGroups = serviceGroups({
+  owned: pendingProducts("japan", [["일본어 홈페이지", "homepage"], ["SNS 운영(인스타 · X · 스레드 · 유튜브)", "sns"], ["LINE 오피셜", "line"], ["구글 지도", "map"]]),
+  earned: [...pendingProducts("japan", [["체험단", "experience-group"]]), { label: "인플루언서", href: "/time/japan-influencer-marketing", ready: true }],
+  paid: pendingProducts("japan", [["메타 광고", "meta-ads"]]),
+});
+
+export const globalServiceGroups = serviceGroups({
+  owned: pendingProducts("global", [["영문 홈페이지", "homepage"], ["SNS 운영(유튜브 · 인스타 · 틱톡)", "sns"], ["구글 지도", "map"]]),
+  earned: pendingProducts("global", [["체험단", "experience-group"], ["인플루언서", "influencer"]]),
+  paid: pendingProducts("global", [["메타 광고", "meta-ads"]]),
+});
+
+export const taiwanServiceGroups = serviceGroups({
+  owned: pendingProducts("taiwan", [["번체 홈페이지", "homepage"], ["SNS 운영(인스타 · 페이스북 · 스레드)", "sns"], ["LINE 오피셜", "line"], ["구글 지도", "map"]]),
+  earned: [...pendingProducts("taiwan", [["체험단", "experience-group"]]), { label: "인플루언서", href: "/time/taiwan-influencer-marketing", ready: true }],
+  paid: pendingProducts("taiwan", [["메타 광고", "meta-ads"]]),
+});
+
+export const countryMenus: { id: CountryId; label: string; groups: NavGroup[] }[] = [
+  { id: "korea", label: "국내", groups: koreaServiceGroups },
+  { id: "china", label: "중국", groups: chinaServiceGroups },
+  { id: "japan", label: "일본", groups: japanServiceGroups },
+  { id: "global", label: "영미권", groups: globalServiceGroups },
+  { id: "taiwan", label: "대만", groups: taiwanServiceGroups },
+];
 
 export const navItems: NavItem[] = [
-  { label: "국내 마케팅", href: "/time/korea", ready: true, groups: koreaServiceGroups,
-    items: [{ label: "국내 마케팅 전체", href: "/time/korea", ready: true }] },
-  { label: "해외 마케팅", href: "/time/overseas-marketing", ready: true, items: [
-    { label: "해외 마케팅 전체", href: "/time/overseas-marketing", ready: true },
-    { label: "중국", href: "/time/china", ready: false },
-    { label: "일본", href: "/time/japan", ready: false },
-    { label: "대만", href: "/time/taiwan", ready: false },
-    { label: "영미권", href: "/time/global", ready: false },
-  ] },
-  { label: "AI 마케팅 구축", href: "/time/ai-marketing", ready: true, items: [
-    { label: "AI 마케팅 시스템 구축", href: "/time/ai-marketing", ready: true },
-    { label: "파씨오 CRM", href: "/time/passio-crm", ready: true },
-  ] },
-  { label: "트리플 미디어", href: "/time/triple-media", ready: true },
-  { label: "사례", href: "/time/portfolio", ready: true },
-  { label: "인사이트", href: "/time/blog", ready: true },
-  { label: "무료 진단", href: "/time/diagnosis", ready: true, action: "diagnosis" },
-  { label: "견적 의뢰", href: "/time/quote", ready: true, action: "quote" },
+  { label: "HOME", href: "/time", ready: true },
+  ...countryMenus.map(({ id, label, groups }) => ({
+    label: `${label} 마케팅`, href: `/time/${id}`, ready: true, groups,
+    items: [{ label: `${label} 마케팅 전체`, href: `/time/${id}`, ready: true }],
+  })),
+  { label: "파씨오 CRM", href: "/time/passio-crm", ready: true },
+  { label: "칼럼", href: "/time/blog", ready: true },
 ];
