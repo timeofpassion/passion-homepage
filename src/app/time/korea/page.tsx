@@ -3,7 +3,7 @@ import SectionLabel from "@/components/SectionLabel";
 import Reveal from "@/components/Reveal";
 import { koreaServiceGroups } from "@/data/nav";
 import { tripleMedia } from "@/data/tripleMedia";
-import MarketingServicePage, { ServiceCards, serviceMetadata } from "../_components/MarketingServicePage";
+import MarketingServicePage, { serviceMetadata } from "../_components/MarketingServicePage";
 import MarketingConsultation from "../_components/MarketingConsultation";
 import styles from "../_components/MarketingContent.module.css";
 
@@ -35,6 +35,7 @@ export default function KoreaMarketingPage() {
         <h2>온드 · 언드 · 페이드를 함께 운영합니다</h2>
         <div className={styles.groups}>{koreaServiceGroups.map((group) => (
           <Reveal key={group.id} className={styles.group}>
+            <span id={group.id} />
             <h3>{group.label} 미디어</h3>
             <p className={styles.channels}>{korea.channels[group.id]}</p>
             <div className={styles.products}>{group.items.map((item) => (
@@ -50,12 +51,14 @@ export default function KoreaMarketingPage() {
       <section className={styles.section}>
         <SectionLabel>진행 순서</SectionLabel>
         <h2>진단 → 세팅 → 월 운영 → 매달 성과판 보고</h2>
-        <ServiceCards items={[
-          { title: "1. 진단", description: "현재 채널과 검색·문의·예약 흐름을 확인하고 우선순위를 정합니다." },
-          { title: "2. 세팅", description: "홈페이지·콘텐츠·지도·상담 채널과 광고가 같은 이야기로 연결되도록 정비합니다." },
-          { title: "3. 월 운영", description: "정한 전략에 따라 콘텐츠·후기·광고를 운영하고 유입과 문의 흐름을 점검합니다." },
-          { title: "4. 매달 성과판 보고", description: "한 성과판으로 결과를 보고하고 다음 달 세 미디어의 운영 비중을 조정합니다." },
-        ]} />
+        <ol className={styles.journey}>{[
+          { title: "진단", description: "현재 채널과 검색·문의·예약 흐름을 확인하고 우선순위를 정합니다." },
+          { title: "세팅", description: "홈페이지·콘텐츠·지도·상담 채널과 광고가 같은 이야기로 연결되도록 정비합니다." },
+          { title: "월 운영", description: "정한 전략에 따라 콘텐츠·후기·광고를 운영하고 유입과 문의 흐름을 점검합니다." },
+          { title: "매달 성과판 보고", description: "한 성과판으로 결과를 보고하고 다음 달 세 미디어의 운영 비중을 조정합니다." },
+        ].map((step, index) => (
+          <li key={step.title}><span>{index + 1}</span><h3>{step.title}</h3><p className={styles.stepDescription}>{step.description}</p></li>
+        ))}</ol>
       </section>
       <section className={styles.section}>
         <SectionLabel>담당 PM 한 명 · 한 성과판</SectionLabel>

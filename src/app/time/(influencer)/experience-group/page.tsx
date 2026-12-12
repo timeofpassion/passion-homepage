@@ -3,6 +3,7 @@ import Link from "next/link";
 import DirectAnswer from "@/components/DirectAnswer";
 import FaqSection from "@/components/FaqSection";
 import LastUpdated from "@/components/LastUpdated";
+import { ProductBreadcrumb } from "../../_components/ProductPage";
 
 // 열정의시간 카카오톡 채널 상담(채팅) — 전사 공용 채널
 const KAKAO_URL = "https://pf.kakao.com/_RgYcxj/chat";
@@ -209,6 +210,7 @@ export default function ExperienceGroupPage() {
 
       {/* HERO — 텍스트 + 체험단 브랜드 카드(자사 검증 에셋: 국기·플랫폼 로고) */}
       <section className="inf-section" style={{ paddingBottom: 0 }}>
+        <div className="inf-container"><ProductBreadcrumb media="earned" title="체험단·기자단" /></div>
         <div
           className="inf-container"
           style={{

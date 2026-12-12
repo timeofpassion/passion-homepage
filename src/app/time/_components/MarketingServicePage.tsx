@@ -48,9 +48,11 @@ type Props = {
   children: ReactNode;
   schemaType?: "Service" | "WebPage";
   consultation?: ReactNode;
+  breadcrumb?: ReactNode;
+  showHeaderActions?: boolean;
 };
 
-export default function MarketingServicePage({ title, description, path, faq, children, schemaType = "Service", consultation }: Props) {
+export default function MarketingServicePage({ title, description, path, faq, children, schemaType = "Service", consultation, breadcrumb, showHeaderActions = true }: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": schemaType,
@@ -74,12 +76,13 @@ export default function MarketingServicePage({ title, description, path, faq, ch
         <Header />
         <main>
           <header style={{ padding: "8rem 6% 3rem", maxWidth: 1180, margin: "0 auto" }}>
+            {breadcrumb}
             <h1 style={{ fontSize: "clamp(2rem, 5vw, 3.4rem)", fontWeight: 900, lineHeight: 1.25, color: "#E63329" }}>{title}</h1>
             <p style={{ maxWidth: 780, marginTop: 24, lineHeight: 1.8, color: "rgba(255,255,255,.8)" }}>{description}</p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 32 }}>
+            {showHeaderActions && <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 32 }}>
               <Link href="/time/diagnosis" className="btn-primary">무료 진단</Link>
               <Link href="/time/quote" className="btn-ghost">견적 의뢰</Link>
-            </div>
+            </div>}
           </header>
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%", display: "grid", gap: "4rem" }}>{children}</div>
           <FaqSection items={faq} accent="#E63329" />
