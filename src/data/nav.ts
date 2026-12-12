@@ -7,18 +7,18 @@ export type NavItem = NavLink & { groups?: NavGroup[]; items?: NavLink[]; action
 
 const products: Record<MediaKind, NavLink[]> = {
   owned: [
-    { label: "병원 홈페이지 제작", href: "/time/korea/homepage", ready: false, description: "제작 · 유지보수 · 검색 등록" },
-    { label: "블로그·칼럼", href: "/time/korea/blog", ready: false, description: "블로그 원고와 홈페이지 칼럼, 검색 색인까지" },
-    { label: "영상·SNS 운영", href: "/time/korea/video", ready: false, description: "원장 인터뷰 영상 · 쇼츠 · 유튜브 · 인스타 · 페이스북 · 틱톡" },
-    { label: "지도·카카오 채널", href: "/time/korea/map", ready: false, description: "네이버 플레이스 · 구글맵 · 카카오맵 · 카카오 채널 정비" },
+    { label: "병원 홈페이지 제작", href: "/time/korea/homepage", ready: true, description: "제작 · 유지보수 · 검색 등록" },
+    { label: "블로그·칼럼", href: "/time/korea/blog", ready: true, description: "블로그 원고와 홈페이지 칼럼, 검색 색인까지" },
+    { label: "영상·SNS 운영", href: "/time/korea/video", ready: true, description: "원장 인터뷰 영상 · 쇼츠 · 유튜브 · 인스타 · 페이스북 · 틱톡" },
+    { label: "지도·카카오 채널", href: "/time/korea/map", ready: true, description: "네이버 플레이스 · 구글맵 · 카카오맵 · 카카오 채널 정비" },
   ],
   earned: [
     { label: "체험단·기자단", href: "/time/experience-group", ready: true, description: "블로그 · 인스타 체험단과 기자단" },
     { label: "인플루언서", href: "/time/influencers", ready: true, description: "국내 인플루언서 섭외" },
   ],
   paid: [
-    { label: "네이버 광고", href: "/time/korea/naver-ads", ready: false, description: "파워링크 · 플레이스 광고 매일 점검" },
-    { label: "메타 광고", href: "/time/korea/meta-ads", ready: false, description: "랜딩 · 소재 · 운영, 광고 전 의료광고 심의" },
+    { label: "네이버 광고", href: "/time/korea/naver-ads", ready: true, description: "파워링크 · 플레이스 광고 매일 점검" },
+    { label: "메타 광고", href: "/time/korea/meta-ads", ready: true, description: "랜딩 · 소재 · 운영, 광고 전 의료광고 심의" },
   ],
 };
 

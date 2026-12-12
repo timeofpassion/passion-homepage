@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import InfluencerFilter from "../_components/InfluencerFilter";
 import { getInfluencers, buildNetworkStats } from "../_data/people-data";
 import { COUNTRY_LABEL } from "../_data/sample";
+import { ProductBreadcrumb } from "../../_components/ProductPage";
 
 export const metadata: Metadata = {
   title: { absolute: "인플루언서 | 열정의시간" },
@@ -31,6 +32,7 @@ export default async function InfluencersPage() {
   return (
     <section className="inf-section">
       <div className="inf-container">
+        <ProductBreadcrumb media="earned" title="인플루언서" />
         <span className="inf-eyebrow">INFLUENCERS</span>
         <h1 className="inf-section-title">보유 인플루언서</h1>
         <p className="inf-section-sub">

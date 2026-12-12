@@ -7,7 +7,7 @@
 .channels { color: rgba(255,255,255,.65); line-height: 1.8; margin-bottom: 20px; }
 .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
 .product { min-width: 0; padding: 24px; background: #0a0a0a; border: 1px solid rgba(255,255,255,.12); }
-.product h4 { font-size: 1.15rem; font-weight: 800; margin-bottom: 12px; }
+.product h3, .product h4 { font-size: 1.15rem; font-weight: 800; margin-bottom: 12px; }
 .product p { line-height: 1.8; color: rgba(255,255,255,.75); margin-bottom: 16px; }
 .product a { color: #E63329; text-decoration: underline; text-underline-offset: 4px; }
 .pending { font-size: .85rem; color: rgba(255,255,255,.55); }
@@ -17,6 +17,21 @@
 .consultation { max-width: 1180px; margin: 0 auto; padding: 0 6% 48px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .actions a { max-width: 100%; white-space: normal; text-align: center; }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; font-size: .85rem; line-height: 1.8; color: rgba(255,255,255,.65); overflow-wrap: anywhere; }
+.breadcrumb a { text-decoration: underline; text-underline-offset: 4px; }
+.mediaDiagram { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.mediaCell { min-width: 0; padding: 20px; background: #0a0a0a; border: 1px solid rgba(255,255,255,.12); }
+.mediaCell h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 12px; }
+.mediaCell p, .mediaCell ul { color: rgba(255,255,255,.75); font-size: .9rem; line-height: 1.8; }
+.mediaCell ul { list-style: none; margin-top: 16px; display: grid; gap: 8px; }
+.mediaCell a { text-decoration: underline; text-underline-offset: 4px; }
+.mediaActive { border-color: #E63329; background: rgba(230,51,41,.08); }
+.mediaActive h3, .mediaActive [aria-current="page"] { color: #E63329; }
+.stepDescription { font-size: .95rem; font-weight: 400; color: rgba(255,255,255,.75); margin-top: 12px; }
+.portfolioPlaceholder { min-width: 0; min-height: 180px; padding: 24px; display: grid; place-items: center; text-align: center; background: #262626; border: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.65); }
+@media (max-width: 600px) {
+  .mediaDiagram { grid-template-columns: minmax(0, 1fr); }
+}
 @media (min-width: 1024px) {
   .groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
