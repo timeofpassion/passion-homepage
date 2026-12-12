@@ -46,6 +46,8 @@ export async function GET() {
     ...TIME.overseasChannels.map((channel) => `- ${channel}`),
     "",
     "### 주요 페이지",
+    `- [트리플 미디어 — 열정의시간이 일하는 방식](${BASE}/time/triple-media)`,
+    `- [국내 병원 마케팅](${BASE}/time/korea)`,
     `- [${TIME.name}](${TIME.url})`,
     `- [병원 AI 마케팅 시스템 구축](${BASE}/time/ai-marketing): 직접 마케팅하려는 병원을 위한 진단·구축·교육.`,
     `- [파씨오 CRM](${BASE}/time/passio-crm): 병원 마케팅 과업과 문의·예약·매출 흐름을 한 화면에서 확인.`,

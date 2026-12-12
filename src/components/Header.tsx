@@ -1,102 +1,116 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-
-const NAV_ITEMS: { label: string; href: string; quote?: boolean }[] = [
-  { label: "서비스", href: "/time#services" },
-  { label: "인플루언서·체험단", href: "/time/experience-group" },
-  { label: "AI 마케팅 구축", href: "/time/ai-marketing" },
-  { label: "팀", href: "/time#team" },
-  { label: "후기", href: "/time#testimonials" },
-  { label: "인사이트", href: "/time/blog" },
-  // 협력병원 카탈로그(/hospital)는 브로커·에이전시에게 URL 직접 전달하는 숨김 공개 페이지.
-  // 홈페이지 메뉴에서 연결하지 않는다 (2026-07-21 대표 지시). 공개 전환 시 아래 복원:
-  // { label: "협력병원", href: "/hospital" },
-  { label: "견적 의뢰", href: "/time/quote", quote: true },
-];
+import { useEffect, useRef, useState } from "react";
+import { navItems } from "@/data/nav";
+import styles from "./Header.module.css";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
+  const burgerRef = useRef<HTMLButtonElement>(null);
+
+  function closeNavigation() {
+    setDrawerOpen(false);
+    setOpenMenu(null);
+  }
+
+  function closeDrawer() {
+    closeNavigation();
+    burgerRef.current?.focus();
+  }
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 80);
+    const handleOutside = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setOpenMenu(null);
+    };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    document.addEventListener("pointerdown", handleOutside);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      document.removeEventListener("pointerdown", handleOutside);
+    };
   }, []);
 
   useEffect(() => {
     if (!drawerOpen) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setDrawerOpen(false);
-    };
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKey);
+    navRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setDrawerOpen(false);
+        setOpenMenu(null);
+        burgerRef.current?.focus();
+      }
+      if (event.key === "Tab") {
+        const elements = Array.from(navRef.current?.querySelectorAll<HTMLElement>("a, button") ?? []).filter((el) => el.getClientRects().length > 0);
+        const first = elements[0];
+        const last = elements.at(-1);
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
+    };
+    const desktop = window.matchMedia("(min-width: 1200px)");
+    const handleResize = () => { if (desktop.matches) { setDrawerOpen(false); setOpenMenu(null); } };
+    document.addEventListener("keydown", handleKey);
+    desktop.addEventListener("change", handleResize);
     return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKey);
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKey);
+      desktop.removeEventListener("change", handleResize);
     };
   }, [drawerOpen]);
 
   return (
-    <>
-      <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
-        <Link href="/time" className="site-header__brand" aria-label="열정의시간 홈">
-          열정의시간
-        </Link>
-
-        <nav className="site-header__nav" aria-label="주 메뉴">
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={item.quote ? "site-header__nav-quote" : undefined}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <button
-          type="button"
-          className="site-header__burger"
-          aria-label="메뉴 열기"
-          aria-expanded={drawerOpen}
-          onClick={() => setDrawerOpen(true)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-      </header>
-
-      <div
-        className={`site-drawer ${drawerOpen ? "is-open" : ""}`}
-        aria-hidden={!drawerOpen}
-      >
-        <button
-          type="button"
-          className="site-drawer__close"
-          aria-label="메뉴 닫기"
-          onClick={() => setDrawerOpen(false)}
-        >
-          ✕
-        </button>
-        <nav className="site-drawer__nav" aria-label="모바일 메뉴">
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={item.quote ? "site-drawer__nav-quote" : undefined}
-              onClick={() => setDrawerOpen(false)}
-            >
-              {item.label}
-            </Link>
-          ))}
+    <header ref={headerRef} className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
+      <Link href="/time" className={styles.brand} aria-label="열정의시간 홈">열정의시간</Link>
+      <button ref={burgerRef} type="button" className={styles.burger} aria-label="메뉴 열기" aria-expanded={drawerOpen} aria-controls="site-navigation" onClick={() => setDrawerOpen(true)}>
+        <span /><span /><span />
+      </button>
+      {drawerOpen && <button type="button" className={styles.backdrop} aria-label="메뉴 닫기" tabIndex={-1} onClick={closeDrawer} />}
+      <div ref={navRef} id="site-navigation" className={`${styles.navigation} ${drawerOpen ? styles.open : ""}`} role={drawerOpen ? "dialog" : undefined} aria-modal={drawerOpen || undefined} aria-label={drawerOpen ? "모바일 메뉴" : undefined}>
+        <button type="button" className={styles.close} aria-label="메뉴 닫기" onClick={closeDrawer}>✕</button>
+        <nav className={styles.nav} aria-label="주 메뉴">
+          {navItems.filter((item) => item.ready).map((item) => {
+            if (!item.items && !item.groups) return (
+              <Link key={item.href} href={item.href} className={item.action === "diagnosis" ? styles.diagnosis : item.action === "quote" ? styles.quote : undefined} onClick={closeNavigation}>{item.label}</Link>
+            );
+            const expanded = openMenu === item.href;
+            const id = `nav-${item.href.split("/").at(-1)}`;
+            return (
+              <div key={item.href} className={styles.group} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpenMenu((current) => current === item.href ? null : current); }} onKeyDown={(event) => {
+                if (event.key === "Escape" && expanded) {
+                  event.preventDefault(); event.stopPropagation(); setOpenMenu(null);
+                  event.currentTarget.querySelector<HTMLButtonElement>("button")?.focus();
+                }
+                if (event.key === "ArrowDown" && event.target === event.currentTarget.querySelector("button")) {
+                  event.preventDefault(); setOpenMenu(item.href);
+                  const group = event.currentTarget;
+                  requestAnimationFrame(() => group.querySelector<HTMLAnchorElement>("a")?.focus());
+                }
+              }}>
+                <button type="button" className={styles.toggle} aria-expanded={expanded} aria-controls={id} onClick={() => setOpenMenu(expanded ? null : item.href)}>{item.label} <span aria-hidden="true">▾</span></button>
+                <div id={id} className={styles.dropdown} hidden={!expanded}>
+                  {item.items?.filter((link) => link.ready).map((link) => <Link key={link.href} href={link.href} onClick={closeNavigation}>{link.label}</Link>)}
+                  {item.groups?.map((group) => (
+                    <div key={group.id} className={styles.mediaGroup}>
+                      <p>{group.label}</p>
+                      {group.items.filter((link) => link.ready).map((link) => <Link key={link.href} href={link.href} onClick={closeNavigation}>{link.label}</Link>)}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </nav>
       </div>
-    </>
+    </header>
   );
 }

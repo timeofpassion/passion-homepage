@@ -9,6 +9,8 @@ const LASTMOD: Record<string, string> = {
   "/time": "2026-12-12",
   "/time/ai-marketing": "2026-12-12",
   "/time/passio-crm": "2026-12-12",
+  "/time/triple-media": "2026-12-12",
+  "/time/korea": "2026-12-12",
   "/time/blog": "2026-12-10",
   "/time/portfolio": "2026-09-25",
   "/time/quote": "2026-09-16",
@@ -63,7 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    ...["/time/ai-marketing", "/time/passio-crm"].map((path) => ({
+    ...["/time/ai-marketing", "/time/passio-crm", "/time/triple-media", "/time/korea"].map((path) => ({
       url: `${baseUrl}${path}`,
       lastModified: LASTMOD[path],
       changeFrequency: "monthly" as const,

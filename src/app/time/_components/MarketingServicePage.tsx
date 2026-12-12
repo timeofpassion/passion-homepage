@@ -46,17 +46,19 @@ type Props = {
   path: string;
   faq: ComponentProps<typeof FaqSection>["items"];
   children: ReactNode;
+  schemaType?: "Service" | "WebPage";
+  consultation?: ReactNode;
 };
 
-export default function MarketingServicePage({ title, description, path, faq, children }: Props) {
+export default function MarketingServicePage({ title, description, path, faq, children, schemaType = "Service", consultation }: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Service",
-    "@id": `${BASE}${path}/#service`,
+    "@type": schemaType,
+    "@id": `${BASE}${path}/#${schemaType === "Service" ? "service" : "webpage"}`,
     name: title,
     description,
     url: `${BASE}${path}`,
-    provider: {
+    [schemaType === "Service" ? "provider" : "publisher"]: {
       "@type": "Organization",
       "@id": `${BASE}/time/#organization`,
       name: "열정의시간",
@@ -81,6 +83,7 @@ export default function MarketingServicePage({ title, description, path, faq, ch
           </header>
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%", display: "grid", gap: "4rem" }}>{children}</div>
           <FaqSection items={faq} accent="#E63329" />
+          {consultation}
         </main>
         <Footer />
       </div>
