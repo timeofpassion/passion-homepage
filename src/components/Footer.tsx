@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { TIME } from "@/data/identity";
 import { navItems } from "@/data/nav";
+import styles from "./Footer.module.css";
 
 export default function Footer() {
   return (
     <footer className="site-footer">
-      <div className="site-footer__grid">
+      <div className={`site-footer__grid ${styles.grid}`}>
         <div className="site-footer__col">
           <div className="site-footer__brand">열정의시간</div>
           <p>
@@ -27,6 +28,11 @@ export default function Footer() {
               <Link href="/">PASSION GROUP 포털</Link>
             </span>
           </p>
+        </div>
+
+        <div className="site-footer__col">
+          <h4>진료과</h4>
+          <p><Link href="/time/dermatology">피부과 마케팅</Link></p>
         </div>
 
         <div className="site-footer__col">

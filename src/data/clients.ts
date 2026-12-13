@@ -7,6 +7,10 @@
 export type ClientLogo = { name: string; logo: string; medical?: boolean };
 
 export const clientLogos: ClientLogo[] = [
+  { name: "815의원", logo: "/clients/clean/logo_815.png", medical: true },
+  { name: "VC성형외과", logo: "/clients/clean/logo_vc.png", medical: true },
+  { name: "닥터스피부과", logo: "/clients/clean/logo_doctors.png", medical: true },
+  { name: "포에버의원", logo: "/clients/clean/logo_forever.png", medical: true },
   { name: "MELLOW", logo: "/clients/clean/logo_mellow.png", medical: true },
   { name: "오벨피부과 AUVEL", logo: "/clients/clean/logo_auvel.png", medical: true },
   { name: "오아로피부과", logo: "/clients/clean/logo_oaro.png", medical: true },
@@ -41,7 +45,6 @@ export const clientLogos: ClientLogo[] = [
   { name: "글로비성형외과", logo: "/clients/clean/logo_globi.png", medical: true },
   { name: "르무이헤어룸", logo: "/clients/clean/logo_lemui.png" },
   { name: "팔당불오징어", logo: "/clients/clean/logo_paldang.png" },
-  { name: "VC성형외과", logo: "", medical: true },
   { name: "메이퓨어의원", logo: "", medical: true },
   { name: "ELEMENT-TL", logo: "", medical: true },
 ];

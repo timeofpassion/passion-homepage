@@ -42,7 +42,14 @@ export async function generateMetadata({
   };
 }
 import Link from "next/link";
-import ClientMarquee from "@/components/ClientMarquee";
+import Image from "next/image";
+import ProofStrip from "@/components/proof/ProofStrip";
+import WorkShotsGrid from "@/components/proof/WorkShotsGrid";
+import MeasureBlock from "@/components/proof/MeasureBlock";
+import DeptEntry from "@/components/proof/DeptEntry";
+import TrustBlock from "@/components/proof/TrustBlock";
+import { selectWorkShots } from "@/data/workShots";
+import proof from "@/components/proof/Proof.module.css";
 import FaqSection from "@/components/FaqSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
@@ -54,13 +61,6 @@ import PortfolioPreviewTabs from "@/components/portfolio/PortfolioPreviewTabs";
 
 
 const RED = "#E63329";
-const BADGES = [
-  { k: "외국인환자 유치업 등록", v: "A-2025-01-02-06178호", href: "/time/foreign-patient-cert.png" },
-  { k: "의료광고", v: "사전심의 접수 · 문구 점검 대행" },
-  { k: "해외 상담 채널", v: "중국 · 일본 · 대만 · 영미권" },
-  { k: "채널 · 계정", v: "100% 병원 소유로 개설" },
-];
-
 const SERVICE_COPY = [
   "네이버 블로그·플레이스·검색광고·영상·SNS와 AI 검색 노출을 한 팀에서 운영합니다.",
   "나라마다 손님이 쓰는 채널로 상담까지 잇습니다.",
@@ -98,7 +98,7 @@ const MARKETS = [
 ];
 
 // 일하는 방식 PHASE 1 — 진단·제안
-type Doc = { src: string; cap: string };
+type Doc = { src: string; cap: string; width: number; height: number };
 const DIAG: { t: string; d: string; checks: string[]; out: string; docs: Doc[] }[] = [
   {
     t: "병원의 지금을 직접 확인합니다",
@@ -106,7 +106,7 @@ const DIAG: { t: string; d: string; checks: string[]; out: string; docs: Doc[] }
     checks: ["네이버 검색·플레이스", "블로그·홈페이지", "강남언니·바비톡 등 플랫폼", "해외 채널·다국어 페이지", "문의 → 예약 흐름", "경쟁 병원"],
     out: "항목별 진단표",
     docs: [
-      { src: "/time/proof/diag-search.jpg", cap: "진단 예시 · 확인한 항목과 출처 · 기준일" },
+      { src: "/time/proof/diag-search.jpg", width: 910, height: 616, cap: "진단 예시 · 확인한 항목과 출처 · 기준일" },
     ],
   },
   {
@@ -115,7 +115,7 @@ const DIAG: { t: string; d: string; checks: string[]; out: string; docs: Doc[] }
     checks: ["목표 시술·환자층", "국내 / 해외 우선순위", "예산", "원내 응대 인력"],
     out: "우선순위와 핵심 과제 한 문장",
     docs: [
-      { src: "/time/proof/diag-ask.jpg", cap: "제안서 예시 · 원장님께 여쭤보는 것(병원명·지역 가림)" },
+      { src: "/time/proof/diag-ask.jpg", width: 910, height: 412, cap: "제안서 예시 · 원장님께 여쭤보는 것(병원명·지역 가림)" },
     ],
   },
   {
@@ -124,7 +124,7 @@ const DIAG: { t: string; d: string; checks: string[]; out: string; docs: Doc[] }
     checks: ["국내 기반 설계", "해외 확장 시점", "월 운영 범위", "첫 달 세팅 목록"],
     out: "맞춤 제안서와 견적",
     docs: [
-      { src: "/time/proof/plan-fill.jpg", cap: "제안서 예시 · 부족한 칸과 채우는 방법(병원명·지역 가림)" },
+      { src: "/time/proof/plan-fill.jpg", width: 910, height: 1061, cap: "제안서 예시 · 부족한 칸과 채우는 방법(병원명·지역 가림)" },
     ],
   },
 ];
@@ -136,7 +136,7 @@ const RUN: { t: string; d: string; out: string; docs: Doc[] }[] = [
     d: "채널과 계정은 병원 소유로 열고, 어떤 경로로 문의·예약이 들어왔는지 남도록 연결합니다. 이 연결이 있어야 다음 달 판단이 가능합니다.",
     out: "병원 소유 계정 · 유입 경로 추적",
     docs: [
-      { src: "/time/proof/run-firstmonth.jpg", cap: "제안서 예시 · 첫 달 주차별 실행과 원장님 확인 사항(병원명·지역 가림)" },
+      { src: "/time/proof/run-firstmonth.jpg", width: 910, height: 408, cap: "제안서 예시 · 첫 달 주차별 실행과 원장님 확인 사항(병원명·지역 가림)" },
     ],
   },
   {
@@ -144,7 +144,7 @@ const RUN: { t: string; d: string; out: string; docs: Doc[] }[] = [
     d: "노출·조회수가 아니라 예약·상담·내원 데이터를 봅니다. 어떤 채널, 어떤 시술 콘텐츠가 실제 환자로 이어졌고 어디서 끊겼는지 분석합니다.",
     out: "월간 분석 리포트",
     docs: [
-      { src: "/time/proof/crm-1.jpg", cap: "CRM 분석 예시(가상 병원) · 채널별 광고비 대비 매출" },
+      { src: "/time/proof/crm-1.jpg", width: 910, height: 797, cap: "CRM 분석 예시(가상 병원) · 채널별 광고비 대비 매출" },
     ],
   },
   {
@@ -152,13 +152,13 @@ const RUN: { t: string; d: string; out: string; docs: Doc[] }[] = [
     d: "분석 결과로 다음 달 키울 시술, 콘텐츠 주제, 광고와 이벤트를 항목 단위로 제안하고 원장님 미팅에서 확정합니다.",
     out: "다음 달 맞춤 실행안",
     docs: [
-      { src: "/time/proof/crm-2.jpg", cap: "CRM 분석 예시(가상 병원) · 채널마다 데려오는 시술" },
+      { src: "/time/proof/crm-2.jpg", width: 910, height: 797, cap: "CRM 분석 예시(가상 병원) · 채널마다 데려오는 시술" },
     ],
   },
 ];
 
 const HW_CSS = `
-  .hw-phase{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:3rem;margin-top:5rem;align-items:start}
+  .hw-phase{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);gap:3rem;margin-top:5rem;align-items:start}
   .hw-rail{position:sticky;top:110px;border-top:2px solid ${"#E63329"};padding-top:1.2rem}
   .hw-steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1rem;border-left:1px solid rgba(255,255,255,.12)}
   .hw-step{padding:1.6rem 0 2.4rem 28px;position:relative}
@@ -168,7 +168,7 @@ const HW_CSS = `
   .hw-doc{text-decoration:none;display:block}
   .hw-paper{display:block;height:260px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.2);position:relative;transition:transform .25s}
   .hw-paper::after{content:"";position:absolute;inset:auto 0 0 0;height:70px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
-  .hw-paper img{width:100%;display:block}
+  .hw-paper img{width:100%;height:auto;display:block}
   .hw-doc:hover .hw-paper{transform:translateY(-4px)}
   .hw-tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12)}
   .hw-tier{background:#0a0a0a;padding:1.6rem 1.4rem;text-decoration:none;color:#fff;display:flex;flex-direction:column;transition:background-color .2s}
@@ -202,6 +202,7 @@ const HW_CSS = `
   /* 견적 바로가기 */
   .quote-cta{display:inline-flex;align-items:center;gap:10px;background:${"#E63329"};color:#fff;text-decoration:none;font-weight:800;font-size:1.05rem;padding:18px 32px;border:1px solid ${"#E63329"};transition:background-color .2s, transform .2s}
   .quote-cta:hover{background-color:#ff1a1a}
+  @media(prefers-reduced-motion:reduce){.hw-paper,.hw-tier,.quote-cta{transition:none}.hw-doc:hover .hw-paper{transform:none}}
 
 `;
 
@@ -331,13 +332,13 @@ export default async function Home() {
         <Header />
 
         {/* 1. 첫 화면: 실사 + 한 문장 + 버튼 */}
-        <section style={{ position: "relative", minHeight: "min(88vh, 820px)", display: "flex", alignItems: "flex-end", overflow: "hidden" }}>
+        <section style={{ position: "relative", width: "100vw", maxWidth: "100%", minHeight: "min(88vh, 820px)", display: "flex", alignItems: "flex-end", overflow: "hidden" }}>
           <video className="hero-video" autoPlay muted loop playsInline poster="/time/hero-global-poster.png" aria-hidden="true">
             <source src="/time/hero-global.mp4" type="video/mp4" />
           </video>
           <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,.15) 100%), linear-gradient(0deg, #000 0%, transparent 35%)" }} />
           <div style={{ position: "relative", zIndex: 1, maxWidth: 1180, width: "100%", margin: "0 auto", padding: "7rem 6% 5.5rem" }}>
-            <h1 style={{ fontSize: "clamp(2.2rem, 5.6vw, 4.4rem)", fontWeight: 900, lineHeight: 1.15, letterSpacing: "-0.02em", maxWidth: 820, wordBreak: "keep-all" }}>
+            <h1 style={{ fontSize: "clamp(2.2rem, 5.6vw, 4.4rem)", fontWeight: 800, lineHeight: 1.15, letterSpacing: "-0.02em", maxWidth: 820, wordBreak: "keep-all" }}>
               국내·해외 병원 마케팅,<br /><span style={{ color: RED, whiteSpace: "nowrap" }}>한 팀이 운영합니다</span>
             </h1>
             <p style={{ marginTop: 22, fontSize: "clamp(.95rem, 1.6vw, 1.15rem)", color: "rgba(255,255,255,.7)", maxWidth: 560, lineHeight: 1.7 }}>
@@ -351,34 +352,17 @@ export default async function Home() {
           </div>
         </section>
 
+        <ProofStrip />
+        <div className={proof.wrap}>
+          <WorkShotsGrid title="말 대신, 실제로 만든 화면" description="지금 운영 중인 병원 홈페이지와 칼럼입니다. 같은 병원을 여러 나라 말로 따로 만듭니다." shots={selectWorkShots("auvel-ko", "auvel-ja", "auvel-zh-TW", "doctors-en", "815-main", "vc-main")} />
+        </div>
+        <div className={proof.wrap}><MeasureBlock /></div>
+        <div className={proof.wrap}><DeptEntry /></div>
         <TripleMediaSection />
-
-        {/* 2. 신뢰 배지 한 줄 */}
-        <section style={{ borderTop: "1px solid rgba(255,255,255,.1)", borderBottom: "1px solid rgba(255,255,255,.1)", background: "#050505", position: "relative", zIndex: 20 }}>
-          <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))" }}>
-            {BADGES.map((b) => {
-              const body = (
-                <>
-                  <span style={{ display: "block", fontSize: ".75rem", color: "rgba(255,255,255,.5)", marginBottom: 6 }}>{b.k}</span>
-                  <span style={{ display: "block", fontSize: ".95rem", fontWeight: 800, color: "#fff", wordBreak: "keep-all" }}>
-                    {b.v}
-                    {b.href && <span style={{ color: RED, marginLeft: 6 }}>↗</span>}
-                  </span>
-                </>
-              );
-              const st = { padding: "1.6rem 1rem 1.6rem 0", textDecoration: "none", display: "block" } as const;
-              return b.href ? (
-                <a key={b.k} href={b.href} target="_blank" rel="noopener noreferrer" style={st}>{body}</a>
-              ) : (
-                <div key={b.k} style={st}>{body}</div>
-              );
-            })}
-          </div>
-        </section>
 
         <section id="about" style={{ position: "relative", zIndex: 20, padding: "7rem 0 5rem", wordBreak: "keep-all" }}>
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
-            <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 900, lineHeight: 1.25, marginBottom: "2rem" }}>
+            <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 700, lineHeight: 1.25, marginBottom: "2rem" }}>
               병원 전문 마케팅 회사, <span style={{ color: RED }}>열정의시간</span>
             </h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "2rem 3rem", alignItems: "start" }}>
@@ -387,7 +371,7 @@ export default async function Home() {
               </div>
               <dl style={{ minWidth: 0, padding: "1.6rem", background: "#0a0a0a", border: "1px solid rgba(255,255,255,.12)", fontSize: ".88rem", lineHeight: 1.7, display: "grid", gap: ".6rem" }}>
                 <dt style={{ color: "#E7C46A" }}>설립</dt>
-                <dd style={{ marginBottom: ".6rem" }}>2023년. 병원 마케팅은 2019년부터</dd>
+                <dd style={{ marginBottom: ".6rem" }}>{TIME.since}</dd>
                 <dt style={{ color: "#E7C46A" }}>주소</dt>
                 <dd style={{ marginBottom: ".6rem" }}>{TIME.address.full}</dd>
                 <dt style={{ color: "#E7C46A" }}>전화</dt>
@@ -403,7 +387,7 @@ export default async function Home() {
 
         <section id="services" style={{ position: "relative", zIndex: 20, padding: "5rem 0", borderTop: "1px solid rgba(255,255,255,.08)", wordBreak: "keep-all" }}>
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
-            <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 900, lineHeight: 1.25, marginBottom: "2rem" }}>
+            <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 700, lineHeight: 1.25, marginBottom: "2rem" }}>
               열정의시간이 하는 일 <span style={{ color: RED }}>다섯 가지</span>
             </h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 250px), 1fr))", gap: 18 }}>
@@ -412,7 +396,7 @@ export default async function Home() {
                 return (
                   <article key={service} style={{ minWidth: 0, background: "#0a0a0a", padding: "1.8rem 1.6rem", border: "1px solid rgba(255,255,255,.12)" }}>
                     <span className="font-mono-sys" style={{ ...label, display: "block" }}>{String(i + 1).padStart(2, "0")}</span>
-                    <h3 style={{ fontSize: "1.3rem", fontWeight: 900, lineHeight: 1.4 }}>{title}</h3>
+                    <h3 style={{ fontSize: "1.3rem", fontWeight: 700, lineHeight: 1.4 }}>{title}</h3>
                     {subtitle && <p style={{ fontSize: ".78rem", color: "#E7C46A", marginTop: 8 }}>({subtitle}</p>}
                     <p style={{ marginTop: "1.2rem", fontSize: ".92rem", lineHeight: 1.75, color: "rgba(255,255,255,.7)" }}>{SERVICE_COPY[i]}</p>
                     {i === 1 && (
@@ -435,7 +419,7 @@ export default async function Home() {
         {/* 3. 구조: 국내 기반 위에 해외 3개국을 쌓는다 */}
         <section id="markets" style={{ position: "relative", zIndex: 20, padding: "7rem 0 5rem" }}>
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
-            <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 900, lineHeight: 1.25, marginBottom: 14, wordBreak: "keep-all" }}>
+            <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 700, lineHeight: 1.25, marginBottom: 14, wordBreak: "keep-all" }}>
               국내에서 다진 기반 위에,<br /><span style={{ color: RED }}>해외 환자를 쌓습니다.</span>
             </h2>
             <p style={{ fontSize: "clamp(.9rem, 1.6vw, 1.05rem)", color: "rgba(255,255,255,.6)", maxWidth: 620, lineHeight: 1.7, marginBottom: "3rem", wordBreak: "keep-all" }}>
@@ -446,8 +430,7 @@ export default async function Home() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 1, background: "rgba(255,255,255,.1)", border: "1px solid rgba(255,255,255,.1)", borderBottom: "none" }}>
               {MARKETS.slice(1).map((m) => (
                 <article key={m.name} style={{ background: "#0a0a0a", padding: "1.8rem 1.6rem", display: "flex", flexDirection: "column" }}>
-                  <span className="font-mono-sys" style={{ fontSize: 11, letterSpacing: 0, color: "rgba(255,255,255,.4)" }}>{m.en} · 확장</span>
-                  <h3 style={{ fontSize: "1.7rem", fontWeight: 900, margin: "6px 0 4px" }}>{m.name}</h3>
+                  <h3 style={{ fontSize: "1.7rem", fontWeight: 700, margin: "6px 0 4px" }}>{m.name}</h3>
                   <span style={{ fontSize: ".75rem", color: "#E7C46A", fontWeight: 600 }}>{m.channels}</span>
                   <p style={{ margin: "1.2rem 0 .8rem", fontSize: "1rem", fontWeight: 700, lineHeight: 1.5, wordBreak: "keep-all" }}>{m.lead}</p>
                   <ul style={{ listStyle: "none", padding: 0, margin: "0 0 1.4rem", display: "flex", flexDirection: "column", gap: 6, flex: 1 }}>
@@ -477,8 +460,7 @@ export default async function Home() {
               return (
                 <article style={{ background: RED, padding: "2rem 1.8rem", display: "flex", flexWrap: "wrap", gap: "1.4rem 3rem", alignItems: "center" }}>
                   <div style={{ flex: "1 1 280px" }}>
-                    <span className="font-mono-sys" style={{ fontSize: 11, letterSpacing: 0, color: "rgba(255,255,255,.75)" }}>{k.en} · 기반</span>
-                    <h3 style={{ fontSize: "2.2rem", fontWeight: 900, margin: "6px 0 4px" }}>국내 마케팅</h3>
+                    <h3 style={{ fontSize: "2.2rem", fontWeight: 700, margin: "6px 0 4px" }}>국내 마케팅</h3>
                     <p style={{ fontSize: "1.05rem", fontWeight: 700, wordBreak: "keep-all" }}>{k.lead} · {k.channels}</p>
                   </div>
                   <ul style={{ flex: "1 1 280px", listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "8px 1.5rem" }}>
@@ -498,7 +480,7 @@ export default async function Home() {
         {/* 4. 일하는 방식: 시간 채우기 X → 진단·제안 3단계 → 데이터 운영 순환 */}
         <section id="how" style={{ position: "relative", zIndex: 20, padding: "7rem 0 6rem", borderTop: "1px solid rgba(255,255,255,.08)" }}>
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
-            <h2 style={{ fontSize: "clamp(2rem, 4.6vw, 3.4rem)", fontWeight: 900, lineHeight: 1.2, letterSpacing: "-0.02em", wordBreak: "keep-all" }}>
+            <h2 style={{ fontSize: "clamp(2rem, 4.6vw, 3.4rem)", fontWeight: 700, lineHeight: 1.2, letterSpacing: "-0.02em", wordBreak: "keep-all" }}>
               시간을 채우는 마케팅은<br /><span style={{ color: RED }}>하지 않습니다.</span>
             </h2>
             <p style={{ marginTop: 20, fontSize: "clamp(.95rem, 1.6vw, 1.1rem)", color: "rgba(255,255,255,.65)", maxWidth: 640, lineHeight: 1.75, wordBreak: "keep-all" }}>
@@ -508,14 +490,13 @@ export default async function Home() {
             {/* PHASE 1 */}
             <div className="hw-phase">
               <div className="hw-rail">
-                <span className="font-mono-sys" style={{ fontSize: 12, color: RED, letterSpacing: ".15em" }}>PHASE 1</span>
-                <h3 style={{ fontSize: "clamp(1.4rem, 2.6vw, 1.9rem)", fontWeight: 900, margin: "8px 0 10px", wordBreak: "keep-all" }}>맞춤형 진단과 제안</h3>
+                <h3 style={{ fontSize: "clamp(1.4rem, 2.6vw, 1.9rem)", fontWeight: 700, margin: "8px 0 10px", wordBreak: "keep-all" }}>맞춤형 진단과 제안</h3>
                 <p style={{ fontSize: ".9rem", color: "rgba(255,255,255,.55)", lineHeight: 1.7, wordBreak: "keep-all" }}>계약 전에 먼저 봅니다. 제안서는 진단 결과로 만듭니다.</p>
               </div>
               <ol className="hw-steps">
                 {DIAG.map((d, i) => (
                   <li key={d.t} className="hw-step">
-                    <span className="font-mono-sys" style={{ fontSize: 12, color: "rgba(255,255,255,.45)" }}>STEP {i + 1}</span>
+                    <span className="font-mono-sys" style={{ fontSize: 12, color: "rgba(255,255,255,.45)" }}>{i + 1}</span>
                     <h4 style={{ fontSize: "clamp(1.15rem, 2vw, 1.4rem)", fontWeight: 800, margin: "6px 0 10px", wordBreak: "keep-all" }}>{d.t}</h4>
                     <p style={{ fontSize: ".95rem", color: "rgba(255,255,255,.7)", lineHeight: 1.75, wordBreak: "keep-all" }}>{d.d}</p>
                     <ul style={{ listStyle: "none", padding: 0, margin: "14px 0 0", display: "flex", flexWrap: "wrap", gap: 6 }}>
@@ -530,7 +511,7 @@ export default async function Home() {
                       <div className="hw-docs">
                         {d.docs.map((doc) => (
                           <a key={doc.src} href={doc.src} target="_blank" rel="noopener noreferrer" className="hw-doc">
-                            <span className="hw-paper"><img src={doc.src} alt={doc.cap} loading="lazy" /></span>
+                            <span className="hw-paper"><Image src={doc.src} alt={doc.cap} width={doc.width} height={doc.height} sizes="(max-width: 760px) 88vw, 40vw" /></span>
                             <span style={{ display: "block", marginTop: 8, fontSize: 12, color: "rgba(255,255,255,.55)" }}>{doc.cap} ↗</span>
                           </a>
                         ))}
@@ -544,14 +525,13 @@ export default async function Home() {
             {/* PHASE 2 */}
             <div className="hw-phase">
               <div className="hw-rail">
-                <span className="font-mono-sys" style={{ fontSize: 12, color: RED, letterSpacing: ".15em" }}>PHASE 2</span>
-                <h3 style={{ fontSize: "clamp(1.4rem, 2.6vw, 1.9rem)", fontWeight: 900, margin: "8px 0 10px", wordBreak: "keep-all" }}>데이터로 돌리는 매달 운영</h3>
+                <h3 style={{ fontSize: "clamp(1.4rem, 2.6vw, 1.9rem)", fontWeight: 700, margin: "8px 0 10px", wordBreak: "keep-all" }}>데이터로 돌리는 매달 운영</h3>
                 <p style={{ fontSize: ".9rem", color: "rgba(255,255,255,.55)", lineHeight: 1.7, wordBreak: "keep-all" }}>감으로 다음 달을 정하지 않습니다. 실제 예약·내원 데이터로 정합니다.</p>
               </div>
               <ol className="hw-steps">
                 {RUN.map((d, i) => (
                   <li key={d.t} className="hw-step">
-                    <span className="font-mono-sys" style={{ fontSize: 12, color: "rgba(255,255,255,.45)" }}>STEP {i + 4}{i > 0 ? " · 매달 반복" : ""}</span>
+                    <span className="font-mono-sys" style={{ fontSize: 12, color: "rgba(255,255,255,.45)" }}>{i + 4}{i > 0 ? " · 매달 반복" : ""}</span>
                     <h4 style={{ fontSize: "clamp(1.15rem, 2vw, 1.4rem)", fontWeight: 800, margin: "6px 0 10px", wordBreak: "keep-all" }}>{d.t}</h4>
                     <p style={{ fontSize: ".95rem", color: "rgba(255,255,255,.7)", lineHeight: 1.75, wordBreak: "keep-all" }}>{d.d}</p>
                     <p style={{ marginTop: 14, fontSize: ".85rem", fontWeight: 700 }}>
@@ -561,7 +541,7 @@ export default async function Home() {
                       <div className="hw-docs">
                         {d.docs.map((doc) => (
                           <a key={doc.src} href={doc.src} target="_blank" rel="noopener noreferrer" className="hw-doc">
-                            <span className="hw-paper"><img src={doc.src} alt={doc.cap} loading="lazy" /></span>
+                            <span className="hw-paper"><Image src={doc.src} alt={doc.cap} width={doc.width} height={doc.height} sizes="(max-width: 760px) 88vw, 40vw" /></span>
                             <span style={{ display: "block", marginTop: 8, fontSize: 12, color: "rgba(255,255,255,.55)" }}>{doc.cap} ↗</span>
                           </a>
                         ))}
@@ -578,16 +558,16 @@ export default async function Home() {
         {/* 5. 국내+해외를 한 번에 맡기면 */}
         <section style={{ position: "relative", zIndex: 20, padding: "7rem 0 5rem", borderTop: "1px solid rgba(255,255,255,.08)" }}>
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
-            <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 900, lineHeight: 1.25, marginBottom: "2.6rem", wordBreak: "keep-all" }}>
+            <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 700, lineHeight: 1.25, marginBottom: "2.6rem", wordBreak: "keep-all" }}>
               국내와 해외를 <span style={{ color: RED }}>한 번에 맡기면</span> 달라지는 것
             </h2>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 1, background: "rgba(255,255,255,.1)", border: "1px solid rgba(255,255,255,.1)" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 1, background: "rgba(255,255,255,.1)", border: "1px solid rgba(255,255,255,.1)" }}>
               {[
                 { t: "따로 맡기면", c: "rgba(255,255,255,.55)", rows: ["국내 업체와 해외 업체가 콘텐츠를 각각 새로 만듭니다", "병원 톤과 설명이 나라마다 달라집니다", "원장님이 두 곳에 같은 설명을 반복합니다", "성과 보고서가 따로 와서 비교가 안 됩니다"] },
                 { t: "한 번에 맡기면", c: "#fff", rows: ["국내에서 만든 사진·영상·후기 원본을 해외팀이 바로 옮겨 씁니다", "같은 기준으로 나라별 표현만 현지화합니다", "창구는 PM 한 명, 미팅도 한 번입니다", "국내·해외 성과를 한 보고서에서 같이 봅니다"] },
               ].map((col, i) => (
                 <div key={col.t} style={{ background: i ? "linear-gradient(160deg, rgba(230,51,41,.16), #0a0a0a 60%)" : "#0a0a0a", padding: "2rem 1.8rem" }}>
-                  <h3 style={{ fontSize: "1.3rem", fontWeight: 900, marginBottom: "1.2rem", color: i ? RED : "rgba(255,255,255,.7)" }}>{col.t}</h3>
+                  <h3 style={{ fontSize: "1.3rem", fontWeight: 700, marginBottom: "1.2rem", color: i ? RED : "rgba(255,255,255,.7)" }}>{col.t}</h3>
                   <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 12 }}>
                     {col.rows.map((r) => (
                       <li key={r} style={{ fontSize: ".95rem", lineHeight: 1.6, color: col.c, wordBreak: "keep-all" }}>{i ? "✓ " : "— "}{r}</li>
@@ -598,7 +578,7 @@ export default async function Home() {
             </div>
 
             {/* 첫 흐름 — 위에서 아래로 읽어 내리는 타임라인 */}
-            <h3 style={{ fontSize: "clamp(1.3rem, 2.6vw, 1.8rem)", fontWeight: 900, margin: "4.5rem 0 2rem" }}>국내·해외를 함께 시작하면 이렇게 흘러갑니다</h3>
+            <h3 style={{ fontSize: "clamp(1.3rem, 2.6vw, 1.8rem)", fontWeight: 700, margin: "4.5rem 0 2rem" }}>국내·해외를 함께 시작하면 이렇게 흘러갑니다</h3>
             <ol className="flow">
               {FLOW.map((f, i) => (
                 <li key={f.t} className="flow-step">
@@ -617,12 +597,12 @@ export default async function Home() {
             </ol>
 
             {/* 상품 단계 */}
-            <h3 style={{ fontSize: "clamp(1.3rem, 2.6vw, 1.8rem)", fontWeight: 900, margin: "4.5rem 0 1.6rem" }}>병원 상황에 맞춰 고르는 4단계</h3>
+            <h3 style={{ fontSize: "clamp(1.3rem, 2.6vw, 1.8rem)", fontWeight: 700, margin: "4.5rem 0 1.6rem" }}>병원 상황에 맞춰 고르는 4단계</h3>
             <div className="hw-tiers">
               {tiers.map((p) => (
                 <Link key={p.price} href={`/time/quote?door=domestic&pick=${p.pick}`} className="hw-tier" data-both={p.both ? "1" : "0"}>
                   <span style={{ fontSize: 12, fontWeight: 700, color: p.both ? RED : "rgba(255,255,255,.5)" }}>{p.label}</span>
-                  <p style={{ margin: "8px 0 4px" }}><strong style={{ fontSize: "2rem", fontWeight: 900 }}>{p.price}</strong><span style={{ fontSize: ".9rem" }}> 만원 / 월</span></p>
+                  <p style={{ margin: "8px 0 4px" }}><strong style={{ fontSize: "2rem", fontWeight: 700 }}>{p.price}</strong><span style={{ fontSize: ".9rem" }}> 만원 / 월</span></p>
                   <h4 style={{ fontSize: "1.05rem", fontWeight: 800, marginBottom: 6 }}>{p.name}</h4>
                   <p style={{ fontSize: ".85rem", color: "rgba(255,255,255,.65)", lineHeight: 1.55, wordBreak: "keep-all" }}>{p.desc}</p>
                   <span style={{ marginTop: "auto", paddingTop: 14, fontSize: ".82rem", fontWeight: 700, color: p.both ? RED : "rgba(255,255,255,.55)" }}>견적에 담기 →</span>
@@ -641,13 +621,10 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* 6. 로고 */}
-        <ClientMarquee />
-
         {/* 7. 포트폴리오 — 분야 탭 + 대표 작업 미리보기 */}
         <section id="portfolio" style={{ position: "relative", zIndex: 20, padding: "4rem 0 5rem", borderTop: "1px solid rgba(255,255,255,.08)" }}>
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
-            <h2 style={{ fontSize: "clamp(1.6rem, 3.4vw, 2.4rem)", fontWeight: 900, marginBottom: 10, wordBreak: "keep-all" }}>분야별 포트폴리오</h2>
+            <h2 style={{ fontSize: "clamp(1.6rem, 3.4vw, 2.4rem)", fontWeight: 700, marginBottom: 10, wordBreak: "keep-all" }}>분야별 포트폴리오</h2>
             <p style={{ color: "rgba(255,255,255,.55)", fontSize: ".92rem", marginBottom: "2.4rem", wordBreak: "keep-all" }}>분야를 고르면 대표 작업이 먼저 보입니다. 더 보고 싶으시면 그 분야 전체를 열어보실 수 있습니다.</p>
 
             <PortfolioPreviewTabs groups={previewGroups} />
@@ -660,7 +637,7 @@ export default async function Home() {
             <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
               <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "1rem", marginBottom: "1.5rem" }}>
                 <div>
-                  <h2 style={{ fontSize: "clamp(1.6rem, 3.4vw, 2.4rem)", fontWeight: 900 }}>마케팅 인사이트</h2>
+                  <h2 style={{ fontSize: "clamp(1.6rem, 3.4vw, 2.4rem)", fontWeight: 700 }}>마케팅 인사이트</h2>
                 </div>
                 <Link href="/time/blog" style={{ color: "#E7C46A", fontSize: ".85rem", fontWeight: 700, textDecoration: "none", whiteSpace: "nowrap" }}>
                   전체 보기 →
@@ -671,6 +648,7 @@ export default async function Home() {
           </section>
         )}
 
+        <div className={proof.wrap}><TrustBlock /></div>
         <FaqSection eyebrow="" items={TIME_FAQ} />
         <CTASection />
         <Footer />
