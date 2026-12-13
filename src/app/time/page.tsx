@@ -186,7 +186,7 @@ const HW_CSS = `
   .flow-step:last-child{padding-bottom:0}
   .flow-step::before{content:"";position:absolute;left:-30px;top:5px;width:10px;height:10px;background:#E63329;box-shadow:0 0 0 5px rgba(230,51,41,.14)}
   .flow-when{display:inline-block;font-size:12px;font-weight:700;color:#E7C46A;letter-spacing:.02em}
-  .flow-title{font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:900;margin:6px 0 8px;letter-spacing:-.02em}
+  .flow-title{font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:800;margin:6px 0 8px;letter-spacing:-.02em}
   .flow-desc{font-size:.95rem;line-height:1.75;color:rgba(255,255,255,.68);word-break:keep-all;max-width:54ch;margin:0}
   .flow-checks{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px}
   .flow-checks li{font-size:12px;padding:4px 10px;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.8)}

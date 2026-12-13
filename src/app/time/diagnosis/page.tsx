@@ -371,7 +371,7 @@ const CSS = `
 .dx .ev b.y{color:#6ee7a0}.dx .ev b.n{color:#ff8a82}
 .dx .money{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .dx .money div{padding:13px 14px}.dx .money div+div{border-left:1px solid var(--line)}.dx .money .first{background:rgba(230,51,41,.12)}
-.dx .money small{display:block;font-size:11px;color:var(--sub)}.dx .money b{font-size:22px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.dx .money u{text-decoration:none;font-size:12px;color:var(--sub);margin-left:2px}
+.dx .money small{display:block;font-size:11px;color:var(--sub)}.dx .money b{font-size:22px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.dx .money u{text-decoration:none;font-size:12px;color:var(--sub);margin-left:2px}
 .dx .cov{border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .dx .cov>div{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:11px 12px;font-size:13.5px;line-height:1.4}.dx .cov>div+div{border-top:1px solid var(--line)}
 .dx .cov i{font-style:normal;width:20px;height:20px;border-radius:999px;display:grid;place-items:center;font-size:11px;font-weight:900;background:var(--red)}
