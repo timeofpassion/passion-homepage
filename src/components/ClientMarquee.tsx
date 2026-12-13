@@ -6,7 +6,7 @@ import Image from "next/image";
 const logos = clientLogos.filter((c) => c.medical && c.logo);
 const half = Math.ceil(logos.length / 2);
 
-function Row({ items, reverse }: { items: typeof logos; reverse?: boolean }) {
+function Row({ items, reverse, eager }: { items: typeof logos; reverse?: boolean; eager?: boolean }) {
   return (
     <div className="cm-marquee">
       <div className={`cm-track${reverse ? " cm-rev" : ""}`}>
@@ -18,6 +18,7 @@ function Row({ items, reverse }: { items: typeof logos; reverse?: boolean }) {
             aria-hidden={i >= items.length}
             width={160}
             height={64}
+            loading={eager ? "eager" : "lazy"}
             style={{ height: 64, width: 160, objectFit: "contain", flexShrink: 0, filter: "brightness(0) invert(1)", opacity: 0.8 }}
           />
         ))}
@@ -42,8 +43,8 @@ export default function ClientMarquee({ compact = false }: { compact?: boolean }
           병원들이 <span style={{ color: "#E63329" }}>열정의시간</span>과 함께했습니다
         </h2>
       </div>}
-      <Row items={logos.slice(0, half)} />
-      <Row items={logos.slice(half)} reverse />
+      <Row items={logos.slice(0, half)} eager={compact} />
+      <Row items={logos.slice(half)} reverse eager={compact} />
     </div>
   );
 }
