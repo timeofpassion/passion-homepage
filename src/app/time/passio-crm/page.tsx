@@ -1,5 +1,8 @@
 import SectionLabel from "@/components/SectionLabel";
 import MarketingServicePage, { ServiceCards, serviceMetadata } from "../_components/MarketingServicePage";
+import WorkScreenshots, { type WorkScreenshot } from "../_components/WorkScreenshots";
+
+const SCREENS: WorkScreenshot[] = [];
 
 const TITLE = "파씨오 CRM";
 const DESCRIPTION = "병원 원장·실장이 로그인해 이번 달 마케팅 과업이 얼마나 진행됐고, 문의·예약·매출로 얼마나 이어졌는지 한 화면에서 보는 병원 CRM입니다.";
@@ -32,7 +35,6 @@ export default function PassioCrmPage() {
   return (
     <MarketingServicePage title={TITLE} description={DESCRIPTION} path={PATH} faq={FAQ}>
       <section>
-        <SectionLabel>병원 CRM</SectionLabel>
         <h2 style={{ fontSize: "clamp(1.6rem, 3.5vw, 2.3rem)", fontWeight: 900, marginBottom: 24 }}>병원 고객관리에 필요한 네 가지 기능</h2>
         <ServiceCards items={FEATURES} />
       </section>
@@ -42,22 +44,10 @@ export default function PassioCrmPage() {
         <ServiceCards items={STEPS} />
       </section>
       <section style={{ maxWidth: 780, lineHeight: 1.8 }}>
-        <SectionLabel>구축 비용</SectionLabel>
         <h2 style={{ fontSize: "clamp(1.6rem, 3.5vw, 2.3rem)", fontWeight: 900, marginBottom: 16 }}>설치·교육(1회) + 월 구독 + 필요한 기능 추가</h2>
         <p style={{ color: "rgba(255,255,255,.7)" }}>CRM 마케팅과 마케팅 자동화에 필요한 기능을 병원에 맞춰 구성합니다.</p>
       </section>
-      <section>
-        <SectionLabel>PC · 모바일</SectionLabel>
-        <h2 style={{ fontSize: "clamp(1.6rem, 3.5vw, 2.3rem)", fontWeight: 900, marginBottom: 24 }}>파씨오 CRM 화면</h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 24, alignItems: "start" }}>
-          {[{ label: "PC 화면", ratio: "16 / 10", width: "100%" }, { label: "폰 화면", ratio: "9 / 16", width: "240px" }].map((screen) => (
-            <figure key={screen.label} style={{ minWidth: 0 }}>
-              <figcaption style={{ marginBottom: 12, color: "rgba(255,255,255,.7)" }}>{screen.label}</figcaption>
-              <div style={{ width: screen.width, maxWidth: "100%", aspectRatio: screen.ratio, background: "#333", border: "1px solid #555", display: "flex", alignItems: "center", justifyContent: "center", padding: 24, textAlign: "center", lineHeight: 1.8 }}>실제 화면 캡처 들어갈 자리</div>
-            </figure>
-          ))}
-        </div>
-      </section>
+      <WorkScreenshots title="파씨오 CRM 화면" images={SCREENS} />
     </MarketingServicePage>
   );
 }

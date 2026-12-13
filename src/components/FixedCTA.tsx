@@ -22,7 +22,7 @@ export default function FixedCTA() {
         transform: `translateX(-50%) translateY(${visible ? 0 : 80}px)`,
         zIndex: 100,
         opacity: visible ? 1 : 0,
-        transition: "all 0.5s cubic-bezier(0.16, 1, 0.3, 1)",
+        transition: "opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)",
         pointerEvents: visible ? "auto" : "none",
       }}
     >

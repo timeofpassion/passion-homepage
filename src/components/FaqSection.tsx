@@ -43,7 +43,7 @@ export default function FaqSection({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div style={{ maxWidth: 880, margin: "0 auto", padding: "0 6%" }}>
-        <p
+        {eyebrow && <p
           style={{
             color: accent,
             fontSize: "0.8rem",
@@ -53,7 +53,7 @@ export default function FaqSection({
           }}
         >
           {eyebrow}
-        </p>
+        </p>}
         <h2
           style={{
             color,

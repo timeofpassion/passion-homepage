@@ -40,7 +40,6 @@ export default function ResultPanel({ results, loading }: ResultPanelProps) {
     return (
       <div className="rs-card">
         <div className="rs-empty">
-          <div className="rs-empty-icon">✍️</div>
           <p style={{ fontSize: 14 }}>
             왼쪽에서 옵션을 선택하고<br />
             원고 생성 버튼을 눌러주세요

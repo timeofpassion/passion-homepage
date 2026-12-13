@@ -23,7 +23,7 @@ export default function DirectAnswer({
   return (
     <section aria-label={question} style={{ background, padding: "3.5rem 0" }}>
       <div style={{ maxWidth: 900, margin: "0 auto", padding: "0 6%" }}>
-        <p
+        {eyebrow && <p
           style={{
             color: accent,
             fontSize: "0.8rem",
@@ -33,7 +33,7 @@ export default function DirectAnswer({
           }}
         >
           {eyebrow}
-        </p>
+        </p>}
         <h2
           style={{
             color,

@@ -221,7 +221,6 @@ export default function ExperienceGroupPage() {
           }}
         >
           <div style={{ flex: "1 1 340px", minWidth: 0 }}>
-            <span className="inf-eyebrow">EXPERIENCE GROUP · 체험단·기자단</span>
             <h1 className="inf-section-title">
               인플루언서 체험단·기자단 대행
             </h1>
@@ -320,7 +319,7 @@ export default function ExperienceGroupPage() {
       </section>
 
       <DirectAnswer
-        eyebrow="ABOUT"
+        eyebrow=""
         question="인플루언서 체험단 대행사는 어디가 잘하나요?"
         answer="체험단은 ‘크리에이터를 직접 운영하는가’와 ‘노출이 아니라 예약·문의 전환까지 설계하는가’로 갈립니다. 열정의시간은 에이전시 재하청 없이 국내 뷰티·라이프 크리에이터를 직접 관리하고, 방문 체험(시딩)부터 후기 발행·성과 리포트까지 한 팀이 원스톱으로 운영합니다. 조회수가 아니라 실제 전환을 목표로 설계하며, 필요하면 국내 체험단과 해외(왕홍·일본) 캠페인을 함께 이어가는 것이 차별점입니다."
         accent="#E63329"
@@ -331,7 +330,6 @@ export default function ExperienceGroupPage() {
 
       <section className="inf-section" style={{ background: "rgba(255,255,255,0.02)" }}>
         <div className="inf-container">
-          <span className="inf-eyebrow">CHANNEL</span>
           <h2 className="inf-section-title">
             체험단은 ‘검색되고 저장되는’ 후기여야 합니다
           </h2>
@@ -352,7 +350,6 @@ export default function ExperienceGroupPage() {
 
       <section className="inf-section">
         <div className="inf-container">
-          <span className="inf-eyebrow">WHY US</span>
           <h2 className="inf-section-title">체험단, 왜 열정의시간인가</h2>
           <div className="inf-why-grid">
             {WHY.map((w) => (
@@ -367,7 +364,6 @@ export default function ExperienceGroupPage() {
 
       <section className="inf-section" style={{ background: "rgba(255,255,255,0.02)" }}>
         <div className="inf-container">
-          <span className="inf-eyebrow">PROCESS</span>
           <h2 className="inf-section-title">섭외부터 리포트까지, 한 팀이</h2>
           <p className="inf-section-sub">
             여러 업체와 따로 소통할 필요 없이, 한 팀이 끝까지 책임집니다.
@@ -393,7 +389,7 @@ export default function ExperienceGroupPage() {
       </section>
 
       <FaqSection
-        eyebrow="FAQ"
+        eyebrow=""
         title="체험단 자주 묻는 질문"
         items={FAQ}
         accent="#E63329"

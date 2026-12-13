@@ -88,7 +88,7 @@ export default function MarketingServicePage({ title, description, path, faq, ch
             </div>}
           </header>
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%", display: "grid", gap: "4rem" }}>{children}</div>
-          <FaqSection items={faq} accent="#E63329" />
+          <FaqSection eyebrow="" items={faq} accent="#E63329" />
           {consultation}
         </main>
         <Footer />

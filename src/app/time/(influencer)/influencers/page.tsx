@@ -33,7 +33,6 @@ export default async function InfluencersPage() {
     <section className="inf-section">
       <div className="inf-container">
         <ProductBreadcrumb media="earned" title="인플루언서" />
-        <span className="inf-eyebrow">INFLUENCERS</span>
         <h1 className="inf-section-title">보유 인플루언서</h1>
         <p className="inf-section-sub">
           {marketLabels || "한국·일본·중국·대만·베트남"}, 총{" "}

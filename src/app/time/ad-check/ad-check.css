@@ -77,7 +77,7 @@
 /* 입력 모드 탭 */
 .adc-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
 .adc-tabs button { font-family: var(--sans); font-size: 13.5px; font-weight: 650; color: var(--sub); background: var(--bg);
-  border: 1px solid var(--line); border-radius: 100px; padding: 8px 15px; cursor: pointer; transition: all 0.15s ease; }
+  border: 1px solid var(--line); border-radius: 100px; padding: 8px 15px; cursor: pointer; transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease; }
 .adc-tabs button:hover:not(:disabled):not(.on) { border-color: var(--crimson); color: var(--crimson); }
 .adc-tabs button.on { background: var(--crimson); border-color: var(--crimson); color: #fff; box-shadow: 0 8px 18px -10px rgba(230,51,41,0.55); }
 .adc-tabs button.soon { opacity: 0.6; cursor: default; display: inline-flex; align-items: center; gap: 6px; }
@@ -86,7 +86,7 @@
 
 /* URL 입력 */
 .adc-urlinput { width: 100%; border: 1px solid var(--line-2); border-radius: 12px; padding: 15px 16px; font-family: var(--sans);
-  font-size: 15px; color: var(--ink); background: #fffdfb; outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+  font-size: 15px; color: var(--ink); background: #fffdfb; outline: none; transition: border-color 0.15s ease; }
 .adc-urlinput::placeholder { color: #b8ada6; }
 .adc-urlinput:focus { border-color: var(--crimson); box-shadow: 0 0 0 3px var(--crimson-tint); }
 .adc-urlnote { margin-top: 9px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
@@ -94,7 +94,7 @@
 /* 검수 출처 */
 .adc-source { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; background: var(--paper);
   border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; }
-.adc-source .lb { font-size: 11px; font-weight: 750; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.adc-source .lb { font-size: 11px; font-weight: 750; letter-spacing: 0.05em; text-transform: none; color: var(--muted); }
 .adc-source a { font-size: 13.5px; font-weight: 600; color: var(--crimson); text-decoration: none; word-break: break-all; }
 .adc-source a:hover { text-decoration: underline; }
 
@@ -103,13 +103,13 @@
 .adc-panel-head .cnt { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .adc-textarea { width: 100%; min-height: 190px; resize: vertical; border: 1px solid var(--line-2); border-radius: 12px;
   padding: 16px; font-family: var(--sans); font-size: 15px; line-height: 1.8; color: var(--ink); background: #fffdfb;
-  outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+  outline: none; transition: border-color 0.15s ease; }
 .adc-textarea::placeholder { color: #b8ada6; }
 .adc-textarea:focus { border-color: var(--crimson); box-shadow: 0 0 0 3px var(--crimson-tint); }
 .adc-actions { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
 .adc-btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 24px; border-radius: 11px; border: none;
   background: var(--crimson); color: #fff; font-family: var(--sans); font-size: 15px; font-weight: 750; cursor: pointer;
-  letter-spacing: -0.01em; transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.15s ease;
+  letter-spacing: -0.01em; transition: transform 0.12s ease, background-color 0.15s ease;
   box-shadow: 0 14px 28px -14px rgba(230, 51, 41, 0.55); }
 .adc-btn:hover:not(:disabled) { transform: translateY(-1px); background: var(--crimson-2); }
 .adc-btn:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -172,7 +172,7 @@
 .adc-vcard .vtop { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; flex-wrap: wrap; }
 .adc-vcard .art { text-decoration: none; font-family: var(--mono); font-size: 11px; font-weight: 700; color: #fff; background: var(--crimson); padding: 3px 8px; border-radius: 6px; }
 .adc-vcard.r-medium .art, .adc-vcard.r-gray .art { background: var(--gold-deep); }
-.adc-vcard .lbl { font-size: 12px; font-weight: 750; letter-spacing: 0.03em; color: var(--crimson); text-transform: uppercase; }
+.adc-vcard .lbl { font-size: 12px; font-weight: 750; letter-spacing: 0.03em; color: var(--crimson); text-transform: none; }
 .adc-vcard.r-medium .lbl, .adc-vcard.r-gray .lbl { color: var(--amber-tx); }
 .adc-vcard .rtag { margin-left: auto; font-size: 10.5px; font-weight: 750; padding: 2px 8px; border-radius: 100px; }
 .adc-vcard.r-high .rtag { background: var(--crimson-tint); color: var(--crimson); }
@@ -184,7 +184,7 @@
 .adc-vcard .cond { font-size: 12.5px; color: var(--amber-tx); margin-top: 6px; }
 .adc-vcard .fix { margin-top: 11px; padding-top: 11px; border-top: 1px dashed var(--line-2); }
 .adc-vcard .fix .fl { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 750; letter-spacing: 0.04em;
-  text-transform: uppercase; color: var(--green-tx); margin-bottom: 5px; }
+  text-transform: none; color: var(--green-tx); margin-bottom: 5px; }
 .adc-vcard .fix .fl .d { width: 6px; height: 6px; border-radius: 50%; background: #2f9d64; }
 .adc-vcard .fix .ftx { font-size: 13.5px; color: var(--ink); font-weight: 500; line-height: 1.55; }
 
@@ -210,7 +210,6 @@
 .adc-close::before { content: ""; position: absolute; right: -70px; top: -70px; width: 260px; height: 260px; border-radius: 50%;
   background: radial-gradient(circle, rgba(231,196,106,0.28), transparent 62%); }
 .adc-close .in { position: relative; z-index: 1; max-width: 620px; }
-.adc-close .eye { font-size: 11px; font-weight: 750; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
 .adc-close h3 { font-size: clamp(20px, 3vw, 27px); font-weight: 800; letter-spacing: -0.03em; }
 .adc-close p { margin-top: 13px; color: #c6bcb3; font-size: 15px; font-weight: 450; line-height: 1.65; }
 .adc-cta { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 24px; }
@@ -249,7 +248,7 @@
 .adc-media { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
 .adc-media .lb { font-size: 12px; color: var(--muted); font-weight: 600; margin-right: 2px; }
 .adc-mchip { font-size: 12.5px; background: var(--bg); border: 1px solid var(--line); color: var(--sub);
-  padding: 6px 12px; border-radius: 999px; cursor: pointer; font-family: var(--sans); transition: all 0.15s; }
+  padding: 6px 12px; border-radius: 999px; cursor: pointer; font-family: var(--sans); transition: color 0.15s, background-color 0.15s, border-color 0.15s; }
 .adc-mchip:hover:not(:disabled) { border-color: var(--line-2); color: var(--ink); }
 .adc-mchip.on { background: var(--crimson); border-color: var(--crimson); color: #fff; font-weight: 650; }
 .adc-mchip:disabled { opacity: 0.5; cursor: default; }
@@ -269,7 +268,7 @@
 .adc-lawbase.stale .lw { color: var(--amber-tx); font-weight: 600; }
 .adc-lawbase .ls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
 .adc-lawbase .ls a { font-size: 12px; color: var(--sub); background: var(--bg); border: 1px solid var(--line);
-  border-radius: 999px; padding: 5px 11px; text-decoration: none; white-space: nowrap; transition: all 0.15s; }
+  border-radius: 999px; padding: 5px 11px; text-decoration: none; white-space: nowrap; transition: color 0.15s, background-color 0.15s, border-color 0.15s; }
 .adc-lawbase .ls a:hover { border-color: var(--crimson); color: var(--crimson); }
 .adc-lawbase .ls a span { color: var(--muted); font-family: var(--mono); font-size: 11px; margin-left: 4px; }
 
@@ -334,7 +333,7 @@
 .ld-f > span { font-size: 11.5px; font-weight: 650; color: var(--muted); letter-spacing: 0.01em; }
 .ld-f input { width: 100%; font-family: var(--sans); font-size: 14px; color: var(--ink);
   background: #fff; border: 1px solid var(--line-2); border-radius: 9px; padding: 10px 12px;
-  transition: border-color 0.15s, box-shadow 0.15s; }
+  transition: border-color 0.15s; }
 .ld-f input::placeholder { color: #b8afa4; }
 .ld-f input:focus { outline: none; border-color: var(--crimson); box-shadow: 0 0 0 3px var(--crimson-tint); }
 
@@ -407,7 +406,7 @@
   padding: 14px 17px; border-top: 1px solid var(--line); }
 .adc-sell .sl-buy { display: inline-flex; align-items: center; gap: 8px; background: var(--crimson); color: #fff;
   text-decoration: none; padding: 12px 20px; border-radius: 11px; font-weight: 750; font-size: 14.5px;
-  box-shadow: 0 12px 24px -14px rgba(230, 51, 41, 0.6); transition: background 0.15s, transform 0.12s; }
+  box-shadow: 0 12px 24px -14px rgba(230, 51, 41, 0.6); transition: background-color 0.15s, transform 0.12s; }
 .adc-sell .sl-buy:hover { background: var(--crimson-2); transform: translateY(-1px); }
 .adc-sell .sl-price { font-size: 12.5px; color: var(--muted); }
 .adc-sell .sl-price b { color: var(--ink); font-weight: 800; font-size: 14px; }
@@ -431,7 +430,7 @@
 /* ---- 상담 예약 CTA ---- 카톡은 "언젠가 답장", 예약은 시간이 잡힌다. 그래서 1순위로 둔다 */
 .adc-book { display: inline-flex; align-items: center; gap: 8px; background: var(--ink-panel); color: #fff;
   border: 1px solid var(--ink-panel); padding: 14px 22px; border-radius: 11px; font-weight: 700;
-  font-size: 15px; text-decoration: none; letter-spacing: -0.01em; transition: transform 0.12s, background 0.15s; }
+  font-size: 15px; text-decoration: none; letter-spacing: -0.01em; transition: transform 0.12s, background-color 0.15s; }
 .adc-book::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
 .adc-book:hover { transform: translateY(-1px); background: #241d18; }
 

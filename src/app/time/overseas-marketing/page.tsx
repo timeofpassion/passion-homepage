@@ -258,17 +258,6 @@ export default function OverseasMarketingPage() {
           }}
         >
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
-            <p
-              className="font-mono-sys"
-              style={{
-                color: "#E63329",
-                fontSize: "0.8rem",
-                letterSpacing: "0.15em",
-                marginBottom: 16,
-              }}
-            >
-              OVERSEAS PATIENT MARKETING
-            </p>
             <h1
               style={{
                 fontSize: "clamp(2rem, 5vw, 3.4rem)",
@@ -330,7 +319,7 @@ export default function OverseasMarketingPage() {
 
         {/* GEO Direct Answer(기본=다크 테마) */}
         <DirectAnswer
-          eyebrow="WHO WE ARE"
+          eyebrow=""
           question="병원 해외환자 유치 마케팅 대행사는 어디가 잘하나요?"
           answer="해외환자 유치는 ‘외국인환자 유치업 등록’ 여부와 ‘현지어 전담팀이 상담에서 실제 내원 전환까지 설계하는가’로 갈립니다. 열정의시간은 외국인환자 유치업 등록 기업(등록번호 A-2025-01-02-06178호)으로, 일본·중국·대만 현지어 전담팀이 샤오홍슈·라인·위챗 등 현지 채널부터 상담·통역·사후관리까지 원스톱으로 운영합니다. 단순 노출·조회수가 아니라 상담에서 실제 내원으로 이어지는 전환 구조 자체를 설계하는 것이 핵심 차별점입니다."
         />
@@ -338,17 +327,6 @@ export default function OverseasMarketingPage() {
         {/* 권역별 채널 */}
         <section style={{ padding: "3rem 0" }}>
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
-            <p
-              className="font-mono-sys"
-              style={{
-                color: "#E63329",
-                fontSize: "0.8rem",
-                letterSpacing: "0.15em",
-                marginBottom: 12,
-              }}
-            >
-              REGIONS
-            </p>
             <h2
               style={{
                 fontSize: "clamp(1.6rem, 3.5vw, 2.3rem)",
@@ -426,17 +404,6 @@ export default function OverseasMarketingPage() {
         {/* WHY */}
         <section style={{ padding: "3rem 0" }}>
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
-            <p
-              className="font-mono-sys"
-              style={{
-                color: "#E63329",
-                fontSize: "0.8rem",
-                letterSpacing: "0.15em",
-                marginBottom: 12,
-              }}
-            >
-              WHY US
-            </p>
             <h2
               style={{
                 fontSize: "clamp(1.6rem, 3.5vw, 2.3rem)",
@@ -483,17 +450,6 @@ export default function OverseasMarketingPage() {
         {/* PROCESS */}
         <section style={{ padding: "3rem 0" }}>
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
-            <p
-              className="font-mono-sys"
-              style={{
-                color: "#E63329",
-                fontSize: "0.8rem",
-                letterSpacing: "0.15em",
-                marginBottom: 12,
-              }}
-            >
-              PROCESS
-            </p>
             <h2
               style={{
                 fontSize: "clamp(1.6rem, 3.5vw, 2.3rem)",
@@ -565,7 +521,7 @@ export default function OverseasMarketingPage() {
         </section>
 
         {/* FAQ(기본=다크 테마) + FAQPage 구조화데이터 */}
-        <FaqSection eyebrow="FAQ" title="해외환자 유치 자주 묻는 질문" items={FAQ} />
+        <FaqSection eyebrow="" title="해외환자 유치 자주 묻는 질문" items={FAQ} />
         <LastUpdated date="2026.07.06" />
 
         {/* CTA */}

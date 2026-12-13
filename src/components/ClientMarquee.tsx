@@ -35,7 +35,6 @@ export default function ClientMarquee() {
         @media (prefers-reduced-motion: reduce){.cm-track{animation:none}}
       `}</style>
       <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
-        <p className="font-mono-sys" style={{ color: "#E7C46A", fontSize: 12, letterSpacing: ".2em", marginBottom: 16 }}>CLIENTS</p>
         <h2 style={{ fontSize: "clamp(1.5rem, 3vw, 2.2rem)", fontWeight: 900, marginBottom: "1.6rem", wordBreak: "keep-all" }}>
           병원들이 <span style={{ color: "#E63329" }}>열정의시간</span>과 함께했습니다
         </h2>

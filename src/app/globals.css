@@ -33,11 +33,14 @@ html {
   scroll-behavior: smooth;
 }
 
+html, body {
+  overflow-x: clip;
+}
+
 body {
   background-color: #0a0000;
   color: #ffffff;
   font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   padding-bottom: 100px; /* space for fixed CTA */
   /* 한글 가독성: 어절 단위로만 줄바꿈(단어 중간 끊김 방지) — 모바일에서 특히 중요 */
@@ -79,7 +82,7 @@ body {
   background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
   border: 1px solid rgba(255,255,255,0.1);
   box-shadow: 0 24px 60px -34px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.06);
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card:hover {
@@ -93,7 +96,7 @@ body {
   background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
   border: 1px solid rgba(255,255,255,0.1);
   box-shadow: 0 24px 60px -34px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.06);
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card--service:hover {
@@ -107,7 +110,7 @@ body {
   background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
   border: 1px solid rgba(255,255,255,0.1);
   box-shadow: 0 24px 60px -34px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.06);
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card--testimonial:hover {
@@ -122,7 +125,7 @@ body {
   border: 1px solid rgba(255,255,255,0.1);
   border-left: 2px solid transparent;
   box-shadow: 0 24px 60px -34px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.06);
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card--cta:hover {
@@ -147,7 +150,7 @@ body {
   width: 10px;
   height: 10px;
   border: 1px solid rgba(255,255,255,0.3);
-  transition: all 0.3s ease;
+  transition: border-color 0.3s ease;
   z-index: 20;
   pointer-events: none;
 }
@@ -241,7 +244,7 @@ body {
   font-weight: 600;
   font-size: 0.85rem;
   cursor: pointer;
-  transition: all 0.4s ease;
+  transition: color 0.4s ease, background-color 0.4s ease, border-color 0.4s ease;
   box-shadow: 0 10px 40px rgba(0,0,0,0.6), 0 0 20px rgba(230,51,41,0.1);
 }
 
@@ -249,7 +252,6 @@ body {
   background: #E63329;
   border-color: #E63329;
   color: #ffffff;
-  transform: scale(1.03);
   box-shadow: 0 10px 40px rgba(230,51,41,0.4);
 }
 
@@ -266,7 +268,7 @@ body {
   background: #1a0000;
   border: 1px solid rgba(230,51,41,0.4);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: border-color 0.3s ease;
   overflow: hidden;
   min-width: 200px;
 }
@@ -368,7 +370,7 @@ body {
   color: #ffffff !important;
   font-weight: 700 !important;
   border: 1px solid #E63329;
-  transition: all 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .site-header__nav-quote:hover {
@@ -1027,7 +1029,7 @@ body {
   text-decoration: none;
   border: 1px solid #E63329;
   box-shadow: 0 12px 32px -10px rgba(230, 51, 41, 0.55);
-  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 .btn-primary:hover {
   background: #ff1a1a;
@@ -1047,7 +1049,7 @@ body {
   font-weight: 600;
   text-decoration: none;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+  transition: background-color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
 }
 .btn-ghost:hover {
   background: rgba(255, 255, 255, 0.09);
@@ -1123,9 +1125,59 @@ body {
 }
 
 /* ============================================ */
-/* REDUCED MOTION — accessibility               */
+/* /time TYPOGRAPHY & INTERACTIONS               */
 /* ============================================ */
+/* /time의 기존 인라인 스타일과 하위 페이지에도 같은 글자 규칙을 적용한다. */
+.time-site {
+  word-break: keep-all;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+.time-site * {
+  letter-spacing: 0 !important;
+}
+.time-site .font-mono-sys,
+.time-site .site-footer__col h4 {
+  font-family: "Pretendard Variable", Pretendard, sans-serif;
+  text-transform: none !important;
+}
+.time-site :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+.time-site h1 {
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+}
+.time-site :is(h2, h3) {
+  font-weight: 700 !important;
+}
+.time-site :is(h1, h2) * {
+  letter-spacing: inherit !important;
+}
+.time-site :where(a, button, [role="button"]):focus-visible {
+  outline: 2px solid #E63329;
+  outline-offset: 4px;
+}
+.time-site :where(a, button, [role="button"]):active {
+  scale: 0.98;
+}
+/* 다른 페이지에서도 쓰는 상담 버튼은 /time에서만 확대를 없앤다. */
+.time-site .pf-btn {
+  transition: background-color 0.2s;
+}
+.time-site .pf-btn:is(:hover, :focus-visible) {
+  transform: none;
+  background-color: #f2da00;
+}
+
+/* REDUCED MOTION — accessibility */
 @media (prefers-reduced-motion: reduce) {
+  .time-site *,
+  .time-site *::before,
+  .time-site *::after {
+    transition: none !important;
+    animation: none !important;
+  }
   .reveal,
   .hero-anim {
     opacity: 1 !important;

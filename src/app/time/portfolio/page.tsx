@@ -62,12 +62,6 @@ export default async function PortfolioPage({
           }}
         >
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
-            <p
-              className="font-mono-sys"
-              style={{ color: "#E63329", fontSize: "0.8rem", letterSpacing: "0.15em", marginBottom: 16 }}
-            >
-              OUR WORK
-            </p>
             <h1 style={{ fontSize: "clamp(2rem, 5vw, 3.4rem)", fontWeight: 900, marginBottom: 16, lineHeight: 1.2 }}>
               포트폴리오
             </h1>
