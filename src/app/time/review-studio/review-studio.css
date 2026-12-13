@@ -177,7 +177,7 @@
   padding-bottom: 12px;
   margin-bottom: 16px;
   border-bottom: 1px solid var(--rs-border);
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.5px;
 }
 
@@ -220,7 +220,7 @@
   padding: 10px 12px;
   font-size: 14px;
   color: #ffffff;
-  transition: all 0.15s;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
 }
 
 .rs-select:hover,
@@ -299,7 +299,7 @@
   border: 1px solid var(--rs-border);
   border-radius: 10px;
   color: var(--rs-text-dim);
-  transition: all 0.15s;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
   text-align: center;
 }
 
@@ -322,7 +322,7 @@
   border: 1px solid var(--rs-border);
   border-radius: 999px;
   color: var(--rs-text-dim);
-  transition: all 0.15s;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
 }
 
 .rs-chip:hover {
@@ -442,7 +442,7 @@
   font-weight: 700;
   border-radius: 12px;
   box-shadow: 0 6px 24px rgba(255, 59, 59, 0.25);
-  transition: all 0.15s;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
 }
 
 .rs-generate:hover:not(:disabled) {
@@ -465,11 +465,6 @@
   text-align: center;
   color: var(--rs-text-dim);
   gap: 10px;
-}
-
-.rs-empty-icon {
-  font-size: 40px;
-  opacity: 0.3;
 }
 
 .rs-loading {
@@ -618,7 +613,7 @@
   background: var(--rs-accent-soft);
   color: var(--rs-accent);
   border-radius: 6px;
-  transition: all 0.15s;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
 }
 
 .rs-copy-btn:hover {
@@ -672,7 +667,7 @@
   min-height: 72px;
   margin-bottom: 8px;
   width: 100%;
-  transition: all 0.15s;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
 }
 
 .rs-feedback-textarea:hover {
@@ -700,7 +695,7 @@
   border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
-  transition: all 0.15s;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s;
 }
 
 .rs-feedback-submit:hover:not(:disabled) {

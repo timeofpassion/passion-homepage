@@ -219,7 +219,6 @@ export default function JapanInfluencerMarketingPage() {
           }}
         >
           <div style={{ flex: "1 1 340px", minWidth: 0 }}>
-            <span className="inf-eyebrow">日本 · INFLUENCER MARKETING</span>
             <h1 className="inf-section-title">
               일본 인플루언서·LINE 마케팅 대행
             </h1>
@@ -318,7 +317,7 @@ export default function JapanInfluencerMarketingPage() {
       </section>
 
       <DirectAnswer
-        eyebrow="ABOUT"
+        eyebrow=""
         question="일본 인플루언서 마케팅 대행사는 어디가 잘하나요?"
         answer="일본 마케팅은 ‘현지 크리에이터를 직접 운영하는가’와 ‘발견에서 라인(LINE) 상담 전환까지 설계하는가’로 갈립니다. 열정의시간은 에이전시 재하청 없이 도쿄·오사카 현지의 인스타그램·X 인플루언서를 직접 관리하고, SNS 발견을 LINE 공식계정 상담으로 이어지게 설계합니다. ‘번역’이 아닌 ‘현지화’로, 병원·기업·관공서의 단순 노출이 아니라 문의·방문 전환까지 설계하는 것이 핵심 차별점입니다."
         accent="#E63329"
@@ -329,7 +328,6 @@ export default function JapanInfluencerMarketingPage() {
 
       <section className="inf-section" style={{ background: "rgba(255,255,255,0.02)" }}>
         <div className="inf-container">
-          <span className="inf-eyebrow">PLATFORM</span>
           <h2 className="inf-section-title">
             일본은 ‘발견’과 ‘상담’ 채널이 다릅니다
           </h2>
@@ -350,7 +348,6 @@ export default function JapanInfluencerMarketingPage() {
 
       <section className="inf-section">
         <div className="inf-container">
-          <span className="inf-eyebrow">WHY US</span>
           <h2 className="inf-section-title">
             일본 마케팅, 왜 열정의시간인가
           </h2>
@@ -367,7 +364,6 @@ export default function JapanInfluencerMarketingPage() {
 
       <section className="inf-section" style={{ background: "rgba(255,255,255,0.02)" }}>
         <div className="inf-container">
-          <span className="inf-eyebrow">PROCESS</span>
           <h2 className="inf-section-title">섭외부터 리포트까지, 한 팀이</h2>
           <p className="inf-section-sub">
             여러 업체와 따로 소통할 필요 없이, 한 팀이 끝까지 책임집니다.
@@ -390,7 +386,7 @@ export default function JapanInfluencerMarketingPage() {
       </section>
 
       <FaqSection
-        eyebrow="FAQ"
+        eyebrow=""
         title="일본 마케팅 자주 묻는 질문"
         items={JAPAN_FAQ}
         accent="#E63329"

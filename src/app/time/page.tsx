@@ -171,7 +171,7 @@ const HW_CSS = `
   .hw-paper img{width:100%;display:block}
   .hw-doc:hover .hw-paper{transform:translateY(-4px)}
   .hw-tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12)}
-  .hw-tier{background:#0a0a0a;padding:1.6rem 1.4rem;text-decoration:none;color:#fff;display:flex;flex-direction:column;transition:background .2s}
+  .hw-tier{background:#0a0a0a;padding:1.6rem 1.4rem;text-decoration:none;color:#fff;display:flex;flex-direction:column;transition:background-color .2s}
   .hw-tier:hover{background:#121212}
   .hw-tier[data-both="1"]{background:linear-gradient(170deg,rgba(230,51,41,.14),#0a0a0a 62%)}
   .hw-tier[data-both="1"]:hover{background:linear-gradient(170deg,rgba(230,51,41,.2),#121212 62%)}
@@ -200,8 +200,8 @@ const HW_CSS = `
   }
 
   /* 견적 바로가기 */
-  .quote-cta{display:inline-flex;align-items:center;gap:10px;background:${"#E63329"};color:#fff;text-decoration:none;font-weight:900;font-size:1.05rem;padding:18px 32px;border:1px solid ${"#E63329"};transition:transform .2s, box-shadow .2s}
-  .quote-cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(230,51,41,.3)}
+  .quote-cta{display:inline-flex;align-items:center;gap:10px;background:${"#E63329"};color:#fff;text-decoration:none;font-weight:900;font-size:1.05rem;padding:18px 32px;border:1px solid ${"#E63329"};transition:background-color .2s, transform .2s}
+  .quote-cta:hover{background-color:#ff1a1a}
 
 `;
 
@@ -240,7 +240,7 @@ const FLOW: { when: string; t: string; d: string; checks: string[]; out: string 
   },
 ];
 
-const label = { color: "#E7C46A", fontSize: 12, letterSpacing: ".2em", marginBottom: 16 } as const;
+const label = { color: "#E7C46A", fontSize: 12, letterSpacing: 0, marginBottom: 16 } as const;
 
 // 메인(2026-09-15 개편): 첫 화면 → 신뢰 배지 → 국내 기반+해외 → 일하는 방식 → 한 번에 맡기면 → 로고 → 포트폴리오(준비중) → 인사이트 → FAQ → 상담
 // 정본 = src/data/identity.ts · 수치·실적 창작 금지
@@ -337,7 +337,6 @@ export default async function Home() {
           </video>
           <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,.15) 100%), linear-gradient(0deg, #000 0%, transparent 35%)" }} />
           <div style={{ position: "relative", zIndex: 1, maxWidth: 1180, width: "100%", margin: "0 auto", padding: "7rem 6% 5.5rem" }}>
-            <p className="font-mono-sys" style={{ ...label, color: RED }}>MEDICAL MARKETING · KR CN JP TW EN</p>
             <h1 style={{ fontSize: "clamp(2.2rem, 5.6vw, 4.4rem)", fontWeight: 900, lineHeight: 1.15, letterSpacing: "-0.02em", maxWidth: 820, wordBreak: "keep-all" }}>
               국내·해외 병원 마케팅,<br /><span style={{ color: RED, whiteSpace: "nowrap" }}>한 팀이 운영합니다</span>
             </h1>
@@ -379,7 +378,6 @@ export default async function Home() {
 
         <section id="about" style={{ position: "relative", zIndex: 20, padding: "7rem 0 5rem", wordBreak: "keep-all" }}>
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
-            <p className="font-mono-sys" style={label}>ABOUT</p>
             <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 900, lineHeight: 1.25, marginBottom: "2rem" }}>
               병원 전문 마케팅 회사, <span style={{ color: RED }}>열정의시간</span>
             </h2>
@@ -405,7 +403,6 @@ export default async function Home() {
 
         <section id="services" style={{ position: "relative", zIndex: 20, padding: "5rem 0", borderTop: "1px solid rgba(255,255,255,.08)", wordBreak: "keep-all" }}>
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
-            <p className="font-mono-sys" style={label}>SERVICES</p>
             <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 900, lineHeight: 1.25, marginBottom: "2rem" }}>
               열정의시간이 하는 일 <span style={{ color: RED }}>다섯 가지</span>
             </h2>
@@ -438,7 +435,6 @@ export default async function Home() {
         {/* 3. 구조: 국내 기반 위에 해외 3개국을 쌓는다 */}
         <section id="markets" style={{ position: "relative", zIndex: 20, padding: "7rem 0 5rem" }}>
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
-            <p className="font-mono-sys" style={label}>HOW WE BUILD</p>
             <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 900, lineHeight: 1.25, marginBottom: 14, wordBreak: "keep-all" }}>
               국내에서 다진 기반 위에,<br /><span style={{ color: RED }}>해외 환자를 쌓습니다.</span>
             </h2>
@@ -450,7 +446,7 @@ export default async function Home() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 1, background: "rgba(255,255,255,.1)", border: "1px solid rgba(255,255,255,.1)", borderBottom: "none" }}>
               {MARKETS.slice(1).map((m) => (
                 <article key={m.name} style={{ background: "#0a0a0a", padding: "1.8rem 1.6rem", display: "flex", flexDirection: "column" }}>
-                  <span className="font-mono-sys" style={{ fontSize: 11, letterSpacing: ".2em", color: "rgba(255,255,255,.4)" }}>{m.en} · 확장</span>
+                  <span className="font-mono-sys" style={{ fontSize: 11, letterSpacing: 0, color: "rgba(255,255,255,.4)" }}>{m.en} · 확장</span>
                   <h3 style={{ fontSize: "1.7rem", fontWeight: 900, margin: "6px 0 4px" }}>{m.name}</h3>
                   <span style={{ fontSize: ".75rem", color: "#E7C46A", fontWeight: 600 }}>{m.channels}</span>
                   <p style={{ margin: "1.2rem 0 .8rem", fontSize: "1rem", fontWeight: 700, lineHeight: 1.5, wordBreak: "keep-all" }}>{m.lead}</p>
@@ -481,7 +477,7 @@ export default async function Home() {
               return (
                 <article style={{ background: RED, padding: "2rem 1.8rem", display: "flex", flexWrap: "wrap", gap: "1.4rem 3rem", alignItems: "center" }}>
                   <div style={{ flex: "1 1 280px" }}>
-                    <span className="font-mono-sys" style={{ fontSize: 11, letterSpacing: ".2em", color: "rgba(255,255,255,.75)" }}>{k.en} · 기반</span>
+                    <span className="font-mono-sys" style={{ fontSize: 11, letterSpacing: 0, color: "rgba(255,255,255,.75)" }}>{k.en} · 기반</span>
                     <h3 style={{ fontSize: "2.2rem", fontWeight: 900, margin: "6px 0 4px" }}>국내 마케팅</h3>
                     <p style={{ fontSize: "1.05rem", fontWeight: 700, wordBreak: "keep-all" }}>{k.lead} · {k.channels}</p>
                   </div>
@@ -502,7 +498,6 @@ export default async function Home() {
         {/* 4. 일하는 방식: 시간 채우기 X → 진단·제안 3단계 → 데이터 운영 순환 */}
         <section id="how" style={{ position: "relative", zIndex: 20, padding: "7rem 0 6rem", borderTop: "1px solid rgba(255,255,255,.08)" }}>
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
-            <p className="font-mono-sys" style={label}>HOW WE WORK</p>
             <h2 style={{ fontSize: "clamp(2rem, 4.6vw, 3.4rem)", fontWeight: 900, lineHeight: 1.2, letterSpacing: "-0.02em", wordBreak: "keep-all" }}>
               시간을 채우는 마케팅은<br /><span style={{ color: RED }}>하지 않습니다.</span>
             </h2>
@@ -583,7 +578,6 @@ export default async function Home() {
         {/* 5. 국내+해외를 한 번에 맡기면 */}
         <section style={{ position: "relative", zIndex: 20, padding: "7rem 0 5rem", borderTop: "1px solid rgba(255,255,255,.08)" }}>
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
-            <p className="font-mono-sys" style={label}>ONE TEAM</p>
             <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 900, lineHeight: 1.25, marginBottom: "2.6rem", wordBreak: "keep-all" }}>
               국내와 해외를 <span style={{ color: RED }}>한 번에 맡기면</span> 달라지는 것
             </h2>
@@ -653,7 +647,6 @@ export default async function Home() {
         {/* 7. 포트폴리오 — 분야 탭 + 대표 작업 미리보기 */}
         <section id="portfolio" style={{ position: "relative", zIndex: 20, padding: "4rem 0 5rem", borderTop: "1px solid rgba(255,255,255,.08)" }}>
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
-            <p className="font-mono-sys" style={label}>PORTFOLIO</p>
             <h2 style={{ fontSize: "clamp(1.6rem, 3.4vw, 2.4rem)", fontWeight: 900, marginBottom: 10, wordBreak: "keep-all" }}>분야별 포트폴리오</h2>
             <p style={{ color: "rgba(255,255,255,.55)", fontSize: ".92rem", marginBottom: "2.4rem", wordBreak: "keep-all" }}>분야를 고르면 대표 작업이 먼저 보입니다. 더 보고 싶으시면 그 분야 전체를 열어보실 수 있습니다.</p>
 
@@ -667,7 +660,6 @@ export default async function Home() {
             <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
               <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "1rem", marginBottom: "1.5rem" }}>
                 <div>
-                  <p className="font-mono-sys" style={label}>MARKETING INSIGHTS</p>
                   <h2 style={{ fontSize: "clamp(1.6rem, 3.4vw, 2.4rem)", fontWeight: 900 }}>마케팅 인사이트</h2>
                 </div>
                 <Link href="/time/blog" style={{ color: "#E7C46A", fontSize: ".85rem", fontWeight: 700, textDecoration: "none", whiteSpace: "nowrap" }}>
@@ -679,7 +671,7 @@ export default async function Home() {
           </section>
         )}
 
-        <FaqSection items={TIME_FAQ} />
+        <FaqSection eyebrow="" items={TIME_FAQ} />
         <CTASection />
         <Footer />
       </main>

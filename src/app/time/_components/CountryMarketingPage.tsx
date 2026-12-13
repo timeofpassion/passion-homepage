@@ -1,6 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
 import Link from "next/link";
-import SectionLabel from "@/components/SectionLabel";
 import Reveal from "@/components/Reveal";
 import { countryMenus, type CountryId } from "@/data/nav";
 import { tripleMedia } from "@/data/tripleMedia";
@@ -33,7 +32,6 @@ export default function CountryMarketingPage({ country, title, description, faq,
     <MarketingServicePage title={title} description={description} path={`/time/${country}`} faq={faq} areaServed={AREAS[country]} consultation={<MarketingConsultation />}>
       {intro}
       <section className={styles.section}>
-        <SectionLabel>트리플 미디어 상품</SectionLabel>
         <h2>온드 · 언드 · 페이드를 함께 운영합니다</h2>
         <div className={styles.groups}>{groups.map((group) => (
           <Reveal key={group.id} className={styles.group}>
@@ -51,7 +49,6 @@ export default function CountryMarketingPage({ country, title, description, faq,
         ))}</div>
       </section>
       <section className={styles.section}>
-        <SectionLabel>진행 순서</SectionLabel>
         <h2>진단 → 세팅 → 월 운영 → 매달 성과판 보고</h2>
         <ol className={`${styles.journey} ${styles.countryJourney}`}>{STEPS.map((step, index) => (
           <li key={step.title}><span>{index + 1}</span><h3>{step.title}</h3><p className={styles.stepDescription}>{step.description}</p></li>

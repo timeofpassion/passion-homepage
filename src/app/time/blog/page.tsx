@@ -52,18 +52,6 @@ export default async function BlogIndexPage() {
 
         <section style={{ padding: "8rem 0 1.5rem" }}>
           <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 6%" }}>
-            <span
-              style={{
-                color: "#E7C46A",
-                fontSize: ".85rem",
-                letterSpacing: ".15em",
-                fontWeight: 800,
-                display: "block",
-                marginBottom: ".75rem",
-              }}
-            >
-              칼럼
-            </span>
             <h1
               style={{
                 fontSize: "clamp(2rem, 4vw, 3.2rem)",

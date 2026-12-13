@@ -50,7 +50,7 @@ export default function PortfolioPreviewTabs({ groups }: { groups: PreviewGroup[
 const CSS = `
   .pv-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.6rem}
   .pv-tab{padding:10px 18px;border-radius:999px;font-size:.9rem;font-weight:700;cursor:pointer;
-    background:rgba(255,255,255,.04);color:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.12);transition:all .2s}
+    background:rgba(255,255,255,.04);color:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.12);transition: color .2s, background-color .2s, border-color .2s}
   .pv-tab:hover{color:#fff;border-color:rgba(255,255,255,.3)}
   .pv-tab.on{background:#E63329;color:#fff;border-color:#E63329}
   .pv-tab-n{margin-left:7px;font-size:.74rem;opacity:.7}

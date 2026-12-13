@@ -1,4 +1,3 @@
-import SectionLabel from "@/components/SectionLabel";
 import Reveal from "@/components/Reveal";
 import TripleMediaTable from "@/components/TripleMediaTable";
 import { mediaTypes } from "@/data/tripleMedia";
@@ -24,12 +23,10 @@ export default function TripleMediaPage() {
   return (
     <MarketingServicePage title={TITLE} description={DESCRIPTION} path={PATH} faq={FAQ} schemaType="WebPage" consultation={<MarketingConsultation />}>
       <section className={styles.section}>
-        <SectionLabel>트리플 미디어란</SectionLabel>
         <h2>직접 운영하는 채널 · 제3자의 후기 · 유료 광고</h2>
         <ServiceCards items={mediaTypes.map((media) => ({ title: `${media.label} 미디어`, description: media.definition }))} />
       </section>
       <section className={styles.section}>
-        <SectionLabel>왜 셋을 같이 하나</SectionLabel>
         <h2>검색 · 후기 · 광고가 서로를 밀어 줍니다</h2>
         <ServiceCards items={[
           { title: "광고만 하면", description: "광고를 끄는 순간 문의가 끊길 수 있습니다. 검색할 콘텐츠와 병원 채널을 함께 쌓습니다." },
@@ -39,12 +36,10 @@ export default function TripleMediaPage() {
         <p style={{ marginTop: 24 }}>셋이 같은 이야기를 할 때 검색 · 후기 · 광고가 서로를 밀어 줍니다.</p>
       </section>
       <section className={styles.section}>
-        <SectionLabel>나라별 채널</SectionLabel>
         <h2>같은 전략을, 나라에 맞는 채널로</h2>
         <Reveal><TripleMediaTable /></Reveal>
       </section>
       <section className={styles.section}>
-        <SectionLabel>운영 방식</SectionLabel>
         <h2>한 PM · 한 성과판 · 매달 비중 조정</h2>
         <ServiceCards items={[
           { title: "한 PM", description: "담당 PM 한 명이 국내·해외 병원 마케팅의 창구가 되어 세 미디어의 일정과 메시지를 맞춥니다." },

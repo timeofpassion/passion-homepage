@@ -1,12 +1,12 @@
 import type { ComponentProps } from "react";
 import Link from "next/link";
 import FaqSection from "@/components/FaqSection";
-import SectionLabel from "@/components/SectionLabel";
 import { koreaServiceGroups } from "@/data/nav";
 import { mediaTypes, type MediaKind } from "@/data/tripleMedia";
 import MarketingServicePage, { ServiceCards } from "./MarketingServicePage";
 import MarketingConsultation from "./MarketingConsultation";
 import styles from "./MarketingContent.module.css";
+import WorkScreenshots, { type WorkScreenshot } from "./WorkScreenshots";
 
 export type ProductPageProps = {
   title: string;
@@ -16,6 +16,7 @@ export type ProductPageProps = {
   services: ComponentProps<typeof ServiceCards>["items"];
   steps: { title: string; description: string }[];
   faq: ComponentProps<typeof FaqSection>["items"];
+  screenshots?: WorkScreenshot[];
 };
 
 export function ProductBreadcrumb({ media, title }: { media: MediaKind; title: string }) {
@@ -30,7 +31,7 @@ export function ProductBreadcrumb({ media, title }: { media: MediaKind; title: s
   );
 }
 
-export default function ProductPage({ title, description, path, media, services, steps, faq }: ProductPageProps) {
+export default function ProductPage({ title, description, path, media, services, steps, faq, screenshots = [] }: ProductPageProps) {
   const mediaLabel = mediaTypes.find(({ id }) => id === media)!.label;
   const nextProducts = koreaServiceGroups.filter(({ id }) => id !== media).map((group) => ({
     media: group.label,
@@ -53,7 +54,6 @@ export default function ProductPage({ title, description, path, media, services,
       showHeaderActions={false}
       consultation={<>
         <section className={`${styles.section} ${styles.consultation}`}>
-          <SectionLabel>다음 미디어로</SectionLabel>
           <h2>다른 국내 미디어 상품도 살펴보세요</h2>
           <div className={styles.products}>{nextProducts.map(({ media: label, product }) => (
             <article key={product.href} className={styles.product}>
@@ -68,7 +68,6 @@ export default function ProductPage({ title, description, path, media, services,
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c") }} />
       <section className={styles.section}>
-        <SectionLabel>트리플 미디어</SectionLabel>
         <h2>트리플 미디어 중 어디인가</h2>
         <div className={styles.mediaDiagram}>{mediaTypes.map((type) => (
           <div key={type.id} className={`${styles.mediaCell} ${type.id === media ? styles.mediaActive : ""}`}>
@@ -83,12 +82,10 @@ export default function ProductPage({ title, description, path, media, services,
         ))}</div>
       </section>
       <section className={styles.section}>
-        <SectionLabel>해 드리는 일</SectionLabel>
         <h2>{title}, 이렇게 돕습니다</h2>
         <ServiceCards items={services} />
       </section>
       <section className={styles.section}>
-        <SectionLabel>진행 순서</SectionLabel>
         <h2>확인부터 운영까지</h2>
         <ol className={styles.journey}>{steps.map((step, index) => (
           <li key={step.title}>
@@ -98,13 +95,7 @@ export default function ProductPage({ title, description, path, media, services,
           </li>
         ))}</ol>
       </section>
-      <section className={styles.section}>
-        <SectionLabel>포트폴리오</SectionLabel>
-        <h2>이 상품 실제 작업</h2>
-        <div className={styles.products}>{[1, 2].map((slot) => (
-          <div key={slot} className={styles.portfolioPlaceholder}>실제 작업 화면 들어갈 자리</div>
-        ))}</div>
-      </section>
+      <WorkScreenshots title="이 상품 실제 작업" images={screenshots} />
     </MarketingServicePage>
   );
 }

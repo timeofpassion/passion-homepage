@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import Link from "next/link";
 import type { ScanResult, ScanSpan } from "@/lib/ad-review/engine";
 import type { LawMeta } from "@/lib/law/lawgo";
 import LeadForm from "./LeadForm";
@@ -464,7 +465,7 @@ export default function AdCheckPage() {
                   <a className="adc-kakao" href={KAKAO_URL} target="_blank" rel="noopener noreferrer">
                     카카오톡으로 문의하기
                   </a>
-                  {!BOOKING_URL && <a className="adc-home" href="/time">열정의시간 둘러보기</a>}
+                  {!BOOKING_URL && <Link className="adc-home" href="/time">열정의시간 둘러보기</Link>}
                 </div>
               </div>
 
@@ -481,7 +482,6 @@ export default function AdCheckPage() {
           {/* 담백한 마무리 — 회사소개 + 카톡 */}
           <div className="adc-close">
             <div className="in">
-              <div className="eye">MADE BY 열정의시간</div>
               <h3>이 검수 도구는 열정의시간이 만들었습니다</h3>
               <p>
                 국내와 해외(중국·일본·대만)에서 병원 마케팅을 함께 운영하는 파트너입니다.
@@ -496,7 +496,7 @@ export default function AdCheckPage() {
                 <a className="adc-kakao" href={KAKAO_URL} target="_blank" rel="noopener noreferrer">
                   카카오톡 채널로 문의하기
                 </a>
-                <a className="adc-home" href="/time">열정의시간 홈페이지</a>
+                <Link className="adc-home" href="/time">열정의시간 홈페이지</Link>
               </div>
               {/* 전체판은 유료다. 무료 12쪽을 받아본 사람에게만 조용히 알린다. */}
               {TALING_URL && (

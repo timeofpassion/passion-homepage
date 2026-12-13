@@ -33,9 +33,6 @@ export default function ServicePage({ params }: { params: { id: string } }) {
       {/* Hero Section */}
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 6%", marginBottom: "6rem" }}>
         <div style={{ marginBottom: "2rem" }}>
-          <span style={{ color: "#E7C46A", fontSize: "0.85rem", letterSpacing: "0.15em", fontWeight: 700, display: "block", marginBottom: "0.5rem" }}>
-            {service.sysId}
-          </span>
           <h1 style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)", fontWeight: 900, marginBottom: "1.5rem", lineHeight: 1.2 }}>
             {service.title}
           </h1>
@@ -61,7 +58,7 @@ export default function ServicePage({ params }: { params: { id: string } }) {
               background: "rgba(231, 196, 106, 0.03)",
               border: "1px solid rgba(231, 196, 106, 0.15)",
               borderRadius: "8px",
-              transition: "all 0.3s ease"
+              transition: "background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease"
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.background = "rgba(231, 196, 106, 0.08)";
@@ -114,7 +111,7 @@ export default function ServicePage({ params }: { params: { id: string } }) {
                 borderRadius: "8px",
                 overflow: "hidden",
                 border: "1px solid rgba(231,196,106,0.1)",
-                transition: "all 0.3s ease"
+                transition: "background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease"
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.borderColor = "rgba(231,196,106,0.3)";
@@ -166,13 +163,13 @@ export default function ServicePage({ params }: { params: { id: string } }) {
           fontWeight: 700,
           borderRadius: "4px",
           textDecoration: "none",
-          transition: "all 0.3s ease"
+          transition: "background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease"
         }}
         onMouseEnter={(e) => {
-          e.currentTarget.style.transform = "scale(1.05)";
+          e.currentTarget.style.backgroundColor = "rgba(231, 196, 106, 0.85)";
         }}
         onMouseLeave={(e) => {
-          e.currentTarget.style.transform = "scale(1)";
+          e.currentTarget.style.backgroundColor = "#E7C46A";
         }}>
           카카오톡 문의하기
         </a>

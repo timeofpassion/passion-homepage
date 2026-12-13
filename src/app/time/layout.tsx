@@ -161,7 +161,7 @@ export default function TimeLayout({
       <noscript>
         <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
       </noscript>
-      {children}
+      <div className="time-site">{children}</div>
     </>
   );
 }

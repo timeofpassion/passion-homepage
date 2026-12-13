@@ -158,7 +158,7 @@ export default function PortfolioGallery({
 const CSS = `
   .pg-tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:1.6rem}
   .pg-tab{padding:11px 22px;border-radius:999px;font-size:.95rem;font-weight:700;cursor:pointer;
-    background:rgba(255,255,255,.04);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.12);transition:all .2s}
+    background:rgba(255,255,255,.04);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.12);transition: color .2s, background-color .2s, border-color .2s}
   .pg-tab:hover{color:#fff;border-color:rgba(255,255,255,.3)}
   .pg-tab.on{background:#E63329;color:#fff;border-color:#E63329}
   .pg-tab-n{margin-left:7px;font-size:.75rem;opacity:.7}
@@ -205,7 +205,7 @@ const CSS = `
   .pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.4rem}
   .pg-more-wrap{display:flex;justify-content:center;margin-top:2.6rem}
   .pg-more{padding:14px 30px;background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;
-    font-weight:800;font-size:.95rem;cursor:pointer;transition:all .2s}
+    font-weight:800;font-size:.95rem;cursor:pointer;transition: color .2s, background-color .2s, border-color .2s}
   .pg-more:hover{border-color:#E63329;background:rgba(230,51,41,.1)}
   .pg-more-n{margin-left:8px;font-size:.8rem;font-weight:600;color:rgba(255,255,255,.5)}
 
