@@ -199,7 +199,7 @@ const CSS = `
   .pg-crumb{margin-bottom:2rem}
   .pg-back{background:none;border:0;padding:0;cursor:pointer;color:rgba(255,255,255,.55);font-size:.88rem;font-weight:700}
   .pg-back:hover{color:#fff}
-  .pg-title{font-size:clamp(1.4rem,3vw,2rem);font-weight:900;letter-spacing:-.02em;margin:10px 0 0}
+  .pg-title{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;letter-spacing:-.02em;margin:10px 0 0}
   .pg-title-n{margin-left:10px;font-size:.85rem;font-weight:700;color:rgba(255,255,255,.45)}
 
   .pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.4rem}

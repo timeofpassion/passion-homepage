@@ -379,13 +379,13 @@ const CSS = `
 .dx .faq details{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:8px;background:var(--card)}
 .dx .faq summary{font-size:13.5px;font-weight:800;cursor:pointer}.dx .faq p{margin:8px 0 0;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.82)}.dx .faq small{display:block;margin-top:6px;font-size:10.5px;color:var(--sub)}
 .dx .case{border-radius:12px;padding:14px;background:linear-gradient(135deg,rgba(230,51,41,.22),rgba(230,51,41,.04));border:1px solid rgba(230,51,41,.4)}
-.dx .case b{font-size:28px;font-weight:900;letter-spacing:-.04em}.dx .case p{margin:2px 0 0;font-size:12px;color:rgba(255,255,255,.75)}.dx .case small{display:block;margin-top:6px;font-size:10px;color:var(--sub)}
+.dx .case b{font-size:28px;font-weight:800;letter-spacing:-.04em}.dx .case p{margin:2px 0 0;font-size:12px;color:rgba(255,255,255,.75)}.dx .case small{display:block;margin-top:6px;font-size:10px;color:var(--sub)}
 .dx .tl{position:relative;padding-left:22px}.dx .tl:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--red),rgba(230,51,41,.15))}
 .dx .stage{position:relative;margin-bottom:16px}.dx .stage:before{content:"";position:absolute;left:-21px;top:4px;width:12px;height:12px;border-radius:999px;background:var(--bg);border:3px solid var(--red)}
 .dx .stage .when{font-size:12px;font-weight:800;color:var(--red)}.dx .stage .what{font-size:12px;color:var(--sub);margin:1px 0 8px}
 .dx .pc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:8px}
 .dx .pc .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.dx .pc b{font-size:14.5px;line-height:1.35}
-.dx .pc em{font-style:normal;font-weight:900;font-size:15px;white-space:nowrap}.dx .pc em small{font-size:10.5px;color:var(--sub);font-weight:600}
+.dx .pc em{font-style:normal;font-weight:800;font-size:15px;white-space:nowrap}.dx .pc em small{font-size:10.5px;color:var(--sub);font-weight:600}
 .dx .pc .why{font-size:12px;color:rgba(255,255,255,.64);margin:5px 0 0;line-height:1.45}
 .dx .pc details{margin-top:8px;border-top:1px solid var(--line);padding-top:7px}.dx .pc summary{font-size:12px;cursor:pointer;font-weight:700}
 .dx .pc ul{margin:6px 0 0;padding-left:16px;display:grid;gap:3px}.dx .pc li{font-size:12px;color:rgba(255,255,255,.78)}

@@ -200,7 +200,7 @@ const HW_CSS = `
   }
 
   /* 견적 바로가기 */
-  .quote-cta{display:inline-flex;align-items:center;gap:10px;background:${"#E63329"};color:#fff;text-decoration:none;font-weight:900;font-size:1.05rem;padding:18px 32px;border:1px solid ${"#E63329"};transition:background-color .2s, transform .2s}
+  .quote-cta{display:inline-flex;align-items:center;gap:10px;background:${"#E63329"};color:#fff;text-decoration:none;font-weight:800;font-size:1.05rem;padding:18px 32px;border:1px solid ${"#E63329"};transition:background-color .2s, transform .2s}
   .quote-cta:hover{background-color:#ff1a1a}
 
 `;
