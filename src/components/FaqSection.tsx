@@ -58,7 +58,7 @@ export default function FaqSection({
           style={{
             color,
             fontSize: "clamp(1.6rem, 3.5vw, 2.3rem)",
-            fontWeight: 900,
+            fontWeight: 700,
             lineHeight: 1.3,
             marginBottom: "2rem",
           }}

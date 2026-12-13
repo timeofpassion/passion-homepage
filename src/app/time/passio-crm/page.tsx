@@ -1,8 +1,8 @@
 import SectionLabel from "@/components/SectionLabel";
 import MarketingServicePage, { ServiceCards, serviceMetadata } from "../_components/MarketingServicePage";
-import WorkScreenshots, { type WorkScreenshot } from "../_components/WorkScreenshots";
-
-const SCREENS: WorkScreenshot[] = [];
+import CrmRoles from "@/components/proof/CrmRoles";
+import CrmComparison from "@/components/proof/CrmComparison";
+import ProofConsultation from "@/components/proof/ProofConsultation";
 
 const TITLE = "파씨오 CRM";
 const DESCRIPTION = "병원 원장·실장이 로그인해 이번 달 마케팅 과업이 얼마나 진행됐고, 문의·예약·매출로 얼마나 이어졌는지 한 화면에서 보는 병원 CRM입니다.";
@@ -33,21 +33,21 @@ const FAQ = [
 
 export default function PassioCrmPage() {
   return (
-    <MarketingServicePage title={TITLE} description={DESCRIPTION} path={PATH} faq={FAQ}>
-      <section>
-        <h2 style={{ fontSize: "clamp(1.6rem, 3.5vw, 2.3rem)", fontWeight: 900, marginBottom: 24 }}>병원 고객관리에 필요한 네 가지 기능</h2>
-        <ServiceCards items={FEATURES} />
-      </section>
+    <MarketingServicePage title={TITLE} description={DESCRIPTION} path={PATH} faq={FAQ} consultation={<ProofConsultation />}>
+      <CrmRoles roles={[
+        { name: "원장", features: [FEATURES[0], FEATURES[2], FEATURES[3]] },
+        { name: "상담실장", features: [FEATURES[1], FEATURES[2], FEATURES[3]] },
+      ]} />
+      <CrmComparison />
       <section>
         <SectionLabel>진단 → 구축 → 교육</SectionLabel>
-        <h2 style={{ fontSize: "clamp(1.6rem, 3.5vw, 2.3rem)", fontWeight: 900, marginBottom: 24 }}>병원이 직접 운영하는 세 단계</h2>
+        <h2 style={{ fontSize: "clamp(1.6rem, 3.5vw, 2.3rem)", fontWeight: 700, marginBottom: 24 }}>병원이 직접 운영하는 세 단계</h2>
         <ServiceCards items={STEPS} />
       </section>
       <section style={{ maxWidth: 780, lineHeight: 1.8 }}>
-        <h2 style={{ fontSize: "clamp(1.6rem, 3.5vw, 2.3rem)", fontWeight: 900, marginBottom: 16 }}>설치·교육(1회) + 월 구독 + 필요한 기능 추가</h2>
+        <h2 style={{ fontSize: "clamp(1.6rem, 3.5vw, 2.3rem)", fontWeight: 700, marginBottom: 16 }}>설치·교육(1회) + 월 구독 + 필요한 기능 추가</h2>
         <p style={{ color: "rgba(255,255,255,.7)" }}>CRM 마케팅과 마케팅 자동화에 필요한 기능을 병원에 맞춰 구성합니다.</p>
       </section>
-      <WorkScreenshots title="파씨오 CRM 화면" images={SCREENS} />
     </MarketingServicePage>
   );
 }

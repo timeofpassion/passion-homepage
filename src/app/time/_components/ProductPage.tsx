@@ -7,6 +7,7 @@ import MarketingServicePage, { ServiceCards } from "./MarketingServicePage";
 import MarketingConsultation from "./MarketingConsultation";
 import styles from "./MarketingContent.module.css";
 import WorkScreenshots, { type WorkScreenshot } from "./WorkScreenshots";
+import TrustBlock from "@/components/proof/TrustBlock";
 
 export type ProductPageProps = {
   title: string;
@@ -63,6 +64,7 @@ export default function ProductPage({ title, description, path, media, services,
             </article>
           ))}</div>
         </section>
+        <div className={styles.consultation}><TrustBlock /></div>
         <MarketingConsultation />
       </>}
     >
