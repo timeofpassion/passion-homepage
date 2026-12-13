@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { TIME } from "@/data/identity";
+import { navItems } from "@/data/nav";
 
 export default function Footer() {
   return (
@@ -15,19 +16,13 @@ export default function Footer() {
         </div>
 
         <div className="site-footer__col">
-          <h4>SERVICES</h4>
+          <h4>서비스</h4>
           <p>
-            {TIME.services.map((service) => (
-              <span key={service} style={{ display: "block" }}>
-                <Link href={service.startsWith("인플루언서") ? "/time/experience-group" : "/time#services"}>{service.split(" (")[0]}</Link>
+            {navItems.filter((item) => item.href !== "/time").map((item) => (
+              <span key={item.href} style={{ display: "block" }}>
+                <Link href={item.href}>{item.label}</Link>
               </span>
             ))}
-            <span style={{ display: "block" }}>
-              <Link href="/time/blog">마케팅 인사이트</Link>
-            </span>
-            <span style={{ display: "block" }}>
-              <Link href="/time/quote">견적 의뢰</Link>
-            </span>
             <span style={{ display: "block" }}>
               <Link href="/">PASSION GROUP 포털</Link>
             </span>
@@ -35,7 +30,7 @@ export default function Footer() {
         </div>
 
         <div className="site-footer__col">
-          <h4>CONTACT</h4>
+          <h4>연락처</h4>
           <p>
             <a href="mailto:ceo@timeofpassion.com">ceo@timeofpassion.com</a>
             <br />

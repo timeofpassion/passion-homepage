@@ -10,7 +10,7 @@
 .inf-nav a { color: var(--inf-muted); text-decoration: none; padding: 8px 0; }
 .inf-nav a:hover, .inf-reset { color: #E63329; }
 .inf-section { padding: 72px 0; }
-.inf-section-title { font-size: clamp(1.6rem, 4vw, 2.8rem); font-weight: 900; line-height: 1.3; margin-bottom: 16px; }
+.inf-section-title { font-size: clamp(1.6rem, 4vw, 2.8rem); font-weight: 700; line-height: 1.3; margin-bottom: 16px; }
 .inf-section-sub { max-width: 680px; font-size: 16px; line-height: 1.75; color: var(--inf-muted); }
 .inf-btn { display: inline-flex; justify-content: center; align-items: center; max-width: 100%; gap: 8px; padding: 14px 24px; border-radius: 10px; font-weight: 800; text-decoration: none; background: #E63329; color: #fff; }
 .inf-btn:hover { filter: brightness(1.15); }
@@ -23,7 +23,7 @@
 .inf-svc-card__desc, .inf-why-card__desc { color: var(--inf-muted); font-size: 14px; line-height: 1.7; }
 .inf-center { text-align: center; }
 .inf-cta-band { text-align: center; padding: 64px 0; border-top: 1px solid var(--inf-line); background: rgba(230, 51, 41, .12); }
-.inf-cta-band h2 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 900; }
+.inf-cta-band h2 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; }
 .inf-cta-band p { margin: 16px 0 24px; color: var(--inf-muted); }
 .inf-filter { display: grid; gap: 16px; margin-top: 32px; }
 .inf-filter__row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
