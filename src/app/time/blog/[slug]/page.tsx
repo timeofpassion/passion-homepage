@@ -44,13 +44,13 @@ export async function generateMetadata({
       locale: "ko_KR",
       type: "article",
       publishedTime: post.date,
-      images: [OG_IMAGE],
+      images: [new URL(post.coverImageUrl || OG_IMAGE, BASE).href],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
-      images: [OG_IMAGE],
+      images: [new URL(post.coverImageUrl || OG_IMAGE, BASE).href],
     },
     alternates: { canonical: url },
   };
@@ -91,7 +91,7 @@ export default async function BlogPostPage({
       keywords: post.tags.join(", "),
       articleSection: post.category,
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
-      image: [OG_IMAGE],
+      image: [new URL(post.coverImageUrl || OG_IMAGE, BASE).href],
       author: { "@type": "Organization", name: "열정의시간", url: `${BASE}/time` },
       publisher: {
         "@type": "Organization",
