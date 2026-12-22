@@ -187,7 +187,12 @@ export default async function BlogPostPage({
               {post.date} · 열정의시간
             </p>
 
-            <div style={{ fontSize: "1.02rem", lineHeight: 1.85 }}>
+            {post.coverImageUrl && (
+                <figure style={{ margin: "0 0 2rem" }}>
+                  <img src={post.coverImageUrl} alt={post.title} style={{ display: "block", maxWidth: "100%", maxHeight: "65vh", margin: "0 auto" }} />
+                </figure>
+              )}
+              <div style={{ fontSize: "1.02rem", lineHeight: 1.85 }}>
               {post.body.map((block, i) => {
                 if (block.type === "h2") {
                   return (
