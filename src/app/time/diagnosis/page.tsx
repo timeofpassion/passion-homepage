@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { QUESTIONS, GETS, recommend, prefillDoing } from "@/lib/diagnosis/engine";
+import { inquirySource } from "@/lib/inquiry-source";
 
 const KAKAO = "https://pf.kakao.com/_RgYcxj/chat";
 const KEYS = ["hospital", "channels", "openWhen", "countries", "pains", "openPains", "concerns", "ready", "doing", "budget", "memo"];
@@ -81,6 +82,7 @@ export default function DiagnosisPage() {
         hospital: { name: st.hospital?.name || st.query || "개원 예정 병원", address: st.hospital?.address || "", homepage: st.channels?.homepage || "" },
         contact,
         answers: { ...st, query: undefined, hospital: undefined },
+        source: inquirySource(),
       }),
     }).then((x) => x.json()).catch(() => ({ error: "네트워크 오류가 발생했습니다." }));
     setSending(false);

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { inquirySource } from "@/lib/inquiry-source";
 
 interface Option {
   tier: string;
@@ -218,7 +219,7 @@ export default function QuotePage() {
       const res = await fetch("/api/quote/request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, selectedProducts: lines }),
+        body: JSON.stringify({ ...form, selectedProducts: lines, source: inquirySource() }),
       });
       const data = await res.json();
       if (data.success) setSuccess(data);
@@ -723,6 +724,7 @@ function ProposalGate({ d }: { d: ProductDetail }) {
         body: JSON.stringify({
           ...f,
           purpose: "proposal",
+          source: inquirySource(),
           proposalUrl: d.proposalUrl,
           memo: `[제안서 열람] ${d.name}`,
           selectedProducts: [{ id: d.id, name: d.name, price: opt ? opt.price * (opt.minQuantity || 1) : 0 }],

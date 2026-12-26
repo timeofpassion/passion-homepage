@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { QUESTIONS, recommend } from "@/lib/diagnosis/engine";
+import { cleanSource } from "@/lib/inquiry-source";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -79,7 +80,7 @@ export async function POST(req: Request) {
     const res = await fetch(`${INTRANET_URL}/api/public/quote/request`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ customerName: contact.name || hospital.name, email: contact.email, phone: contact.phone, hospitalName: hospital.name, memo, selectedProducts: items.length ? items : [{ id: "", name: "진단형 견적 상담", price: 0 }] }),
+      body: JSON.stringify({ customerName: contact.name || hospital.name, email: contact.email, phone: contact.phone, hospitalName: hospital.name, memo, selectedProducts: items.length ? items : [{ id: "", name: "진단형 견적 상담", price: 0 }], source: cleanSource(body.source) }),
     });
     const d = await res.json().catch(() => ({}));
     requestNum = d.requestNum ?? "";
