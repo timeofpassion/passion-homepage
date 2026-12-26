@@ -313,23 +313,62 @@ export default async function BlogPostPage({
               >
                 열정의시간이 현재 채널 구조의 끊긴 지점을 무료로 진단해 드립니다.
               </p>
-              <a
-                href={KAKAO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: "inline-block",
-                  background: "#E7C46A",
-                  color: "#0a0000",
-                  fontWeight: 800,
-                  fontSize: "0.95rem",
-                  padding: "0.85rem 1.6rem",
-                  borderRadius: 8,
-                  textDecoration: "none",
-                }}
-              >
-                카카오톡으로 무료 상담 →
-              </a>
+              {/* 견적·진단은 홈페이지 양식이라 어느 글을 보고 왔는지 함께 남는다 */}
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.7rem" }}>
+                <Link
+                  href="/time/quote"
+                  style={{
+                    flex: "1 1 auto",
+                    textAlign: "center",
+                    background: "#E63329",
+                    color: "#fff",
+                    border: "1px solid #E63329",
+                    fontWeight: 800,
+                    fontSize: "0.95rem",
+                    padding: "0.85rem 1.6rem",
+                    borderRadius: 8,
+                    textDecoration: "none",
+                  }}
+                >
+                  견적 바로 보기 →
+                </Link>
+                <Link
+                  href="/time/diagnosis"
+                  style={{
+                    flex: "1 1 auto",
+                    textAlign: "center",
+                    background: "transparent",
+                    color: "#fff",
+                    border: "1px solid rgba(255,255,255,0.35)",
+                    fontWeight: 800,
+                    fontSize: "0.95rem",
+                    padding: "0.85rem 1.6rem",
+                    borderRadius: 8,
+                    textDecoration: "none",
+                  }}
+                >
+                  병원 맞춤 진단 받기 →
+                </Link>
+                <a
+                  href={KAKAO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    flex: "1 1 auto",
+                    textAlign: "center",
+                    background: "#E7C46A",
+                    color: "#0a0000",
+                    border: "1px solid #E7C46A",
+                    fontWeight: 800,
+                    fontSize: "0.95rem",
+                    padding: "0.85rem 1.6rem",
+                    borderRadius: 8,
+                    textDecoration: "none",
+                  }}
+                >
+                  카카오톡으로 무료 상담 →
+                </a>
+              </div>
             </div>
 
             {/* 관련글 — 토픽 클러스터 내부링크 */}
