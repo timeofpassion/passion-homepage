@@ -1,6 +1,7 @@
 import { TIME } from "@/data/identity";
 import type { Metadata } from "next";
 import { TIME_DESCRIPTION } from "./description";
+import InquirySource from "@/components/InquirySource";
 
 export const metadata: Metadata = {
   title: {
@@ -161,6 +162,7 @@ export default function TimeLayout({
       <noscript>
         <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
       </noscript>
+      <InquirySource />
       {children}
     </>
   );

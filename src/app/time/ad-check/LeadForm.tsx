@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { BOOKING_URL } from "./links";
 import TalingCard from "./TalingCard";
+import { inquirySource } from "@/lib/inquiry-source";
 
 /**
  * 검수 결과 직후에 붙는 리드 폼.
@@ -100,6 +101,7 @@ export default function LeadForm({ variant, summary, sourceText }: Props) {
           summary,
           // 동의한 경우에만 원문이 실린다. 기본값은 보내지 않는 것이다.
           sourceText: shareText && sourceText ? sourceText : undefined,
+          source: inquirySource(),
         }),
       });
       const json = await res.json();

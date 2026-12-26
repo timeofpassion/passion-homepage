@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { cleanSource } from "@/lib/inquiry-source";
 
 const INTRANET_URL =
   process.env.INTRANET_API_URL ?? "https://intranet.timeofpassion.com";
@@ -176,6 +177,7 @@ export async function POST(request: Request) {
         hospitalName,
         memo: enrichedMemo,
         selectedProducts,
+        source: cleanSource(body.source),
       }),
     });
 

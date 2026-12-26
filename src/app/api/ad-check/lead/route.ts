@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { cleanSource } from "@/lib/inquiry-source";
 
 export const runtime = "nodejs";
 
@@ -177,6 +178,7 @@ export async function POST(request: Request) {
         phone: phone || null,
         hospitalName: org || null,
         memo: buildMemo({ variant, summary, org, sourceText }),
+        source: cleanSource(body?.source),
         selectedProducts: [
           {
             name: `의료광고 자가검수 · ${VARIANT_LABEL[variant]}`,
