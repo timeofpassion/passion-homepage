@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
+import type {Metadata} from "next";
 import BookGrid from "../BookGrid";
 import styles from "../academy.module.css";
-export const metadata: Metadata = {title:"전자책",robots:{index:false,follow:false}};
-export default function Store() {return <><h1 className={styles.title}>전자책 자료실</h1><p className={styles.muted}>검수 및 가격 확정 전입니다. 결제는 아직 지원하지 않습니다.</p><BookGrid/></>;}
+export const metadata:Metadata={title:"전자책",robots:{index:false,follow:false}};
+export default function Store(){return <><div className={styles.pageHeading}><h1>실무 전자책</h1><p>마케팅 실무를 직접 적용할 수 있는 열정의시간의 가이드입니다. 현재 상품 검수 및 판매 준비 중입니다.</p></div><BookGrid filterable/></>;}
