@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { academyConfig } from "@/lib/academy/community-config";
+import MemberBoard from "../ui/MemberBoard";
 import Link from "next/link";
 import { ArrowRight, BookOpen, CircleHelp, Globe2, LockKeyhole, Megaphone, MessageCircle, PenLine, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { Badge, Button, Card } from "../ui/primitives";
@@ -27,6 +29,7 @@ function boardHref(id: string) { return id === "all" ? base : base + "?board=" +
 
 export default async function Community({ searchParams }: { searchParams: Promise<{ board?: string | string[] }> }) {
   const query = await searchParams;
+  const config = academyConfig();
   const current = boards.find((board) => board.id === query.board) ?? boards[0];
   const memberOnly = current.access === "member";
   const showNotice = current.id === "all" || current.id === "notice";
@@ -44,15 +47,15 @@ export default async function Community({ searchParams }: { searchParams: Promis
         <Card className={styles.communitySideCard}><BookOpen size={21}/><h3>아카데미 자료실</h3><p>공개 칼럼과 실무 전자책을 함께 살펴보세요.</p><Link href="/time/academy/resources">자료실 보기 <ArrowRight size={15}/></Link></Card>
       </aside>
       <section className={styles.communityFeed} aria-labelledby="board-heading">
-        <div className={styles.communityFeedHeading}><div><div className={styles.communityBoardMeta}><Badge>{current.access==="member"?"회원 전용":current.access==="public"?"공개":"전체"}</Badge></div><h2 id="board-heading">{current.title}</h2><p>{current.description}</p></div><Button type="button" disabled><PenLine size={17}/> 글쓰기</Button></div>
-        {showNotice&&<Card className={styles.communityNotice}><div className={styles.communityNoticeLabel}><Megaphone size={17}/><span>운영 안내</span><Badge>공지</Badge></div><h3>PASSION COMMUNITY 오픈 준비 중</h3><p>회원 가입이 시작되면 질문, 답변, 경험 공유, 댓글을 이용할 수 있습니다. 지금은 게시판 구성과 운영 안내를 둘러볼 수 있습니다.</p><small>열정의시간 · 운영팀</small></Card>}
-        <Card className={styles.communityBoard}>
+        <div className={styles.communityFeedHeading}><div><div className={styles.communityBoardMeta}><Badge>{current.access==="member"?"회원 전용":current.access==="public"?"공개":"전체"}</Badge></div><h2 id="board-heading">{current.title}</h2><p>{current.description}</p></div>{!config&&<Button type="button" disabled><PenLine size={17}/> 글쓰기</Button>}</div>
+        {showNotice&&<Card className={styles.communityNotice}><div className={styles.communityNoticeLabel}><Megaphone size={17}/><span>운영 안내</span><Badge>공지</Badge></div><h3>{config?"PASSION COMMUNITY 이용 안내":"PASSION COMMUNITY 오픈 준비 중"}</h3><p>{config?"회원 로그인 후 질문, 답변, 경험 공유, 댓글을 이용할 수 있습니다. 환자·고객의 개인정보는 게시하지 마세요.":"회원 가입이 시작되면 질문, 답변, 경험 공유, 댓글을 이용할 수 있습니다. 지금은 게시판 구성과 운영 안내를 둘러볼 수 있습니다."}</p><small>열정의시간 · 운영팀</small></Card>}
+        {config?<MemberBoard key={current.id} board={current.id} consentVersion={config.consent}/>:<Card className={styles.communityBoard}>
           <div className={styles.communityListHeader}><span>게시글</span><span>등록일</span><span>댓글</span></div>
           <div className={styles.communityEmpty}><div className={styles.communityEmptyIcon}>{memberOnly?<LockKeyhole size={29} strokeWidth={1.6}/>:<MessageCircle size={29} strokeWidth={1.6}/>}</div><h3>{memberOnly?"회원 전용 게시판입니다":"아직 등록된 회원 게시글이 없습니다"}</h3><p>{memberOnly?"회원 시스템 연결 후 이곳에서 글과 댓글을 읽고 작성할 수 있습니다.":"정식 오픈 후 새로운 질문과 이야기가 이곳에 쌓입니다."}</p><Button asChild variant="outline"><Link href="/time/academy/auth">회원가입 준비 현황 <ArrowRight size={16}/></Link></Button></div>
-        </Card>
+        </Card>}
       </section>
       <aside className={styles.communityRight}>
-        <Card className={styles.communityJoin}><div className={styles.communityJoinIcon}><Users size={24}/></div><h2>함께하는 마케팅</h2><p>궁금한 것은 묻고, 경험과 노하우는 나누는 공간을 준비하고 있습니다.</p><Badge>회원가입 준비 중</Badge><Button asChild><Link href="/time/academy/auth">회원가입 안내 <ArrowRight size={16}/></Link></Button></Card>
+        <Card className={styles.communityJoin}><div className={styles.communityJoinIcon}><Users size={24}/></div><h2>함께하는 마케팅</h2><p>궁금한 것은 묻고, 경험과 노하우는 나누는 공간을 준비하고 있습니다.</p><Badge>{config?"회원 커뮤니티":"회원가입 준비 중"}</Badge><Button asChild><Link href="/time/academy/auth">{config?"회원가입 · 로그인":"회원가입 안내"} <ArrowRight size={16}/></Link></Button></Card>
         <Card className={styles.communityRules}><div><ShieldCheck size={20}/><h2>커뮤니티 이용 원칙</h2></div><ul><li>서로 존중하며 실무 경험을 나눕니다.</li><li>환자·고객 개인정보는 공유하지 않습니다.</li><li>무단 광고, 스팸 및 저작권 침해는 금지합니다.</li><li>개별 맞춤 전략안은 별도 유료 상담으로 진행합니다.</li></ul></Card>
       </aside>
     </div>
