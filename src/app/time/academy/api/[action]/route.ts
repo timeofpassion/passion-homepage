@@ -5,6 +5,7 @@ import { communityClient, memberSession } from "@/lib/academy/community-server";
 export const dynamic = "force-dynamic";
 const response = (body: unknown, status=200) => NextResponse.json(body,{status,headers:{"Cache-Control":"private, no-store","X-Robots-Tag":"noindex, nofollow"}});
 const failure = (error:string,status:number)=>response({error},status);
+const writeFailure=(error:{code?:string;message?:string},fallback:string)=>error.code==="P0001"&&error.message==="ACADEMY_RATE_LIMIT"?failure("작성 한도를 초과했습니다. 잠시 후 다시 시도해 주세요.",429):failure(fallback,400);
 const uuid = (value: unknown): value is string => typeof value==="string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 function validText(v:unknown,min:number,max:number):v is string {return typeof v==="string" && v.trim().length>=min && v.trim().length<=max;}
 type Context={params:Promise<{action:string}>};
@@ -16,9 +17,17 @@ export async function GET(req:NextRequest,{params}:Context){
   try{
     const client=await communityClient(); if(!client) return failure("준비 중",503);
     const session=await memberSession(client);
-    if(action==="session") return response({signedIn:!!session,profile:session?.profile??null});
+    if(action==="session"){
+      const moderator=session?.profile?.consent_version===cfg.consent?(await client.rpc("academy_moderator_status")).data===true:false;
+      return response({signedIn:!!session,profile:session?.profile??null,moderator});
+    }
     if(!session) return failure("로그인이 필요합니다.",401);
     if(!session.profile || session.profile.consent_version!==cfg.consent) return failure("회원 설정을 먼저 완료해 주세요.",403);
+    if(action==="moderation"){
+      const {data,error}=await client.rpc("academy_moderation_queue");
+      if(error)return failure("신고 관리 권한이 없거나 연결할 수 없습니다.",error.code==="42501"?403:503);
+      return response({reports:data??[]});
+    }
     if(action==="posts"){
       const board=req.nextUrl.searchParams.get("board")??"all";
       if(board!=="all"&&!isMemberBoard(board)) return failure("잘못된 게시판입니다.",400);
@@ -74,15 +83,21 @@ export async function POST(req:NextRequest,{params}:Context){
       return error?failure("닉네임 저장에 실패했습니다.",400):response({ok:true});
     }
     if(!session.profile||session.profile.consent_version!==cfg.consent)return failure("회원 설정을 먼저 완료해 주세요.",403);
+    if(action==="moderation"){
+      if(!uuid(body.report_id)||!["hide","dismiss"].includes(body.action))return failure("잘못된 신고 처리 요청입니다.",400);
+      const {data,error}=await client.rpc("academy_moderate_report",{p_report_id:body.report_id,p_action:body.action});
+      if(error)return failure("신고 처리 권한이 없거나 요청을 처리할 수 없습니다.",error.code==="42501"?403:503);
+      return data===true?response({ok:true}):failure("이미 처리됐거나 삭제된 신고입니다.",409);
+    }
     if(action==="posts"){
       if(!isMemberBoard(body.board)||!validText(body.title,2,120)||!validText(body.body,2,10000))return failure("게시판·제목·내용을 확인해 주세요.",400);
       const {data,error}=await client.from("academy_posts").insert({board:body.board,title:body.title.trim(),body:body.body.trim(),author_id:session.id}).select("id").single();
-      return error?failure("글을 저장하지 못했습니다.",400):response({id:data.id},201);
+      return error?writeFailure(error,"글을 저장하지 못했습니다."):response({id:data.id},201);
     }
     if(action==="comments"){
       if(!uuid(body.post_id)||!validText(body.body,1,2000))return failure("댓글 내용을 확인해 주세요.",400);
       const {error}=await client.from("academy_comments").insert({post_id:body.post_id,body:body.body.trim(),author_id:session.id});
-      return error?failure("댓글을 저장하지 못했습니다.",400):response({ok:true},201);
+      return error?writeFailure(error,"댓글을 저장하지 못했습니다."):response({ok:true},201);
     }
     if(action==="delete"||action==="edit"){
       if(!uuid(body.id)||!["post","comment"].includes(body.kind))return failure("잘못된 요청입니다.",400);
@@ -95,7 +110,7 @@ export async function POST(req:NextRequest,{params}:Context){
     if(action==="report"){
       if(!uuid(body.post_id)||!validText(body.reason,2,500))return failure("신고 내용을 확인해 주세요.",400);
       const {error}=await client.from("academy_reports").insert({reporter_id:session.id,post_id:body.post_id,reason:body.reason.trim()});
-      return error?failure("이미 신고했거나 신고할 수 없는 게시글입니다.",400):response({ok:true},201);
+      return error?writeFailure(error,"이미 신고했거나 신고할 수 없는 게시글입니다."):response({ok:true},201);
     }
     return failure("지원하지 않는 요청입니다.",404);
   }catch{return failure("요청을 처리하지 못했습니다.",400);}
