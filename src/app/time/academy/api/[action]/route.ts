@@ -23,6 +23,10 @@ export async function GET(req:NextRequest,{params}:Context){
     }
     if(!session) return failure("로그인이 필요합니다.",401);
     if(!session.profile || session.profile.consent_version!==cfg.consent) return failure("회원 설정을 먼저 완료해 주세요.",403);
+    if(action==="purchases"){
+      const {data,error}=await client.from("academy_orders").select("id,product_slug,product_title,amount_krw,status,created_at,paid_at").order("created_at",{ascending:false}).limit(100);
+      return error?failure("구매 내역을 불러올 수 없습니다.",503):response({orders:data??[]});
+    }
     if(action==="moderation"){
       const {data,error}=await client.rpc("academy_moderation_queue");
       if(error)return failure("신고 관리 권한이 없거나 연결할 수 없습니다.",error.code==="42501"?403:503);
