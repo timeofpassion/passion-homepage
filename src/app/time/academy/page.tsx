@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BookOpen, FileText, MessageSquare, Play, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, FileText, MessageSquare, Play, Sparkles, Users } from "lucide-react";
 import BookGrid from "./BookGrid";
 import {Button,Card} from "./ui/primitives";
 import styles from "./academy.module.css";
@@ -10,6 +10,7 @@ export default function Academy() {
  <section className={styles.section}><div className={styles.sectionHeading}><div><h2>어떤 주제를 준비하고 있나요?</h2><p>필요한 분야의 자료부터 살펴보세요.</p></div></div><div className={styles.quickGrid}>
  {[{title:"마케팅 인사이트",desc:"공개 칼럼과 트렌드",href:"/time/blog",Icon:FileText},{title:"실무 전자책",desc:"단계별 실행 가이드",href:"/time/academy/store",Icon:BookOpen},{title:"영상·콘텐츠",desc:"공개 콘텐츠 자료실",href:"/time/academy/resources",Icon:Play},{title:"맞춤 전략 상담",desc:"기본 상담 무료",href:"/time/quote",Icon:MessageSquare}].map(({title,desc,href,Icon})=><Link key={title} href={href} className={styles.quickLink}><Card className={styles.quickCard}><span className={styles.quickIcon}><Icon size={23} strokeWidth={1.6}/></span><div><h3>{title}</h3><p>{desc}</p></div><ArrowUpRight size={17} className={styles.quickArrow}/></Card></Link>)}</div></section>
  <section className={styles.section}><div className={styles.sectionHeading}><div><h2>실무 전자책</h2><p>열정의시간의 마케팅 경험을 담은 가이드</p></div><Button asChild variant="ghost"><Link href="/time/academy/store">전체 보기 <ArrowRight size={17}/></Link></Button></div><BookGrid limit={3}/><p className={styles.releaseNote}><span/> 전자책 판매 및 회원가입은 준비 중입니다.</p></section>
+ <section className={styles.communityInvite}><div className={styles.communityInviteIcon}><Users size={26}/></div><div><h2>함께 배우는 마케팅 커뮤니티</h2><p>실무 고민을 나누고 서로의 경험에서 배우는 원장님·마케터의 공간.</p></div><Button asChild variant="outline"><Link href="/time/academy/community">커뮤니티 둘러보기 <ArrowRight size={17}/></Link></Button></section>
  <section className={styles.consult}><div className={styles.consultIcon}><Sparkles size={24}/></div><div><h2>우리 병원에 맞는 전략이 필요하신가요?</h2><p>기본 상담은 무료, 맞춤 전략안은 범위와 비용을 협의합니다.</p></div><Button asChild variant="outline"><Link href="/time/quote">상담 문의 <ArrowRight size={17}/></Link></Button></section></>;
 }
 function GlobeMark(){return <div className={styles.globeMark}><span/><span/><span/></div>}

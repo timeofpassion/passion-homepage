@@ -7,7 +7,7 @@ import { Button } from "./primitives";
 import styles from "../academy.module.css";
 
 const base = "/time/academy";
-const links = [{href:base,label:"홈"}, {href:base+"/resources",label:"자료실"}, {href:base+"/store",label:"전자책"}];
+const links = [{href:base,label:"홈"}, {href:base+"/resources",label:"자료실"}, {href:base+"/store",label:"전자책"}, {href:base+"/community",label:"커뮤니티"}];
 export default function Navigation() {
   const path=usePathname(), [open,setOpen]=useState(false);
   return <header className={styles.header}><div className={styles.headerInner}>
