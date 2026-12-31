@@ -1,3 +1,5 @@
+import OperatorPanel from "../ui/OperatorPanel";
+import {operatorConfig} from "@/lib/academy/operator-config";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { academyConfig } from "@/lib/academy/community-config";
@@ -8,6 +10,7 @@ import styles from "../academy.module.css";
 export const dynamic="force-dynamic";
 export const metadata: Metadata={title:"커뮤니티 운영 | PASSION ACADEMY",robots:{index:false,follow:false}};
 export default async function Admin(){
+ if(operatorConfig())return <OperatorPanel/>;
  const cfg=academyConfig();
  const client=cfg?await communityClient():null;
  const session=client?await memberSession(client):null;
