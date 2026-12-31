@@ -1,0 +1,36 @@
+import { PGlite } from '@electric-sql/pglite';
+import { readFile } from 'node:fs/promises';
+const db=new PGlite();
+const a='11111111-1111-4111-8111-111111111111',b='22222222-2222-4222-8222-222222222222',c='33333333-3333-4333-8333-333333333333';
+await db.exec(`
+create role anon; create role authenticated; create schema auth; grant usage on schema auth to anon,authenticated;
+create table auth.users(id uuid primary key, email_confirmed_at timestamptz);
+create function auth.uid() returns uuid language sql stable as \$\$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid\$\$;
+create function auth.jwt() returns jsonb language sql stable as \$\$select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb\$\$;
+insert into auth.users values ('${a}',now()),('${b}',now()),('${c}',null);
+`);
+await db.exec(await readFile(new URL('./community-schema.sql', import.meta.url),'utf8'));
+for(const file of ['community-moderation.sql','commerce-foundation.sql','operator-pilot.sql'])await db.exec(await readFile(new URL('./'+file,import.meta.url),'utf8'));
+const role=async(role,user='',claims='{}')=>{await db.exec('reset role');await db.query('select set_config($1,$2,false),set_config($3,$4,false)',['request.jwt.claim.sub',user,'request.jwt.claims',claims]);await db.exec('set role '+role);};
+const check=(truth,msg)=>{if(!truth)throw Error(msg);console.log('PASS',msg);};
+const denied=async(sql,msg)=>{let failed=false;try{await db.query(sql);}catch{failed=true;}check(failed,msg);};
+
+await db.query("insert into academy_private.moderators(user_id) values ($1),($2)",[a,c]);
+await db.query("insert into academy_private.operator_profiles(user_id,display_name) values ($1,'Operator A'),($2,'Unverified')",[a,c]);
+await role('anon');await denied('select public.academy_operator_dashboard()','anonymous cannot view operator dashboard');
+await role('authenticated',b,'{"is_anonymous":false}');await denied('select public.academy_operator_dashboard()','ordinary user cannot view dashboard');
+await denied("select public.academy_update_operator_profile('spoof')",'ordinary user cannot edit operator profile');
+await denied("insert into academy_private.operator_profiles(user_id,display_name) values ('"+b+"','spoof')",'ordinary user cannot self-elevate');
+await role('authenticated',c,'{"is_anonymous":false}');await denied('select public.academy_operator_dashboard()','unverified account denied even with role');
+await role('authenticated',a,'{"is_anonymous":true}');await denied('select public.academy_operator_dashboard()','anonymous auth denied');
+await role('authenticated',a,'{"is_anonymous":false}');
+const d=(await db.query("select public.academy_operator_dashboard() as data")).rows[0].data;
+check(d.products===9&&d.members===0&&d.saleEnabled===0&&d.orders===0,'verified operator sees real summary without public consent record');
+check((await db.query('select public.academy_moderator_status() as allowed')).rows[0].allowed===true,'pilot operator can moderate');
+check((await db.query('select * from public.academy_moderation_queue()')).rows.length===0,'verified operator can read empty report queue');
+check((await db.query("select public.academy_update_operator_profile('New Name') as ok")).rows[0].ok===true,'verified operator updates own profile');
+check((await db.query("select public.academy_operator_dashboard() as data")).rows[0].data.displayName==='New Name','profile persisted');
+await denied("insert into academy_posts(author_id,board,title,body) values ('"+a+"','questions','Title','Body')",'operator does not receive public member posting rights');
+await denied("select public.academy_update_operator_profile('x')",'invalid nickname blocked');
+await db.exec('reset role');await db.query('delete from academy_private.moderators where user_id=$1',[a]);await role('authenticated',a,'{"is_anonymous":false}');await denied('select public.academy_operator_dashboard()','revoked role immediately denied');
+await db.close();
